@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- BANNER -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The list: every book Justin Emond has read since 2017</title>
+  <meta name="description" content="Justin Emond's annotated reading list: {{COUNT}} books since 2017 with a one-line verdict on each, plus greatest hits, suggested reading lists, current reading, and the books he quit.">
+  <link rel="canonical" href="https://justinemond.com/list/">
+  <link rel="shortcut icon" href="/icon-48x48.png" />
+  <link rel="apple-touch-icon" href="/icon-48x48.png" />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The list: every book Justin Emond has read since 2017">
+  <meta property="og:description" content="{{COUNT}} books, one verdict each. Plus greatest hits and suggested reading lists.">
+  <meta property="og:url" content="https://justinemond.com/list/">
+  <meta property="og:site_name" content="Justin Emond">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/stack.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRX4YKCQN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-ZZRX4YKCQN');
+  </script>
+</head>
+<body class="list-page">
+<div class="wrap">
+  <header class="top">
+    <a class="top__name" href="/">Justin Emond</a>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/">The stack</a>
+      <a href="/list/" aria-current="page">The list</a>
+      <a href="/essays/250-years/">Essays</a>
+    </nav>
+  </header>
+
+  <div class="listdoc">
+    <h1 class="intro__h">The list.</h1>
+    <p class="intro__p">Every book I have read since 2017, with a one-line verdict on each. The same {{COUNT}} books as <a href="/">the stack</a>, without the furniture.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#hits">Greatest hits</a><a href="#lists">Suggested lists</a><a href="#books">Books I&rsquo;ve read</a><a href="#current">Reading now</a><a href="#abandoned">Abandoned</a>
+    </nav>
+
+    <section id="hits" class="block block--hits">
+      <h2 class="block__h"><span class="btn__ribbon" aria-hidden="true"></span>Greatest hits</h2>
+      <p class="block__note">In no order, these books (enjoyably) cracked my head open like an egg.</p>
+      <ul class="rows">
+{{HITS}}
+      </ul>
+    </section>
+
+    <section id="lists" class="block">
+      <h2 class="block__h">Suggested lists</h2>
+      <div class="sublists">
+{{LISTS}}
+      </div>
+    </section>
+
+    <section id="books" class="block">
+      <h2 class="block__h">Books I&rsquo;ve read</h2>
+      <p class="block__note">Newest first. Tap a title to find it on the stack.</p>
+      <ol class="rows rows--numbered" reversed>
+{{BOOKS}}
+      </ol>
+    </section>
+
+    <section id="current" class="block">
+      <h2 class="block__h">Reading now</h2>
+      <p class="block__note">Updated {{UPDATED}}</p>
+      <ul class="rows">
+{{NOW}}
+      </ul>
+    </section>
+
+    <section id="abandoned" class="block">
+      <h2 class="block__h">Abandoned</h2>
+      <p class="block__note">Books I started but could not finish.</p>
+      <ul class="rows">
+{{QUIT}}
+      </ul>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <a href="https://www.linkedin.com/in/justinemond/">LinkedIn</a>
+    <span>Boston</span>
+  </footer>
+</div>
+</body>
+</html>

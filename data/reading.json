@@ -1,0 +1,3517 @@
+{
+ "_readme": "Source of truth for justinemond.com reading pages. Edit here, then run: python3 scripts/build.py. Format rules: CLAUDE.md.",
+ "currentUpdated": "September 2026",
+ "books": [
+  {
+   "n": 259,
+   "title": "How to Rule the World: An Education in Power at Stanford University",
+   "author": "Theo Baker",
+   "note": "Sensational or sensationalist, Theo clearly has immense talent and I am looking forward to his future books.",
+   "spine": {
+    "bg": "#b22635",
+    "ink": "#fce3ba",
+    "pages": 336,
+    "cover": 15243990,
+    "olid": "OL45866666W"
+   }
+  },
+  {
+   "n": 258,
+   "title": "The Most Important Thing: Uncommon Sense for the Thoughtful Investor",
+   "author": "Howard Marks",
+   "note": "Howard is the embodiment of rational investing, and this book, like the rest of his writing, illuminates.",
+   "spine": {
+    "bg": "#fefee7",
+    "ink": "#030303",
+    "pages": 180,
+    "cover": 10001222,
+    "olid": "OL16001857W"
+   }
+  },
+  {
+   "n": 257,
+   "title": "Chokepoints: How the Global Economy Became a Weapon of War",
+   "author": "Edward Fishman",
+   "note": "An ode to three consecutive presidents who were out of their depth on foreign policy, and equal parts fascinating and frustrating.",
+   "spine": {
+    "bg": "#ece9db",
+    "ink": "#111111",
+    "pages": 536,
+    "cover": 15274506,
+    "olid": "OL42412555W"
+   }
+  },
+  {
+   "n": 256,
+   "title": "1929: Inside the Greatest Crash in Wall Street History—and How It Shattered a Nation",
+   "author": "Andrew Ross Sorkin",
+   "note": "A ripped-from-the-headlines account of the crash that you don't read to learn why it happened, but to understand what it felt like to live through it. Recommended.",
+   "spine": {
+    "bg": "#c5292c",
+    "ink": "#fdfdfd",
+    "pages": 592,
+    "cover": 15161980,
+    "olid": "OL44551395W"
+   }
+  },
+  {
+   "n": 255,
+   "title": "Technological Revolutions and Financial Capital: The Dynamics of Bubbles and Golden Ages",
+   "author": "Carlota Perez",
+   "note": "A drier textbook, but a wonderfully fascinating and extremely timely assessment of the relationship between bubbles and the 250-year technological explosion we are all living through.",
+   "spine": {
+    "bg": "#3b2867",
+    "ink": "#ffffff",
+    "pages": 216,
+    "cover": 893210,
+    "olid": "OL224128W"
+   }
+  },
+  {
+   "n": 254,
+   "title": "Material World: The Six Raw Materials That Shape Modern Civilization",
+   "author": "Ed Conway",
+   "note": "A fun book, and a great insight into the world that underpins everything we value and never knew existed.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#030303",
+    "pages": 500,
+    "cover": 14591884,
+    "olid": "OL29046628W"
+   }
+  },
+  {
+   "n": 253,
+   "title": "The Proud Tower: A Portrait of the World Before the War, 1890–1914",
+   "author": "Barbara W. Tuchman",
+   "note": "A compelling look at a world in transition in the runup to the First World War. Tuchman is just so good.",
+   "spine": {
+    "bg": "#620209",
+    "ink": "#f5f8b7",
+    "pages": 536,
+    "cover": 208570,
+    "olid": "OL3378545W"
+   }
+  },
+  {
+   "n": 252,
+   "title": "Four Seasons: The Story of a Business Philosophy",
+   "author": "Isadore Sharp",
+   "note": "A raw, touching, inspiring, wisdom-filled memoir from one of the great entrepreneurs of the 20th century, and maybe the greatest hotel entrepreneur ever.",
+   "spine": {
+    "bg": "#a69c83",
+    "ink": "#111111",
+    "pages": 302,
+    "cover": 9297828,
+    "olid": "OL13683589W"
+   }
+  },
+  {
+   "n": 251,
+   "title": "Rubicon: The Last Years of the Roman Republic",
+   "author": "Tom Holland",
+   "note": "Extraordinary, engrossing, and tragic.",
+   "spine": {
+    "bg": "#c66648",
+    "ink": "#111111",
+    "pages": 432,
+    "cover": 2380298,
+    "olid": "OL5188679W"
+   }
+  },
+  {
+   "n": 250,
+   "title": "Tusculan Disputations",
+   "author": "Cicero",
+   "note": "A tough read given the style differences of Latin and 2,000 years ago, but a mind bender. I read this as it is one of the most commonly cited books amongst all of our Founding Fathers. I can't think of a better way to celebrate our 250th anniversary and honor the sacrifice of the Patriots of '76 than in sharing this experience.",
+   "spine": {
+    "bg": "#fffbd6",
+    "ink": "#111111",
+    "pages": 466,
+    "cover": 12392901,
+    "olid": "OL26427624W"
+   }
+  },
+  {
+   "n": 249,
+   "title": "The Pursuit of Happiness: How Classical Writers on Virtue Inspired the Lives of the Founders and Defined America",
+   "author": "Jeffrey Rosen",
+   "note": "Meanders a bit, and thin at times, but useful to help understand the thinking of our founders that created the most remarkable nation in history. Worthy of our 250th anniversary.",
+   "spine": {
+    "bg": "#f4d6a9",
+    "ink": "#111111",
+    "cover": 14600273,
+    "olid": "OL37622416W"
+   }
+  },
+  {
+   "n": 248,
+   "title": "Breakneck: China's Quest to Engineer the Future",
+   "author": "Dan Wang",
+   "note": "A fascinating book about China and America by a person that doesn't have a complete picture of either.",
+   "spine": {
+    "bg": "#b9b4b5",
+    "ink": "#111111",
+    "pages": 256,
+    "cover": 15121652,
+    "olid": "OL42416011W"
+   }
+  },
+  {
+   "n": 247,
+   "title": "The Origin of Wealth: Evolution, Complexity, and the Radical Remaking of Economics",
+   "author": "Eric D. Beinhocker",
+   "note": "A book that makes everything fall into place. Nails the insight, not the prose.",
+   "spine": {
+    "bg": "#fefefd",
+    "ink": "#111111",
+    "pages": 527,
+    "cover": 1817532,
+    "olid": "OL8786151W"
+   }
+  },
+  {
+   "n": 246,
+   "title": "Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection",
+   "author": "John Green",
+   "note": "An unserious book, by an unserious author, about a serious topic.",
+   "spine": {
+    "bg": "#f1dd6b",
+    "ink": "#111111",
+    "pages": 208,
+    "cover": 14853332,
+    "olid": "OL42401064W"
+   }
+  },
+  {
+   "n": 245,
+   "title": "Careless People: A Cautionary Tale of Power, Greed, and Lost Idealism",
+   "author": "Sarah Wynn-Williams",
+   "note": "A startling and chilling indictment of the moral bankruptcy of Mark Zuckerberg.",
+   "spine": {
+    "bg": "#fe5a54",
+    "ink": "#111111",
+    "pages": 390,
+    "cover": 14852090,
+    "olid": "OL42735465W"
+   }
+  },
+  {
+   "n": 244,
+   "title": "The Glorious Cause: The American Revolution, 1763–1789",
+   "author": "Robert Middlekauff",
+   "note": "If you want to live through the founding era, to breathe it in, to be amongst it, to understand it, read this book. Wonderful.",
+   "spine": {
+    "bg": "#374343",
+    "ink": "#ffffff",
+    "pages": 736,
+    "cover": 120914,
+    "olid": "OL2000822W"
+   }
+  },
+  {
+   "n": 243,
+   "title": "American Midnight: The Great War, a Violent Peace, and Democracy's Forgotten Crisis",
+   "author": "Adam Hochschild",
+   "note": "If you think Trump is a dictator, read this book. You can thank me later.",
+   "spine": {
+    "bg": "#367bc1",
+    "ink": "#ffffff",
+    "pages": 432,
+    "cover": 13196112,
+    "olid": "OL27558146W"
+   }
+  },
+  {
+   "n": 242,
+   "title": "Mastering the Market Cycle: Getting the Odds on Your Side",
+   "author": "Howard Marks",
+   "note": "A clear deep dive into how the market cycle works. Overwhelming with investment wisdom, unsurprisingly.",
+   "spine": {
+    "bg": "#c9e0cc",
+    "ink": "#111111",
+    "pages": 272,
+    "cover": 10221762,
+    "olid": "OL20891114W"
+   }
+  },
+  {
+   "n": 241,
+   "title": "How to Make a Few Billion Dollars",
+   "author": "Brad Jacobs",
+   "note": "A really fun read full of practical leadership and business wisdom. What an accomplished entrepreneur.",
+   "spine": {
+    "bg": "#020101",
+    "ink": "#fafafa",
+    "pages": 239,
+    "cover": 15104244,
+    "olid": "OL36848381W"
+   }
+  },
+  {
+   "n": 240,
+   "title": "Blood and Thunder: An Epic of the American West",
+   "author": "Hampton Sides",
+   "note": "A magnificent and vivid account of the real west that I never knew.",
+   "spine": {
+    "bg": "#f2e5c5",
+    "ink": "#111111",
+    "pages": 601,
+    "cover": 744812,
+    "olid": "OL4296086W"
+   }
+  },
+  {
+   "n": 239,
+   "title": "Paved Paradise: How Parking Explains the World",
+   "author": "Henry Grabar",
+   "note": "Mostly a wonderful and fascinating read, though the author occasionally succumbs to the delusions of the bicycle people.",
+   "spine": {
+    "bg": "#f4f3f4",
+    "ink": "#111111",
+    "cover": 14312302,
+    "olid": "OL28890029W"
+   }
+  },
+  {
+   "n": 238,
+   "title": "Eat Your Greens: Fact-based Thinking to Improve Your Brand's Health",
+   "author": "collected essays",
+   "note": "Lots of fascinating, contrarian thinking for marketers.",
+   "spine": {
+    "pages": 300,
+    "olid": "OL21637038W"
+   }
+  },
+  {
+   "n": 237,
+   "title": "The Catalyst: RNA and the Quest to Unlock Life's Deepest Secrets",
+   "author": "Thomas R. Cech",
+   "note": "RNA is fascinating stuff. But an uneven read.",
+   "spine": {
+    "pages": 304,
+    "olid": "OL42394626W"
+   }
+  },
+  {
+   "n": 236,
+   "title": "How the World Made the West: A 4,000 Year History",
+   "author": "Josephine Quinn",
+   "note": "As if written by a college sophmore after taking one class on Marxism. I guess trade means the West wasn't real? Not serious scholarship.",
+   "spine": {
+    "bg": "#f3f3e8",
+    "ink": "#111111",
+    "pages": 584,
+    "cover": 14829769,
+    "olid": "OL37568960W"
+   }
+  },
+  {
+   "n": 235,
+   "title": "The Last Stand of the Tin Can Sailors: The Extraordinary World War II Story of the U.S. Navy's Finest Hour",
+   "author": "James D. Hornfischer",
+   "note": "A vivid and unvarnished look at life in the Navy during World War II, and a story of remarkable heroism.",
+   "spine": {
+    "bg": "#f7f9fb",
+    "ink": "#8b4d34",
+    "pages": 499,
+    "cover": 369987,
+    "olid": "OL2654706W"
+   }
+  },
+  {
+   "n": 234,
+   "title": "Men and Rubber: The Story of Business",
+   "author": "Harvey S. Firestone",
+   "note": "A remarkably clear, insightful book by a remarkably talented founder.",
+   "spine": {
+    "bg": "#ffcc18",
+    "ink": "#111111",
+    "pages": 260,
+    "cover": 2616751,
+    "olid": "OL9503300W"
+   }
+  },
+  {
+   "n": 233,
+   "title": "Abundance",
+   "author": "Ezra Klein and Derek Thompson",
+   "note": "Right about the problem, and as often wrong about the solutions as they are right.",
+   "spine": {
+    "bg": "#faf9ea",
+    "ink": "#111111",
+    "pages": 304,
+    "cover": 15123873,
+    "olid": "OL42415680W"
+   }
+  },
+  {
+   "n": 232,
+   "title": "Hillbilly Elegy",
+   "author": "JD Vance",
+   "note": "Feels like the last of a series of (unrelated) books that paint a devastating and illuminating indictment of millions of Americans left behind by a performative elite.",
+   "spine": {
+    "bg": "#36362c",
+    "ink": "#a6a4a8",
+    "pages": 272,
+    "cover": 14846900,
+    "olid": "OL17357665W"
+   }
+  },
+  {
+   "n": 231,
+   "title": "Pizza Tiger",
+   "author": "Tom Monaghan",
+   "note": "A wonderful story of a remarkable entrepreneur. I’ll never look at Dominos the same way again.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#111111",
+    "pages": 346,
+    "cover": 6278192,
+    "olid": "OL5262691W"
+   }
+  },
+  {
+   "n": 230,
+   "title": "Of Boys and Men",
+   "author": "Richard Reeves",
+   "note": "A vital work that sheds a spotlight on a major problem, though it sadly succumbs to unrealistic and uninformed policy proposals as a solution. Pity.",
+   "spine": {
+    "bg": "#f6f2eb",
+    "ink": "#111111",
+    "cover": 14107211,
+    "olid": "OL28107349W"
+   }
+  },
+  {
+   "n": 229,
+   "title": "Roman Emperor",
+   "author": "Mary Beard",
+   "note": "At times deeply fascinating, and at times mundane. SPQR remains her masterpiece.",
+   "spine": {
+    "bg": "#f5f3e8",
+    "ink": "#111111",
+    "pages": 493,
+    "cover": 14445242,
+    "olid": "OL34334880W"
+   }
+  },
+  {
+   "n": 228,
+   "title": "Who We Are and How We Got Here: Ancient DNA and the New Science of the Human Past",
+   "author": "David Reich",
+   "note": "Like reading a college reference letter written by the applicant themselves. Middling, but at times interresting.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#111111",
+    "pages": 352,
+    "cover": 8800150,
+    "olid": "OL19742015W"
+   }
+  },
+  {
+   "n": 227,
+   "title": "The Rise of Athens",
+   "author": "Anthony Everitt",
+   "note": "An engaging portrait of one of the most vibrant and important civilizations to ever have existed, but I still don’t quite understand the it factor that went into the miracle of the athenian Greek man of this era.",
+   "spine": {
+    "bg": "#03132a",
+    "ink": "#ffffff",
+    "pages": 558,
+    "cover": 8869416,
+    "olid": "OL20045855W"
+   }
+  },
+  {
+   "n": 226,
+   "title": "Over Ruled: The Human Toll of Too Much Law",
+   "author": "Neil Gorsuch and Janie Nitze",
+   "note": "An illuminating take on the state of law today. Wonderfully written.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#111111",
+    "cover": 14749338,
+    "olid": "OL37581544W"
+   }
+  },
+  {
+   "n": 225,
+   "title": "Same As Ever",
+   "author": "Morgan Housel",
+   "note": "Light as a feather, but full of wisdom.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#282828",
+    "pages": 256,
+    "cover": 14157635,
+    "olid": "OL35156586W"
+   }
+  },
+  {
+   "n": 224,
+   "title": "A City On Mars",
+   "author": "Kelly Weinersmith and Zach Weinersmith",
+   "note": "A bit goofy, but a wonderful idictment on the folly of monkeys in space.",
+   "spine": {
+    "bg": "#020202",
+    "ink": "#f2634c",
+    "pages": 448,
+    "cover": 14095692,
+    "olid": "OL35108677W"
+   }
+  },
+  {
+   "n": 223,
+   "title": "American Flannel: How a Band of Entrepreneurs Are Bringing the Art and Business of Making Clothes Back Home",
+   "author": "Steven Kurutz",
+   "note": "A portrait of an America we lost.",
+   "spine": {
+    "bg": "#f4f5f7",
+    "ink": "#675947",
+    "cover": 14818392,
+    "olid": "OL37578814W"
+   }
+  },
+  {
+   "n": 222,
+   "title": "Simple, But Not Easy",
+   "author": "Richard Oldfield",
+   "note": "You can get a lot out of life simply by reading the books Howard Marks suggests. Wonderful for the armchair capital allocator, like me.",
+   "spine": {
+    "bg": "#cbc8ba",
+    "ink": "#111111",
+    "pages": 220,
+    "cover": 13273010,
+    "olid": "OL27326273W"
+   }
+  },
+  {
+   "n": 221,
+   "title": "Know What Matters: Lessons from a Lifetime of Transformations",
+   "author": "Ron Shaich",
+   "note": "A wonderful memoir full of insights by a world-class entrepreneur and creator of fast casual.",
+   "spine": {
+    "bg": "#f9f5f3",
+    "ink": "#111111",
+    "cover": 14551247,
+    "olid": "OL36461545W"
+   }
+  },
+  {
+   "n": 220,
+   "title": "The Case for Israel",
+   "author": "Alan Dershowitz",
+   "note": "One of two books I read to understand both sides of the conflict in the Middle East. Reading them together gave me a much richer picture of the historical and political complexity than any single account could.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#111111",
+    "pages": 280,
+    "cover": 306288,
+    "olid": "OL86385W"
+   }
+  },
+  {
+   "n": 219,
+   "title": "Where the Suckers Moon: The Life and Death of an Advertising Campaign",
+   "author": "Randall Rothenberg",
+   "note": "An indictment of an entire industry. Expansive, fascinating, hilarious.",
+   "spine": {
+    "bg": "#020202",
+    "ink": "#ffffff",
+    "pages": 487,
+    "cover": 420439,
+    "olid": "OL3452489W"
+   }
+  },
+  {
+   "n": 218,
+   "title": "Pathogenesis",
+   "author": "Jonathan Kennedy",
+   "note": "A history of the world told through plagues written by someone that hasn’t read enough history books. Fascinating insights, though at times flawed by ignorance.",
+   "spine": {
+    "bg": "#586647",
+    "ink": "#ffffff",
+    "cover": 13251197,
+    "olid": "OL28020693W"
+   }
+  },
+  {
+   "n": 217,
+   "title": "The Fund: Ray Dalio, Bridgewater Associates, and the Unraveling of a Wall Street Legend",
+   "author": "Rob Copeland",
+   "note": "When I read Principles, I remember thinking I couldn't tell if Dalio was successful because of these or despite them. I know now: It was despite them. Wonderful book.",
+   "spine": {
+    "bg": "#030303",
+    "ink": "#777777",
+    "cover": 14546046,
+    "olid": "OL34338779W"
+   }
+  },
+  {
+   "n": 216,
+   "title": "The Myth of Capitalism: Monopolies and the Death of Competition",
+   "author": "Jonathan Tepper",
+   "note": "An indictment of 40 years of Federal trust policy. Deeply fascinating.",
+   "spine": {
+    "pages": 300,
+    "olid": "OL19765217W"
+   }
+  },
+  {
+   "n": 215,
+   "title": "The Hundred Years' War on Palestine: A History of Settler-Colonial Conquest and Resistance, 1917-2017",
+   "author": "Rashid Khalidi",
+   "note": "One of two books I read to understand both sides of the conflict in the Middle East. Reading them together gave me a much richer picture of the historical and political complexity than any single account could.",
+   "spine": {
+    "bg": "#bbe2e9",
+    "ink": "#111111",
+    "pages": 352,
+    "cover": 9334801,
+    "olid": "OL20667220W"
+   }
+  },
+  {
+   "n": 214,
+   "title": "Lost Kingdom: Hawaii's Last Queen, the Sugar Kings, and America's First Imperial Adventure",
+   "author": "Julia Flynn Siler",
+   "note": "Sometimes the story you hear today isn’t what actually happened. Thank goodness the Hawaiians asked us to save Hawaii from the monarchy.",
+   "spine": {
+    "bg": "#084848",
+    "ink": "#ffffff",
+    "pages": 415,
+    "cover": 11673621,
+    "olid": "OL16593169W"
+   }
+  },
+  {
+   "n": 213,
+   "title": "The Founders: The Story of PayPal and the Entrepreneurs Who Shaped Silicon Valley",
+   "author": "Jimmy Soni",
+   "note": "A fascinating look at the origin story of the people that shape the tech industry today.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#090909",
+    "pages": 384,
+    "cover": 13561373,
+    "olid": "OL21967827W"
+   }
+  },
+  {
+   "n": 212,
+   "title": "First, Break All the Rules: What the World's Greatest Managers Do Differently",
+   "author": "Marcus Buckingham and Curt Coffman",
+   "note": "Could have been an essay rather than a book, yet still fascinating insights on managing people.",
+   "spine": {
+    "bg": "#f5f7f9",
+    "ink": "#111111",
+    "pages": 255,
+    "cover": 427610,
+    "olid": "OL16991995W"
+   }
+  },
+  {
+   "n": 211,
+   "title": "Scaling People: Tactics for Management and Company Building",
+   "author": "Claire Hughes Johnson",
+   "note": "In the grand tradition of the best textbooks: deeply insightful, powerful reference material, a must read, and painfully dry.",
+   "spine": {
+    "bg": "#97724c",
+    "ink": "#ffffff",
+    "pages": 480,
+    "cover": 13555875,
+    "olid": "OL27630278W"
+   }
+  },
+  {
+   "n": 210,
+   "title": "The Fourth Turning Is Here",
+   "author": "Neil Howe",
+   "note": "Would have been twice as good if it was half as long. I don't believe the future is knowable, but a compelling argument about the rhythms of Anglo-American society.",
+   "spine": {
+    "bg": "#b71c23",
+    "ink": "#ffffff",
+    "pages": 209,
+    "cover": 14375051,
+    "olid": "OL29243970W"
+   }
+  },
+  {
+   "n": 209,
+   "title": "The Wager: A Tale of Shipwreck, Mutiny and Murder",
+   "author": "David Grann",
+   "note": "Reads like a fiction thriller. A wild, entertaining, visceral look at life in the 19th century at sea, and all true.",
+   "spine": {
+    "pages": 432,
+    "olid": "OL42430191W"
+   }
+  },
+  {
+   "n": 208,
+   "title": "Marriage and Civilization: How Monogamy Made Us Human",
+   "author": "William Tucker",
+   "note": "I love a book that changes my broad view of the world, and this delivers.",
+   "spine": {
+    "pages": 256,
+    "olid": "OL21064164W"
+   }
+  },
+  {
+   "n": 207,
+   "title": "A Billion Wicked Thoughts: What the World's Largest Experiment Reveals about Human Desire",
+   "author": "Sai Gaddam , Ogi Ogas",
+   "note": "I'll never look at women the same way again.",
+   "spine": {
+    "bg": "#473b35",
+    "ink": "#ffffff",
+    "pages": 416,
+    "cover": 8444304,
+    "olid": "OL19333286W"
+   }
+  },
+  {
+   "n": 206,
+   "title": "How Big Things Get Done: The Surprising Factors That Determine the Fate of Every Project, from Home Renovations to Space Exploration and Everything In Between",
+   "author": "Bent Flyvbjerg, Dan Gardner",
+   "note": "A must read for any tax payer, project manager, or leader. Just remarkable.",
+   "spine": {
+    "bg": "#ea4e26",
+    "ink": "#111111",
+    "pages": 360,
+    "cover": 13247891,
+    "olid": "OL28442176W"
+   }
+  },
+  {
+   "n": 205,
+   "title": "Sulla: The Last Republican",
+   "author": "Arthur Keaveney",
+   "note": "The poorly written biography of Rome’s greatest hero, villain, and fool.",
+   "spine": {
+    "bg": "#030304",
+    "ink": "#ffffff",
+    "cover": 9995569,
+    "olid": "OL13639054W"
+   }
+  },
+  {
+   "n": 204,
+   "title": "How To Raise Successful People: Simple Lessons for Radical Results",
+   "author": "Esther Wojcicki",
+   "note": "Should be required reading in 12th grade.",
+   "spine": {
+    "bg": "#fdfce4",
+    "ink": "#111111",
+    "pages": 288,
+    "cover": 8796926,
+    "olid": "OL20152315W"
+   }
+  },
+  {
+   "n": 203,
+   "title": "Powers and Thrones: A New History of the Middle Ages",
+   "author": "Dan Jones",
+   "note": "An engrossing look at the world on the eve of the Western miracle.",
+   "spine": {
+    "bg": "#07282b",
+    "ink": "#ffffff",
+    "pages": 720,
+    "cover": 11103696,
+    "olid": "OL24487940W"
+   }
+  },
+  {
+   "n": 202,
+   "title": "Is Eating People Wrong?: Great Legal Cases and How They Shaped the World",
+   "author": "Allan C. Hutchinson",
+   "note": "Despite the typos a great mind expander.",
+   "spine": {
+    "bg": "#f9faf5",
+    "ink": "#111111",
+    "pages": 260,
+    "cover": 9725118,
+    "olid": "OL15457010W"
+   }
+  },
+  {
+   "n": 201,
+   "title": "Ten Drugs: How Plants, Powders, and Pills Have Shaped the History of Medicine",
+   "author": "Thomas Hager",
+   "note": "A good overview of the major innovations in medicine.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#0367b3",
+    "pages": 312,
+    "cover": 8802604,
+    "olid": "OL20157519W"
+   }
+  },
+  {
+   "n": 200,
+   "title": "Profiles in Ignorance: How America's Politicians Got Dumb and Dumber",
+   "author": "Andy Borowitz",
+   "note": "An interesting premise undermined by a middling mind stunted by the disease of partisanship. Nearly clutches victory from the jaws of defeat in epilogue. Nearly.",
+   "spine": {
+    "bg": "#f2edea",
+    "ink": "#111111",
+    "pages": 161,
+    "cover": 13768386,
+    "olid": "OL27807480W"
+   }
+  },
+  {
+   "n": 199,
+   "title": "For Blood and Money: Billionaires, Biotech, and the Quest for a Blockbuster Drug",
+   "author": "Nathan Vardi",
+   "note": "A terrific story of blood cancer medicine development and innovation.",
+   "spine": {
+    "bg": "#c63b37",
+    "ink": "#ffffff",
+    "cover": 13181083,
+    "olid": "OL28352037W"
+   }
+  },
+  {
+   "n": 198,
+   "title": "The Rise and Fall of Ancient Egypt",
+   "author": "Toby Wilkinson",
+   "note": "Somehow the author takes the profound fascination that ancient Egypt often engenders (and does in me) and makes it boring.",
+   "spine": {
+    "bg": "#fcfcfc",
+    "ink": "#111111",
+    "pages": 646,
+    "cover": 9836729,
+    "olid": "OL16962945W"
+   }
+  },
+  {
+   "n": 197,
+   "title": "Phasers on Stun!: How the Making (and Remaking) of Star Trek Changed the World",
+   "author": "Ryan Britt",
+   "note": "A fun read for a fan (like me).",
+   "spine": {
+    "bg": "#fafdfc",
+    "ink": "#171819",
+    "cover": 12780796,
+    "olid": "OL26592312W"
+   }
+  },
+  {
+   "n": 196,
+   "title": "The Silk Roads: A New History of the World",
+   "author": "Peter Frankopan",
+   "note": "It’s not often a 500 page book undermines its own grand premise in chapter 1. Still, a wonderful account written by a profoundly biased author, unabashedly basking in his own ignorance.",
+   "spine": {
+    "bg": "#3a2955",
+    "ink": "#ffffff",
+    "pages": 128,
+    "cover": 8963642,
+    "olid": "OL19666939W"
+   }
+  },
+  {
+   "n": 195,
+   "title": "The Seven Fat Years",
+   "author": "Robert L. Bartley",
+   "note": "In 1978 four men met at a restaurant in DC called Michael 1 to save the world, and they did. This is their story. Read it to understand today's fight against inflation.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#111111",
+    "pages": 349,
+    "cover": 3992596,
+    "olid": "OL2428351W"
+   }
+  },
+  {
+   "n": 194,
+   "title": "The Great Inflation and Its Aftermath: The Past and Future of American Affluence",
+   "author": "Robert J. Samuelson",
+   "note": "A fascinating, and timely look at the inflation in the 70s. Want to understand what is happening right now? Read this book.",
+   "spine": {
+    "bg": "#fcfcfc",
+    "ink": "#111111",
+    "pages": 288,
+    "cover": 8655336,
+    "olid": "OL2929384W"
+   }
+  },
+  {
+   "n": 193,
+   "title": "American Made: What Happens to People When Work Disappears",
+   "author": "Farah Stockman",
+   "note": "The tale of a coastal elite finding out that 65 million Americans are not white collar. Still a great read.",
+   "spine": {
+    "bg": "#0a160b",
+    "ink": "#ffffff",
+    "pages": 432,
+    "cover": 12198508,
+    "olid": "OL25911898W"
+   }
+  },
+  {
+   "n": 192,
+   "title": "Mortal Republic: How Rome Fell into Tyranny",
+   "author": "Edward J. Watts",
+   "note": "A deeply fascinating and terrifying look at how the great Roman Republic fell into The Roman Empire. Prescient?",
+   "spine": {
+    "bg": "#263359",
+    "ink": "#ffffff",
+    "pages": 352,
+    "cover": 12367862,
+    "olid": "OL21663475W"
+   }
+  },
+  {
+   "n": 191,
+   "title": "The Price of Time: The Real Story of Interest",
+   "author": "Eddie Chancellor",
+   "note": "An engrossing history of interest rates. It would have been a better, more compelling read if it were 100 pages shorter, but still a terrific romp.",
+   "spine": {
+    "olid": "OL29247621W"
+   }
+  },
+  {
+   "n": 190,
+   "title": "The Crusades: The Authoritative History of the War for the Holy Land",
+   "author": "Thomas Asbridge",
+   "note": "I wanted a comprehensive contained history of The Crusades, and this delivered. Gripping, fair, balanced, and refreshingly modest.",
+   "spine": {
+    "bg": "#999389",
+    "ink": "#251b14",
+    "pages": 784,
+    "cover": 6298628,
+    "olid": "OL14936405W"
+   }
+  },
+  {
+   "n": 189,
+   "title": "The Great Demographic Reversal",
+   "author": "Charles Goodhart, Manoj Pradhan",
+   "note": "A fascinating look at one of the major trends underway that will have sweeping global consequences.",
+   "spine": {
+    "bg": "#014463",
+    "ink": "#f6f8f9",
+    "pages": 311,
+    "cover": 10294428,
+    "olid": "OL20922714W"
+   }
+  },
+  {
+   "n": 188,
+   "title": "The Twelve Caesars",
+   "author": "Suetonius",
+   "note": "A wild read from ancient Imperial Rome, with a personal look at some of the early rulers.",
+   "spine": {
+    "bg": "#fcf6e6",
+    "ink": "#111111",
+    "pages": 432,
+    "cover": 9025365,
+    "olid": "OL20358651W"
+   }
+  },
+  {
+   "n": 187,
+   "title": "Danger Zone: The Coming Conflict with China",
+   "author": "Hal Brands",
+   "note": "Delenda est Beijing.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#111111",
+    "pages": 288,
+    "cover": 12568375,
+    "olid": "OL27055234W"
+   }
+  },
+  {
+   "n": 186,
+   "title": "How the World Really Works: A Scientist’s Guide to Our Past, Present and Future",
+   "author": "Vaclav Smil",
+   "note": "Cliffs notes for the world of 2000. But finally a decent book by this guy.",
+   "spine": {
+    "bg": "#66a9f9",
+    "ink": "#111111",
+    "pages": 368,
+    "cover": 12777538,
+    "olid": "OL25283119W"
+   }
+  },
+  {
+   "n": 185,
+   "title": "Beyond Measure: The Hidden History of Measurement from Cubits to Quantum Constants",
+   "author": "James Vincent",
+   "note": "Another insufferable European in love with the metric system writes a sometimes enjoyable history of measurement.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#111111",
+    "pages": 424,
+    "cover": 12568376,
+    "olid": "OL26773580W"
+   }
+  },
+  {
+   "n": 184,
+   "title": "Crown & Sceptre: A New History of the British Monarchy, from William the Conqueror to Elizabeth II",
+   "author": "Tracy Borman",
+   "note": "An enjoyable history of the English monarchy.",
+   "spine": {
+    "bg": "#e5e3ca",
+    "ink": "#040304",
+    "pages": 576,
+    "cover": 11409687,
+    "olid": "OL24696103W"
+   }
+  },
+  {
+   "n": 183,
+   "title": "When McKinsey Comes to Town",
+   "author": "Walt Bogdanich, Michael Forsythe",
+   "note": "Neither fair nor balanced, but a compelling story of avarice, amorality, and anti-Americanism (the parts on China are chilling reading).",
+   "spine": {
+    "bg": "#1b1b19",
+    "ink": "#ffffff",
+    "pages": 624,
+    "cover": 12975794,
+    "olid": "OL27810387W"
+   }
+  },
+  {
+   "n": 182,
+   "title": "For Profit: A History of Corporations",
+   "author": "William Magnuson",
+   "note": "Magnificent if you don't read history or biography, unevenly fascinating if you do.",
+   "spine": {
+    "bg": "#ece8db",
+    "ink": "#111111",
+    "pages": 368,
+    "cover": 13768399,
+    "olid": "OL27850286W"
+   }
+  },
+  {
+   "n": 181,
+   "title": "Greenlights",
+   "author": "Matthew McConaughey",
+   "note": "Trippy and glorious.",
+   "spine": {
+    "bg": "#f1dcc9",
+    "ink": "#342b26",
+    "pages": 304,
+    "cover": 10512439,
+    "olid": "OL21911019W"
+   }
+  },
+  {
+   "n": 180,
+   "title": "Adrift: America in 100 Charts",
+   "author": "Scott Galloway",
+   "note": "The author should stick to essays.",
+   "spine": {
+    "bg": "#f6f3ec",
+    "ink": "#111111",
+    "pages": 256,
+    "cover": 13028643,
+    "olid": "OL27775072W"
+   }
+  },
+  {
+   "n": 179,
+   "title": "The Power Law: Inside Silicon Valley's Venture Capital Machine",
+   "author": "Sebastian Mallaby",
+   "note": "Wonderfully written, fascinating for anyone in tech or who wants to understand one of the pieces that makes our country great, but also falls victim to the disease of the biography: falling in love with your subject.",
+   "spine": {
+    "bg": "#ede477",
+    "ink": "#111111",
+    "pages": 376,
+    "cover": 12855991,
+    "olid": "OL25328015W"
+   }
+  },
+  {
+   "n": 178,
+   "title": "Entangled Life: How Fungi Make Our Worlds, Change Our Minds & Shape Our Futures",
+   "author": "Merlin Sheldrake",
+   "note": "An eye-opening account of the fungal world we all live in.",
+   "spine": {
+    "bg": "#080704",
+    "ink": "#ffffff",
+    "pages": 368,
+    "cover": 10152882,
+    "olid": "OL20758206W"
+   }
+  },
+  {
+   "n": 177,
+   "title": "Red Roulette: An Insider's Story of Wealth, Power, Corruption and Vengeance in Today's China",
+   "author": "Desmond Shum",
+   "note": "China is an empire of evil and a threat to anyone that values liberty and justice. A chilling read.",
+   "spine": {
+    "bg": "#c9171b",
+    "ink": "#ffffff",
+    "pages": 320,
+    "cover": 11946544,
+    "olid": "OL25030359W"
+   }
+  },
+  {
+   "n": 176,
+   "title": "Predatory Thinking",
+   "author": "Dave Trott",
+   "note": "An entertaining, light read about lessons from the agency trenches.",
+   "spine": {
+    "bg": "#c2bca6",
+    "ink": "#111111",
+    "pages": 272,
+    "cover": 9335427,
+    "olid": "OL20667714W"
+   }
+  },
+  {
+   "n": 175,
+   "title": "The Last Emperor of Mexico: The Dramatic Story of the Habsburg Archduke Who Created a Kingdom in the New World",
+   "author": "Edward Shawcross",
+   "note": "When folly meets hubris. A wild tale of history well-told.",
+   "spine": {
+    "bg": "#484947",
+    "ink": "#ffffff",
+    "pages": 336,
+    "cover": 15087526,
+    "olid": "OL43402644W"
+   }
+  },
+  {
+   "n": 174,
+   "title": "Napoleon: A Life",
+   "author": "Andrew Roberts",
+   "note": "An engrossing biography of a man who put his own ambition above all else. Napoleon comes off as both a genuis and in some ways quite limited.",
+   "spine": {
+    "bg": "#0b0b08",
+    "ink": "#ebd4a7",
+    "pages": 926,
+    "cover": 9133218,
+    "olid": "OL17322244W"
+   }
+  },
+  {
+   "n": 173,
+   "title": "Empire: How Britain Made the Modern World",
+   "author": "Niall Ferguson",
+   "note": "The author isn't able to keep the narrative thread tight, but the premise is compelling and well-supported by the facts: We live in a world created by The British Empire. Still, an important and fascinating read.",
+   "spine": {
+    "bg": "#fcfcfc",
+    "ink": "#111111",
+    "pages": 404,
+    "cover": 106652,
+    "olid": "OL792938W"
+   }
+  },
+  {
+   "n": 172,
+   "title": "Applied Wisdom: 700 Witticisms to Save Your Ass(ets)",
+   "author": "Alexander Ineichen",
+   "note": "A wonderful collection of financial wisdom. If your world view is like Warren Buffet, read it.",
+   "spine": {
+    "bg": "#fcfdfd",
+    "ink": "#262a67",
+    "pages": 352,
+    "cover": 11435548,
+    "olid": "OL24711955W"
+   }
+  },
+  {
+   "n": 171,
+   "title": "Trans: When Ideology Meets Reality",
+   "author": "Helen Joyce",
+   "note": "One of two books I read to get perspective on gender identity. Eye-opening and a must read.",
+   "spine": {
+    "bg": "#fdfefe",
+    "ink": "#111111",
+    "pages": 320,
+    "cover": 10828744,
+    "olid": "OL24312206W"
+   }
+  },
+  {
+   "n": 170,
+   "title": "Nonbinary: Memoirs of Gender and Identity",
+   "author": "Various",
+   "note": "Argues that many gender identiy issues are untreated mental illness. I'm not sure how I feel about that.",
+   "spine": {
+    "bg": "#fdfdf2",
+    "ink": "#111111",
+    "pages": 288,
+    "cover": 8801333,
+    "olid": "OL20156250W"
+   }
+  },
+  {
+   "n": 169,
+   "title": "The Smartest Guys in the Room: The Amazing Rise and Scandalous Fall of Enron",
+   "author": "Bethany McLean, Peter Elkind",
+   "note": "A little long but a wonderful account of an insane fraud. So good.",
+   "spine": {
+    "bg": "#a61817",
+    "ink": "#ffffff",
+    "pages": 464,
+    "cover": 6968592,
+    "olid": "OL13294327W"
+   }
+  },
+  {
+   "n": 168,
+   "title": "The Most Powerful Idea in the World",
+   "author": "William Rosen",
+   "note": "A big idea book that delivers.",
+   "spine": {
+    "bg": "#a59678",
+    "ink": "#171515",
+    "pages": 370,
+    "cover": 13065210,
+    "olid": "OL15531250W"
+   }
+  },
+  {
+   "n": 167,
+   "title": "Putin's People: How the KGB Took Back Russia and Then Took On the West",
+   "author": "Catherine Belton",
+   "note": "If you want to understand why Putin invaded Ukraine, read this book.",
+   "spine": {
+    "bg": "#292624",
+    "ink": "#ffffff",
+    "pages": 647,
+    "cover": 10434819,
+    "olid": "OL21873594W"
+   }
+  },
+  {
+   "n": 166,
+   "title": "The Greatest Salesman in the World",
+   "author": "Og Mandino",
+   "note": "Weird, but some good lessons.",
+   "spine": {
+    "bg": "#7b85c5",
+    "ink": "#111111",
+    "pages": 111,
+    "cover": 8458650,
+    "olid": "OL2642712W"
+   }
+  },
+  {
+   "n": 165,
+   "title": "The Lords of Easy Money: How the Federal Reserve Broke the American Economy",
+   "author": "Christopher Leonard",
+   "note": "One of those books that makes a decade watching the economy be completely bonkers suddenly make sense. Wonderfully written, and will be considered prescient when the current bubble inevitably bursts.",
+   "spine": {
+    "bg": "#e31e25",
+    "ink": "#ffffff",
+    "pages": 384,
+    "cover": 13287664,
+    "olid": "OL25455333W"
+   }
+  },
+  {
+   "n": 164,
+   "title": "Career and Family: Women's Century-Long Journey Toward Equity",
+   "author": "Claudia Goldin",
+   "note": "The best books convincingly challenge conventional wisdom with data and reality. The conclusion of this book will be hard to accept for many, but as they say, them's the facts.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#111111",
+    "pages": 328,
+    "cover": 14533491,
+    "olid": "OL25321782W"
+   }
+  },
+  {
+   "n": 163,
+   "title": "Sandworm: A New Era of Cyberwar and the Hunt for the Kremlin's Most Dangerous Hackers",
+   "author": "Andy Greenberg",
+   "note": "A skilled written exposé of the history and state of state-sponsored Russian cyber warfare. Even more timely with the current crisis in Ukraine.",
+   "spine": {
+    "bg": "#070707",
+    "ink": "#f7f7f7",
+    "pages": 368,
+    "cover": 10105047,
+    "olid": "OL20806093W"
+   }
+  },
+  {
+   "n": 162,
+   "title": "The Fatal Conceit: The Errors of Socialism",
+   "author": "Friedrich A. Hayek",
+   "note": "Appallingly written, but the central thesis is powerfully persuasive. Despite a century of murder, poverty, and terror, hope mystifyingly springs eternal for socialism.",
+   "spine": {
+    "bg": "#f4f3eb",
+    "ink": "#111111",
+    "pages": 192,
+    "cover": 141233,
+    "olid": "OL8099747W"
+   }
+  },
+  {
+   "n": 161,
+   "title": "The Writing of the Gods: The Race to Decode the Rosetta Stone",
+   "author": "Edward Dolnick",
+   "note": "Well written linguistic detective story of the decoding of ancient Egyptian hieroglyphs. Wild and unexpected.",
+   "spine": {
+    "bg": "#080808",
+    "ink": "#d7d7d7",
+    "pages": 169,
+    "cover": 12038483,
+    "olid": "OL25633241W"
+   }
+  },
+  {
+   "n": 160,
+   "title": "Grant",
+   "author": "Ron Chernow",
+   "note": "Chernow tells an engrossing story of one of the most misunderstood Americans. The finest fighting General ever born in America. All of us today owe our lives to the talent of Grant and the virtue of Lincoln.",
+   "spine": {
+    "bg": "#151418",
+    "ink": "#bb8968",
+    "pages": 1104,
+    "cover": 11521312,
+    "olid": "OL17883071W"
+   }
+  },
+  {
+   "n": 159,
+   "title": "Numbers Don’t Lie: 71 Things You Need to Know About the World",
+   "author": "Vaclav Smil",
+   "note": "You remember that painfully naive European during your study abroad that liked to point out all the reasons he thought America was not exceptional? He wrote a book and it's as uninformed as you would expect.",
+   "spine": {
+    "bg": "#880306",
+    "ink": "#fbfbfa",
+    "pages": 384,
+    "cover": 10482054,
+    "olid": "OL21680958W"
+   }
+  },
+  {
+   "n": 158,
+   "title": "Faraday, Maxwell, and the Electromagnetic Field: How Two Men Revolutionized Physics",
+   "author": "Nancy Forbes and Basil Mahon",
+   "note": "An illuminating read about the discovery of electricity.",
+   "spine": {
+    "bg": "#e1e0ce",
+    "ink": "#050407",
+    "pages": 320,
+    "cover": 7401917,
+    "olid": "OL17323393W"
+   }
+  },
+  {
+   "n": 157,
+   "title": "The Rise and Fall of the Dinosaurs: A New History of a Lost World",
+   "author": "Stephen Brusatte",
+   "note": "A good, not great, history of paleontology. Obvious in retrospect, but a keen reminder that paleontologists fall into the same trap as archeologists.",
+   "spine": {
+    "bg": "#ebe7db",
+    "ink": "#45392b",
+    "pages": 404,
+    "cover": 14615391,
+    "olid": "OL19738300W"
+   }
+  },
+  {
+   "n": 156,
+   "title": "The Rise of Carry: The Dangerous Consequences of Volatility Suppression and the New Financial Order of Decaying Growth and Recurring Crisis",
+   "author": "Tim Lee, Jamie Lee, and Kevin Coldiron",
+   "note": "Not skillfully written, dense, but greatly broadened my understanding of the global economy by shining light on something I didn't even know existed. I suspect the authors are a bit off the reservation, so read with caution. But still read it.",
+   "spine": {
+    "bg": "#c12026",
+    "ink": "#ffffff",
+    "pages": 240,
+    "cover": 11936345,
+    "olid": "OL21650034W"
+   }
+  },
+  {
+   "n": 155,
+   "title": "The Splendid and the Vile: A Saga of Churchill, Family, and Defiance During the Blitz",
+   "author": "Erik Larson",
+   "note": "Holy moly this book is remarkable.",
+   "spine": {
+    "bg": "#030303",
+    "ink": "#ffffff",
+    "pages": 608,
+    "cover": 9293917,
+    "olid": "OL20651950W"
+   }
+  },
+  {
+   "n": 154,
+   "title": "Fall: The Mystery of Robert Maxwell",
+   "author": "John Preston",
+   "note": "A terrific page turner about a classic con man billionaire. Also a reminder that every business fraud is as same as it's fascinatingly different.",
+   "spine": {
+    "bg": "#06060b",
+    "ink": "#fbfbfb",
+    "pages": 384,
+    "cover": 11856510,
+    "olid": "OL21667329W"
+   }
+  },
+  {
+   "n": 153,
+   "title": "The Last Empire: The Final Days of the Soviet Union",
+   "author": "Serhii Plokhy",
+   "note": "A well-written and compelling narrative that offers a more thoughtful understanding of the fall of the Soviet Union than convention wisdom offers. The best kind of history book.",
+   "spine": {
+    "bg": "#d9dad9",
+    "ink": "#35363b",
+    "pages": 489,
+    "cover": 12607562,
+    "olid": "OL19977295W"
+   }
+  },
+  {
+   "n": 152,
+   "title": "Finite & Infinite Games",
+   "author": "James P. Carse",
+   "note": "Every philosophy book I've read (admittedly a short list) is written by a smart person with absolutely nothing to say. After reading this book my streak remains unbroken.",
+   "spine": {
+    "bg": "#dbd4b4",
+    "ink": "#395888",
+    "pages": 152,
+    "cover": 6609213,
+    "olid": "OL2669550W"
+   }
+  },
+  {
+   "n": 151,
+   "title": "The Rise of Theodore Roosevelt",
+   "author": "Edmund Morris",
+   "note": "An incredible biography about an incredible American. Proves that truth is better than fiction in the hands of a talented writer.",
+   "spine": {
+    "bg": "#14161b",
+    "ink": "#b8bbc5",
+    "pages": 886,
+    "cover": 230304,
+    "olid": "OL1962001W"
+   }
+  },
+  {
+   "n": 150,
+   "title": "Drive: The Surprising Truth About What Motivates",
+   "author": "Daniel H. Pink",
+   "note": "There's a certain kind of business book I stopped reading because they are consistently shallow and all of their value would have been better conveyed by a one page summary. I should have remembered that before picking up this largely useless read.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#111111",
+    "pages": 249,
+    "cover": 6404786,
+    "olid": "OL15016965W"
+   }
+  },
+  {
+   "n": 149,
+   "title": "Working Backwards: Insights, Stories, and Secrets from Inside Amazon",
+   "author": "Colin Bryar, Bill Carr",
+   "note": "A remarkable textbook about a remarkable company. Still a textbook though: dry, badly written, with fascinating content.",
+   "spine": {
+    "bg": "#182d53",
+    "ink": "#ffffff",
+    "pages": 304,
+    "cover": 10297403,
+    "olid": "OL20924654W"
+   }
+  },
+  {
+   "n": 148,
+   "title": "Junior: Writing Your Way Ahead In Advertising",
+   "author": "Thomas Kemeny",
+   "note": "A really insightful and fun read about how to write better copy. Just terrific. Great for anyone (like me) that wants to improve their writing.",
+   "spine": {
+    "bg": "#feffff",
+    "ink": "#111111",
+    "pages": 180,
+    "cover": 8793684,
+    "olid": "OL20149481W"
+   }
+  },
+  {
+   "n": 147,
+   "title": "Trump's Democrats",
+   "author": "Stephanie Muravchik, Jon Shields",
+   "note": "The best books give me a 180-degree change on how I  previously understood something important. This book delivers on that. I recommend it for any person on the political left.",
+   "spine": {
+    "pages": 200,
+    "olid": "OL21909724W"
+   }
+  },
+  {
+   "n": 146,
+   "title": "The Structure of Scientific Revolutions",
+   "author": "Thomas S. Kuhn",
+   "note": "A wonderful read that makes you see the world of scientific progress fundamentally different than you did before reading it. Terrific.",
+   "spine": {
+    "bg": "#ba7a02",
+    "ink": "#030302",
+    "pages": 210,
+    "cover": 6566386,
+    "olid": "OL3259254W"
+   }
+  },
+  {
+   "n": 145,
+   "title": "Democracy: A Life",
+   "author": "Paul Cartledge",
+   "note": "A vital topic covered by a writer not up to the task. Disappointing.",
+   "spine": {
+    "bg": "#e9ece6",
+    "ink": "#656b68",
+    "pages": 400,
+    "cover": 9238229,
+    "olid": "OL20024999W"
+   }
+  },
+  {
+   "n": 144,
+   "title": "The End of Everything: (Astrophysically Speaking)",
+   "author": "Katie Mack",
+   "note": "The best kind of science book: Wonderfully written, wonderfully accessible, and wonderfully fascinating.",
+   "spine": {
+    "bg": "#083867",
+    "ink": "#ffffff",
+    "pages": 240,
+    "cover": 10342810,
+    "olid": "OL21181790W"
+   }
+  },
+  {
+   "n": 143,
+   "title": "The Deepest South of All: True Stories from Natchez, Mississippi",
+   "author": "Richard Grant",
+   "note": "An entertaining and unique look at the legacy of slavery in the US through the lens of the most fascinating small town in America that you've never heard of.",
+   "spine": {
+    "bg": "#181717",
+    "ink": "#f5f5f5",
+    "pages": 288,
+    "cover": 10201372,
+    "olid": "OL20878268W"
+   }
+  },
+  {
+   "n": 142,
+   "title": "Manias, Panics, and Crashes: A History of Financial Crises",
+   "author": "Charles P. Kindleberger",
+   "note": "An insightful narrative history of financial bubbles for the last several hundred years. Helps you understand the future folly that is always around the corner.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#575757",
+    "pages": 304,
+    "cover": 4416578,
+    "olid": "OL1831957W"
+   }
+  },
+  {
+   "n": 141,
+   "title": "The Fall of the Roman Empire: A New History of Rome and the Barbarians",
+   "author": "Peter Heather",
+   "note": "Presents a compelling challenge to the convention wisdom of Roman decline. A terrific topic butchered by the author. Meandering and unfocused.",
+   "spine": {
+    "bg": "#0b0c0b",
+    "ink": "#e8f5e5",
+    "pages": 572,
+    "cover": 126163,
+    "olid": "OL3242717W"
+   }
+  },
+  {
+   "n": 140,
+   "title": "Carthage Must Be Destroyed: The Rise and Fall of an Ancient Civilization",
+   "author": "Richard Miles",
+   "note": "An admirable attempt to tell the story of the fall of Carthage from the North African perspective, but falls short given the insurmountable lack of historical record from this empire.",
+   "spine": {
+    "bg": "#8b7c66",
+    "ink": "#111111",
+    "pages": 520,
+    "cover": 12177471,
+    "olid": "OL15920564W"
+   }
+  },
+  {
+   "n": 139,
+   "title": "Billion Dollar Loser: The Epic Rise and Spectacular Fall of Adam Neumann and WeWork",
+   "author": "Reeves Wiedeman",
+   "note": "An engrossing story of sunken cost fallacy writ large. Also insight into the Great Age of Tech Venture Capital that we are all living through. Highly recommended.",
+   "spine": {
+    "bg": "#344795",
+    "ink": "#fafaf9",
+    "pages": 304,
+    "cover": 10862942,
+    "olid": "OL21690758W"
+   }
+  },
+  {
+   "n": 138,
+   "title": "Introduction to the Philosophy of History",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "note": "Not so much a book as an opaque diatribe. Some interesting ideas, but ultimately the facts don't support his thesis: As much as we don't want it to be true history mostly is random.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#111111",
+    "pages": 106,
+    "cover": 662173,
+    "olid": "OL678500W"
+   }
+  },
+  {
+   "n": 137,
+   "title": "Lights Out: Pride, Delusion, and the Fall of General Electric",
+   "author": "Ted Mann and Thomas Gryta",
+   "note": "A wonderfully entertaining read about how a cultural rot of misaligned incentives put in place by Jack Welch rotted the core of one of America's great businesses.",
+   "spine": {
+    "bg": "#081013",
+    "ink": "#f8f9f9",
+    "pages": 368,
+    "cover": 10302078,
+    "olid": "OL20934761W"
+   }
+  },
+  {
+   "n": 136,
+   "title": "The Radicalism of the American Revolution",
+   "author": "Gordon S. Wood",
+   "note": "A remarkably insightful book that gets to the very essence of America, and a keen reminder of what profound luck it is to be a part of this ride.",
+   "spine": {
+    "bg": "#f3f2e5",
+    "ink": "#111111",
+    "pages": 447,
+    "cover": 420298,
+    "olid": "OL2737450W"
+   }
+  },
+  {
+   "n": 135,
+   "title": "The Ride of a Lifetime: Lessons Learned from 15 Years as CEO",
+   "author": "Bob Iger",
+   "note": "Sometimes the most important parts of a business memoir are what didn't make the book. While Iger comes off as surprisingly shallow, there are many keen leadership lessons to learn from this read.",
+   "spine": {
+    "bg": "#959495",
+    "ink": "#14120d",
+    "pages": 288,
+    "cover": 8788773,
+    "olid": "OL20140592W"
+   }
+  },
+  {
+   "n": 134,
+   "title": "The Great Influenza",
+   "author": "John Barry",
+   "note": "A talented writer takes a deep look at the 1918 flu pandemic. Obviously a timely read, and just wonderful.",
+   "spine": {
+    "bg": "#343335",
+    "ink": "#fcf8fb",
+    "pages": 590,
+    "cover": 402769,
+    "olid": "OL7989229W"
+   }
+  },
+  {
+   "n": 133,
+   "title": "Very Important People: Status and Beauty in the Global Party Circuit",
+   "author": "Ashley Mears",
+   "note": "Stretched a bit thin to make it book length, but an interesting look at a big world invisible to most of us.",
+   "spine": {
+    "bg": "#2a2624",
+    "ink": "#ffffff",
+    "pages": 328,
+    "cover": 10120465,
+    "olid": "OL20818519W"
+   }
+  },
+  {
+   "n": 132,
+   "title": "Black Swan",
+   "author": "Nassim Nicholas Taleb",
+   "note": "For those that read similar books to those listed here, half of this you will already know. The other half, however, will be absolutely mind-bending. So good.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#111111",
+    "pages": 421,
+    "cover": 5721840,
+    "olid": "OL3295030W"
+   }
+  },
+  {
+   "n": 131,
+   "title": "A Practical Way to Get Rich and Die Trying",
+   "author": "John Roa",
+   "note": "The first book I know of written by a modern professional services company founder. As much bullshit as insight, which, coincidentally, is just like agency sales.",
+   "spine": {
+    "pages": 320,
+    "olid": "OL21683511W"
+   }
+  },
+  {
+   "n": 130,
+   "title": "Behind the Cloud: The Untold Story of Salesforce.com",
+   "author": "Marc Benioff",
+   "note": "I'm very late to this party, but a terrific read with some great business lessons. Salesforce is far more interesting a company than I expected.",
+   "spine": {
+    "bg": "#0379b7",
+    "ink": "#ffffff",
+    "pages": 278,
+    "cover": 6926229,
+    "olid": "OL16062424W"
+   }
+  },
+  {
+   "n": 129,
+   "title": "Black Rednecks and White Liberals",
+   "author": "Thomas Sowell",
+   "note": "We all live an echo chamber, whether we admit it or not. A terrific read that will expand your perspective.",
+   "spine": {
+    "bg": "#fdfbf7",
+    "ink": "#1d1d25",
+    "pages": 378,
+    "cover": 871948,
+    "olid": "OL1935799W"
+   }
+  },
+  {
+   "n": 128,
+   "title": "Caste: The Origins of Our Discontents",
+   "author": "Isabel Wilkerson",
+   "note": "As compelling (and enjoyable) as an intimate dinner with an anti-vaxxer.",
+   "spine": {
+    "bg": "#060504",
+    "ink": "#7b7774",
+    "pages": 496,
+    "cover": 10201429,
+    "olid": "OL20878310W"
+   }
+  },
+  {
+   "n": 127,
+   "title": "Apocalypse Never: Why Environmental Alarmism Hurts Us All",
+   "author": "Michael Shellenberger",
+   "note": "I'm an environmentalist. After reading this I am embarrassed by how misinformed I was.",
+   "spine": {
+    "bg": "#f3f4f7",
+    "ink": "#111111",
+    "pages": 432,
+    "cover": 10226321,
+    "olid": "OL20893703W"
+   }
+  },
+  {
+   "n": 126,
+   "title": "Cod: A Biography of the Fish that Changed the World",
+   "author": "Mark Kurlansky",
+   "note": "I had no idea that a little fish native to New England waters played such a big role in world history. Delightful.",
+   "spine": {
+    "bg": "#fdfdfc",
+    "ink": "#23242b",
+    "pages": 304,
+    "cover": 415115,
+    "olid": "OL2652869W"
+   }
+  },
+  {
+   "n": 125,
+   "title": "Enlightenment Now",
+   "author": "Steven Pinker",
+   "note": "A truly remarkable book. We could go a long way to fixing many of our toughest societal challenges if this was required reading your senior year in high school.",
+   "spine": {
+    "bg": "#171717",
+    "ink": "#ffffff",
+    "pages": 576,
+    "cover": 8147013,
+    "olid": "OL17848539W"
+   }
+  },
+  {
+   "n": 124,
+   "title": "The Mosquito: A Human History of Our Deadliest Predator",
+   "author": "Timothy C. Winegard",
+   "note": "Good, not great. More tell than show. Still, a fascinating topic and worth the read. This little insect has had profound impacts on the entire course of our species, continuously, since the start of human history.",
+   "spine": {
+    "bg": "#0b0c06",
+    "ink": "#ffffff",
+    "pages": 491,
+    "cover": 8757149,
+    "olid": "OL20091459W"
+   }
+  },
+  {
+   "n": 123,
+   "title": "Sam Walton: Made in America",
+   "author": "Sam Walton",
+   "note": "A remarkable memoir by a remarkable man. In the 2000s it was fashionable in the business press to bash Wal-Mart. Too little credit has been given to the titanic achievement of this iconic American retailer.",
+   "spine": {
+    "bg": "#f7f7f5",
+    "ink": "#080a07",
+    "pages": 271,
+    "cover": 371974,
+    "olid": "OL4291646W"
+   }
+  },
+  {
+   "n": 122,
+   "title": "A Splendid Exchange: How Trade Shaped the World",
+   "author": "William J. Bernstein",
+   "note": "A wonderful world history from the perspective of trade. Insightful, well-written, and thoroughly enjoyable. Required reading for anyone interested in history.",
+   "spine": {
+    "bg": "#b7c6ca",
+    "ink": "#111111",
+    "pages": 467,
+    "cover": 12627572,
+    "olid": "OL19966033W"
+   }
+  },
+  {
+   "n": 121,
+   "title": "The Anarchy: The Relentless Rise of the East India Company",
+   "author": "William Dalrymple",
+   "note": "A hugely enjoyable and insightful history of one the history's most important businesses. While I suspect the author was trying to emphasize the negatives of The Company, quite the opposite is effectively argued. A keen reminder of why one of the most crucial insights from Landes' Wealth and Poverty of Nations is asking what was there before.",
+   "spine": {
+    "bg": "#fefce7",
+    "ink": "#111111",
+    "pages": 576,
+    "cover": 9134924,
+    "olid": "OL20470129W"
+   }
+  },
+  {
+   "n": 120,
+   "title": "When I Stop Talking, You'll Know I'm Dead",
+   "author": "Jerry Weintraub",
+   "note": "A fascinating memoir of a remarkable producer in the modern entertainment business. And everything that entails.",
+   "spine": {
+    "bg": "#070707",
+    "ink": "#857c69",
+    "pages": 291,
+    "cover": 12174501,
+    "olid": "OL18721063W"
+   }
+  },
+  {
+   "n": 119,
+   "title": "Adventures in the Screen Trade",
+   "author": "William Goldman",
+   "note": "One part insider's guide to two decades of Hollywood and one part screenwriter training. A fun read by the writer of the beloved Princess Bride.",
+   "spine": {
+    "bg": "#373738",
+    "ink": "#ffffff",
+    "pages": 425,
+    "cover": 4277474,
+    "olid": "OL486965W"
+   }
+  },
+  {
+   "n": 118,
+   "title": "The Man Who Solved the Market",
+   "author": "Gregory Zuckerman",
+   "note": "A thrilling account of how the world's greatest investor became so successful. And no, this isn't about Warren Buffett.",
+   "spine": {
+    "bg": "#1a1a1a",
+    "ink": "#ffffff",
+    "pages": 359,
+    "cover": 9261176,
+    "olid": "OL20542025W"
+   }
+  },
+  {
+   "n": 117,
+   "title": "The Rise and Fall of the American Department Store",
+   "author": "Vicki Howard",
+   "note": "A fascinating history of American retail brutalized by morbid, dreary prose. Worth it, but only just barely because of how crucial the lessons from a century ago are relevant to retailers today.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#382b2b",
+    "pages": 304,
+    "cover": 8806668,
+    "olid": "OL20161096W"
+   }
+  },
+  {
+   "n": 116,
+   "title": "Nelson: Britannia's God of War",
+   "author": "Andrew Lambert",
+   "note": "Falls into the trap of academic writing: Instead of writing about the thing, it writes about other writing about the thing. Nelson, a remarkable historical figure, deserves a better biography.",
+   "spine": {
+    "bg": "#391714",
+    "ink": "#ffffff",
+    "pages": 446,
+    "cover": 11684805,
+    "olid": "OL3484736W"
+   }
+  },
+  {
+   "n": 115,
+   "title": "The Idea Factory: Bell Labs and the Great Age of American Innovation",
+   "author": "Jon Gertner",
+   "note": "Now I understand why Bill Gates' first stop on his time machine vacation would be Bell Labs in 1947. Terrific read. You must read The Rise and Fall of American Growth to fully understand what happened during this remarkable time.",
+   "spine": {
+    "bg": "#fdfefc",
+    "ink": "#111111",
+    "cover": 7272459,
+    "olid": "OL16184356W"
+   }
+  },
+  {
+   "n": 114,
+   "title": "Armies of Deliverance: A New History of the Civil War",
+   "author": "Elizabeth R. Varon",
+   "note": "A compelling and fascinating look at why the North fought the American Civil War. Wonderful read.",
+   "spine": {
+    "bg": "#e3e1d5",
+    "ink": "#3a353a",
+    "pages": 160,
+    "cover": 10586999,
+    "olid": "OL24170793W"
+   }
+  },
+  {
+   "n": 113,
+   "title": "Good Economics for Hard Times: Better Answers to Our Biggest Problems",
+   "author": "Abhijit V. Banerjee Esther Duflo",
+   "note": "Occasionally interesting and often misinformed. There is something about the field of economics -- the math perhaps? -- that often make economists painfully myopic. Sadly that is the case here.",
+   "spine": {
+    "bg": "#fdfaf4",
+    "ink": "#111111",
+    "pages": 416,
+    "cover": 9322264,
+    "olid": "OL20659791W"
+   }
+  },
+  {
+   "n": 112,
+   "title": "The Rise and Fall of American Growth",
+   "author": "Robert J. Gordon",
+   "note": "A big idea book that delivers. Truly a perspective changer for understanding so much of the remarkable promise, politics, and progress of the 20th century.",
+   "spine": {
+    "bg": "#9ba5b5",
+    "ink": "#111111",
+    "pages": 762,
+    "cover": 7422488,
+    "olid": "OL17343962W"
+   }
+  },
+  {
+   "n": 111,
+   "title": "No Forms. No Spam. No Cold Calls",
+   "author": "Latané Conant",
+   "note": "A fascinating, timely handbook by a remarkable marketing leader in the business to business sales space.",
+   "spine": {
+    "bg": "#120b0d",
+    "ink": "#0db9b2",
+    "cover": 14708690,
+    "olid": "OL27810759W"
+   }
+  },
+  {
+   "n": 110,
+   "title": "Upheaval",
+   "author": "Jared Diamond",
+   "note": "By the same author, the Pulitzer winner Guns, Germs, and Steel is one of my all time favorite books. This one is not his best, and I wouldn't recommend it.",
+   "spine": {
+    "bg": "#777877",
+    "ink": "#ffffff",
+    "pages": 512,
+    "cover": 12915207,
+    "olid": "OL20088560W"
+   }
+  },
+  {
+   "n": 109,
+   "title": "Why the West Rules—For Now: The Patterns of History, and What They Reveal About the Future",
+   "author": "Ian Morris",
+   "note": "Never has an author written so much and said so little. Also the first (and only) book where I am certain I am better read on the topic than the author. There are some salient points and some fascinating insights into some of the major drivers of historical trends, but overall it fails to deliver.",
+   "spine": {
+    "bg": "#f0f0cd",
+    "ink": "#111111",
+    "pages": 688,
+    "cover": 9124466,
+    "olid": "OL20458538W"
+   }
+  },
+  {
+   "n": 108,
+   "title": "The Grid: Electrical Infrastructure for a New Era",
+   "author": "Gretchen Bakke",
+   "note": "An insightful, enjoyable deep dive into a ubiquitous piece of our infrastructure we use every minute of every day but hardly notice. Also a timely read relating to Climate Change and renewable energy.",
+   "spine": {
+    "bg": "#58747b",
+    "ink": "#ffffff",
+    "pages": 352,
+    "cover": 12516365,
+    "olid": "OL20030969W"
+   }
+  },
+  {
+   "n": 107,
+   "title": "How Not to Be Wrong: The Power of Mathematical Thinking",
+   "author": "Jordan Ellenberg",
+   "note": "Both a love letter to math and an unofficial sequel to How to Lie with Statistics. A good read about how math is used to deceive. A bit scatter shot, but still quite enjoyable.",
+   "spine": {
+    "bg": "#0b7479",
+    "ink": "#ffffff",
+    "pages": 468,
+    "cover": 9930581,
+    "olid": "OL17062668W"
+   }
+  },
+  {
+   "n": 106,
+   "title": "Silos, Politics and Turf Wars: A Leadership Fable About Destroying the Barriers That Turn Colleagues Into Competitors",
+   "author": "Patrick Lencioni",
+   "note": "The second business fable I've read by this author and another instructive lesson delivered crisply. Recommended.",
+   "spine": {
+    "bg": "#686c86",
+    "ink": "#ffffff",
+    "pages": 239,
+    "cover": 5240661,
+    "olid": "OL1835390W"
+   }
+  },
+  {
+   "n": 105,
+   "title": "Creativity, Inc",
+   "author": "Amy Wallace and Edwin Catmull",
+   "note": "An engrossing history of Pixar, but, more crucially, a deeply insightful field guide to creating a corporate culture of creativity.",
+   "spine": {
+    "bg": "#ea2a1b",
+    "ink": "#0c0b07",
+    "pages": 368,
+    "cover": 13124793,
+    "olid": "OL17078912W"
+   }
+  },
+  {
+   "n": 104,
+   "title": "The First Billion Is the Hardest: Reflections on a Life of Comebacks and America's Energy Future",
+   "author": "T. Boone Pickens",
+   "note": "Oh man, this guy had fun at being alive. Great, fun memoir.",
+   "spine": {
+    "bg": "#020102",
+    "ink": "#c7ccc4",
+    "pages": 274,
+    "cover": 7102578,
+    "olid": "OL5274764W"
+   }
+  },
+  {
+   "n": 103,
+   "title": "Stay the Course: The Story of Vanguard and the Index Revolution",
+   "author": "John C. Bogle",
+   "note": "I'll quote Warren Buffett for my review: \"If a statue is ever erected to honor the person who has done the most for American investors, the hands down choice should be Jack Bogle.\" If you own any mutual funds read this book.",
+   "spine": {
+    "bg": "#363477",
+    "ink": "#ffffff",
+    "pages": 320,
+    "cover": 10092137,
+    "olid": "OL20796838W"
+   }
+  },
+  {
+   "n": 102,
+   "title": "The Art of the Pitch: Persuasion and Presentation Skills that Win Business",
+   "author": "Peter Coughter",
+   "note": "A highly useful instruction manual on how to give an amazing presentation for consulting gigs.",
+   "spine": {
+    "bg": "#8cc63d",
+    "ink": "#1a1818",
+    "pages": 240,
+    "cover": 8494785,
+    "olid": "OL16528861W"
+   }
+  },
+  {
+   "n": 101,
+   "title": "The Panic of 1819: The First Great Depression",
+   "author": "Andrew H. Browning",
+   "note": "A deep look at the first economic crisis in America is a fascinating lens for looking at American capitalism today. Terrific read.",
+   "spine": {
+    "bg": "#010101",
+    "ink": "#e4ebeb",
+    "pages": 450,
+    "cover": 8796471,
+    "olid": "OL20151949W"
+   }
+  },
+  {
+   "n": 100,
+   "title": "Dreyer’s English: An Utterly Correct Guide to Clarity and Style",
+   "author": "Benjamin Dreyer",
+   "note": "A hilarious, enjoyable guide to grammar and writing.",
+   "spine": {
+    "bg": "#31342c",
+    "ink": "#f5f2cc",
+    "pages": 312,
+    "cover": 8806564,
+    "olid": "OL20161012W"
+   }
+  },
+  {
+   "n": 99,
+   "title": "Call Sign Chaos: Learning to Lead",
+   "author": "Bing West and James N. Mattis",
+   "note": "The finest book on leadership I have ever read. The General is everything this country was designed to create. I don't need to know what his political leanings are; I wish he was President.",
+   "spine": {
+    "bg": "#f0ece1",
+    "ink": "#040403",
+    "pages": 320,
+    "cover": 9242456,
+    "olid": "OL20128997W"
+   }
+  },
+  {
+   "n": 98,
+   "title": "The Fall of the Ottomans: The Great War in the Middle East",
+   "author": "Eugene Rogan",
+   "note": "A wonderful and engrossing history of the the First World War focused on the often ignored middle eastern front. Long, but well written.",
+   "spine": {
+    "bg": "#f7f3ea",
+    "ink": "#231f20",
+    "pages": 512,
+    "cover": 7350616,
+    "olid": "OL17112758W"
+   }
+  },
+  {
+   "n": 97,
+   "title": "Meditations: A New Translation",
+   "author": "Marcus Aurelius and Gregory Hays",
+   "note": "Unlike anything I've ever read before, or likely will. An intimate and odd collection of the personal notes of the last great Emperor of Rome.",
+   "spine": {
+    "bg": "#fefee6",
+    "ink": "#030203",
+    "pages": 203,
+    "cover": 211529,
+    "olid": "OL1317211W"
+   }
+  },
+  {
+   "n": 96,
+   "title": "Nine Pints: A Journey Through the Money, Medicine, and Mysteries of Blood",
+   "author": "Rose George",
+   "note": "I thought this was going to be a deep science read on the wonders of blood but it's actually a policy book covering topics like the state of HIV and menstruation culture. It was OK.",
+   "spine": {
+    "bg": "#fdfefd",
+    "ink": "#d92428",
+    "pages": 368,
+    "cover": 9202386,
+    "olid": "OL19765142W"
+   }
+  },
+  {
+   "n": 95,
+   "title": "The Five Dysfunctions of a Team",
+   "author": "Patrick Lencioni",
+   "note": "A quick business fable style book about the importance of team work for organizations looking to execute. Good, pragmatic stuff.",
+   "spine": {
+    "bg": "#d41247",
+    "ink": "#ffffff",
+    "cover": 549590,
+    "olid": "OL19956925W"
+   }
+  },
+  {
+   "n": 94,
+   "title": "A Vital Question",
+   "author": "Nick Lane",
+   "note": "A fascinating theory on the evolutionary force that created complex cellular life from simple bacterial cells, with consequences for animals like us. Great read.",
+   "spine": {
+    "bg": "#010101",
+    "ink": "#ffffff",
+    "pages": 356,
+    "cover": 10014850,
+    "olid": "OL19663289W"
+   }
+  },
+  {
+   "n": 93,
+   "title": "Megamistakes: Forecasting and the Myth of Rapid Technological Change",
+   "author": "Steven Schnaars",
+   "note": "A delightful, quick out-of-print read about how bad people are at predicting technology trends. Written almost 30 years ago but so very relevant to the chatter about jobs going away today. Convinced me that my years-long belief that most American jobs were on the verge of disappearing was complete folly. I suspect jobs in 2040 will look just like today.",
+   "spine": {
+    "bg": "#9c9c79",
+    "ink": "#111111",
+    "pages": 202,
+    "cover": 4061393,
+    "olid": "OL2679626W"
+   }
+  },
+  {
+   "n": 92,
+   "title": "How to Lie with Statistics",
+   "author": "Darrell Huff",
+   "note": "A classic published in 1954. Hilarious and insightful about how easy it is to manipulate insights from data.",
+   "spine": {
+    "bg": "#fb5519",
+    "ink": "#111111",
+    "pages": 142,
+    "cover": 13115835,
+    "olid": "OL2975846W"
+   }
+  },
+  {
+   "n": 91,
+   "title": "The Predators' Ball: The Inside Story of Drexel Burnham and the Rise of the Junk Bond Raiders",
+   "author": "Connie Bruck",
+   "note": "I will read just about anything about the Wall Street excess in the 1980s, and this book does not disappoint. Really great inside account of what started the leveraged buyout era we still live in.",
+   "spine": {
+    "bg": "#a7342a",
+    "ink": "#ffffff",
+    "pages": 385,
+    "cover": 94826,
+    "olid": "OL3960564W"
+   }
+  },
+  {
+   "n": 90,
+   "title": "The Bonanza Kings: John Mackay and the Battle Over the Greatest Fortune in the American West",
+   "author": "Gregory Crouch",
+   "note": "A terrific account of the people that made money from the Comstock Lode. Focuses on John Mackay, the richest American you've never heard of.",
+   "spine": {
+    "bg": "#262a18",
+    "ink": "#ffffff",
+    "pages": 466,
+    "cover": 13145606,
+    "olid": "OL19745242W"
+   }
+  },
+  {
+   "n": 89,
+   "title": "The Lessons of History",
+   "author": "Will Durant",
+   "note": "Super fast read written by a Pulizer Prize winning duo behind massive history tomes (that I have not read) on the patterns they see from history.",
+   "spine": {
+    "bg": "#fffffe",
+    "ink": "#27646c",
+    "pages": 122,
+    "cover": 7240225,
+    "olid": "OL1073956W"
+   }
+  },
+  {
+   "n": 88,
+   "title": "It Doesn't Have to Be Crazy at Work",
+   "author": "Jason Fried, David Heinemeier Hansson",
+   "note": "Another interesting and fast read from the Basecamp kids. However, like all of their books and writing I fear that much of their advice is simply unrealistic as it is based on their unique position (which they don't even seem to understand is so unique): Owning a recurring revenue business with absolutely outrageous margins. I'm convinced if they ever published a profit and loss statement most people would write off all of their advice.",
+   "spine": {
+    "bg": "#231f20",
+    "ink": "#999797",
+    "pages": 238,
+    "cover": 8359215,
+    "olid": "OL18427651W"
+   }
+  },
+  {
+   "n": 87,
+   "title": "A Bright Shining Lie",
+   "author": "Neil Sheehan",
+   "note": "An extraordinary account of the Vietnam War. The breadth and yet personal depth of this book is a triumph.",
+   "spine": {
+    "bg": "#09040a",
+    "ink": "#98979a",
+    "pages": 861,
+    "cover": 5409332,
+    "olid": "OL3063447W"
+   }
+  },
+  {
+   "n": 86,
+   "title": "Fiasco: The American Military Adventure",
+   "author": "Thomas E. Ricks",
+   "note": "A sad and compelling analysis of the second US war in Iraq. The profound folly of the second Bush administration is hard to debate after reading this one. Many parallels with the Vietnam War, so reading this one right before A Bright Shining Lie was useful.",
+   "spine": {
+    "bg": "#ebeae5",
+    "ink": "#080505",
+    "pages": 482,
+    "cover": 111803,
+    "olid": "OL2688486W"
+   }
+  },
+  {
+   "n": 85,
+   "title": "Stuff Matters: Exploring the Marvelous Materials That Shape Our Man-Made World",
+   "author": "Mark Miodownik",
+   "note": "This reads like a love letter by an autistic person to materials science. Great science read.",
+   "spine": {
+    "bg": "#252122",
+    "ink": "#ffffff",
+    "pages": 272,
+    "cover": 8055563,
+    "olid": "OL17778974W"
+   }
+  },
+  {
+   "n": 84,
+   "title": "Who Is Michael Ovitz?",
+   "author": "Michael Ovitz",
+   "note": "I personally think Ovitz is one of the most extraordinary entrepreneurs of the 20th century and I don't think he gets his due. His memoir is terrific.",
+   "spine": {
+    "bg": "#ede7da",
+    "ink": "#4b4539",
+    "pages": 384,
+    "cover": 12800800,
+    "olid": "OL19749418W"
+   }
+  },
+  {
+   "n": 83,
+   "title": "The Box: How the Shipping Container Made the World Smaller and the World Economy Bigger",
+   "author": "Marc Levinson",
+   "note": "I love a big idea book that takes a unique view on a big issue. This one does not disappoint.",
+   "spine": {
+    "bg": "#335886",
+    "ink": "#d3e2f7",
+    "pages": 395,
+    "cover": 2549298,
+    "olid": "OL4988033W"
+   }
+  },
+  {
+   "n": 82,
+   "title": "The Prize: The Epic Quest for Oil, Money, and Power",
+   "author": "Daniel Yergin",
+   "note": "A comprehensive history of petroleum from discovery of oil to the time of publication (1990). Another book that changed my strong opinion that \"oil was evil\" to a much more (I hope) nuanced and accurate one. We live in the age of carbon, which reminds me I need to read a book about the carbon bubble.",
+   "spine": {
+    "bg": "#020202",
+    "ink": "#d96828",
+    "pages": 885,
+    "cover": 409010,
+    "olid": "OL2748135W"
+   }
+  },
+  {
+   "n": 81,
+   "title": "The Emperor of All Maladies: A Biography of Cancer",
+   "author": "Siddhartha Mukherjee",
+   "note": "A beautiful and sad book about cancer. What struck me is even after a century of medical research we still don't really understand the fundamental chemistry and biology of how cancer works.",
+   "spine": {
+    "bg": "#999989",
+    "ink": "#111111",
+    "pages": 582,
+    "cover": 11320203,
+    "olid": "OL15540668W"
+   }
+  },
+  {
+   "n": 80,
+   "title": "The Swerve: How the World Became Modern",
+   "author": "Stephen Greenblatt",
+   "note": "This is one of my all time favorite books. Incredibly well-written and well-argued theory as to what got us into and out of the dark ages, straight into our own Declaration of Independence. Good to read with How The Scots Invented the Modern World and Everything In It.",
+   "spine": {
+    "bg": "#2d3332",
+    "ink": "#ede3c6",
+    "pages": 356,
+    "cover": 6989637,
+    "olid": "OL16175780W"
+   }
+  },
+  {
+   "n": 79,
+   "title": "The Consciousness Instinct: Unraveling the Mystery of How the Brain Makes the Mind",
+   "author": "Michael Gazzaniga",
+   "note": "A great science read on how the latest theories of how a brain works and creates that extraordinary consciousness experience we all enjoy.",
+   "spine": {
+    "bg": "#fdfef3",
+    "ink": "#111111",
+    "pages": 281,
+    "cover": 10143330,
+    "olid": "OL19741249W"
+   }
+  },
+  {
+   "n": 78,
+   "title": "Army of None",
+   "author": "Paul Scharre",
+   "note": "This is the only book on this list I skipped reading some of. Some interesting ideas around warfare and automation, but, if what he writes is accurate I have grave concerns that our military leadership lacks a fundamental understanding of the microprocessor. When it comes to war silicon is the new gasoline.",
+   "spine": {
+    "bg": "#fcf8f6",
+    "ink": "#060605",
+    "pages": 436,
+    "cover": 8808893,
+    "olid": "OL19746016W"
+   }
+  },
+  {
+   "n": 77,
+   "title": "Do Open: How a Simple Email Newsletter Can Transform Your Business",
+   "author": "David Hieatt",
+   "note": "A really great, fast read on how to make email work. Also a sobering read as it forces you to accept how hard it is to make email work for your business. If anyone in your organization suggests creating an email newsletter to drive leads throw this book at their head (but, like, nicely).",
+   "spine": {
+    "bg": "#f4f0ef",
+    "ink": "#111111",
+    "pages": 160,
+    "cover": 10868826,
+    "olid": "OL24345443W"
+   }
+  },
+  {
+   "n": 76,
+   "title": "EQ Applied: The Real-World Guide to Emotional Intelligence",
+   "author": "Justin Bariso",
+   "note": "EQ is something I struggle with personally, so this was a helpful guide for me on how to think about what actually makes people act the way they do.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#020203",
+    "pages": 208,
+    "cover": 10417725,
+    "olid": "OL22055810W"
+   }
+  },
+  {
+   "n": 75,
+   "title": "Washington: A life",
+   "author": "Ron Chernow",
+   "note": "This might be the best biography I have ever read, both because of how well-written it is (Chernow is super talented) and because of how startling it was to find out that Washington wasn't a great figure in the traditional sense but rather it was almost as if he was designed to be exactly what we needed at the founding of our great republic.",
+   "spine": {
+    "bg": "#181615",
+    "ink": "#ffffff",
+    "pages": 928,
+    "cover": 11521277,
+    "olid": "OL15392376W"
+   }
+  },
+  {
+   "n": 74,
+   "title": "Bad Blood",
+   "author": "John Carreyrou",
+   "note": "The engrossing account by the Wall Street Journal reporter that took down a Silicon Valley superstar. So good.",
+   "spine": {
+    "bg": "#080809",
+    "ink": "#ffffff",
+    "pages": 352,
+    "cover": 12735651,
+    "olid": "OL17892614W"
+   }
+  },
+  {
+   "n": 73,
+   "title": "Where are the Customers' Yachts? Or, A Good Hard Look at Wall Street",
+   "author": "Fred Schwed",
+   "note": "A hilarious account of the perils of professional money management.",
+   "spine": {
+    "bg": "#d2bba8",
+    "ink": "#111111",
+    "pages": 215,
+    "cover": 13703721,
+    "olid": "OL3516563W"
+   }
+  },
+  {
+   "n": 72,
+   "title": "3 Kings: Diddy, Dr. Dre, Jay-Z and Hip-Hop's Multibillion-Dollar Rise",
+   "author": "Zack O'Malley Greenburg",
+   "note": "A fascinating look at the business of hip hop. I didn't expect Diddy to be the most impressive business person of the three.",
+   "spine": {
+    "pages": 314,
+    "olid": "OL19732628W"
+   }
+  },
+  {
+   "n": 71,
+   "title": "Let My People Go Surfing: The Education of a Reluctant Businessman",
+   "author": "Yvon Chouinard",
+   "note": "The memoir of the founder of Patagonia. Made me a devotee of the brand.",
+   "spine": {
+    "bg": "#020303",
+    "ink": "#697b94",
+    "pages": 260,
+    "cover": 6875301,
+    "olid": "OL16028960W"
+   }
+  },
+  {
+   "n": 70,
+   "title": "Blue Magic: The People, Power and Politics Behind the IBM Personal Computer",
+   "author": "James Chposky",
+   "note": "An out-of-print fascinating history of the first successful personal computer, or, how IBM created and lost a huge market. I think anyone in the tech industry would really enjoy this book.",
+   "spine": {
+    "bg": "#e7d8c7",
+    "ink": "#152756",
+    "pages": 228,
+    "cover": 8056613,
+    "olid": "OL17722968W"
+   }
+  },
+  {
+   "n": 69,
+   "title": "Good Profit: How Creating Value for Others Built One of the World's Most Successful Companies",
+   "author": "Charles Koch",
+   "note": "Say what you will about the politics of the Koch brothers (some is fair, some isn't), but Charles Koch's management of Koch Industries is one of the greatest success stories in the history of American capitalism.",
+   "spine": {
+    "bg": "#fdfefe",
+    "ink": "#111111",
+    "pages": 288,
+    "cover": 10461910,
+    "olid": "OL22444497W"
+   }
+  },
+  {
+   "n": 68,
+   "title": "Principles",
+   "author": "Ray Dalio",
+   "note": "After reading this book I can't decide if Ray has been successful because of or in spite of his lunatic approach to transparency in business. Still, some terrific wisdom in here. And I suspect he is a really good systems thinker when it comes to macro-economic issues.",
+   "spine": {
+    "bg": "#020101",
+    "ink": "#fcfcfc",
+    "pages": 592,
+    "cover": 8315355,
+    "olid": "OL18147675W"
+   }
+  },
+  {
+   "n": 67,
+   "title": "The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century",
+   "author": "Walter Scheidel",
+   "note": "A wonderful and depressing read on wealth inequality, one that changed my perspective on the topic considerably.",
+   "spine": {
+    "bg": "#363637",
+    "ink": "#ffffff",
+    "pages": 528,
+    "cover": 8835555,
+    "olid": "OL20186862W"
+   }
+  },
+  {
+   "n": 66,
+   "title": "A Thousand Days: John F. Kennedy in the White House",
+   "author": "Arthur M. Schlesinger Jr",
+   "note": "The author is by all accounts a fanboy of JFK, so you have to read this with that in mind, but boy this is a big, beautiful inside look at the Kennedy administration.",
+   "spine": {
+    "bg": "#010101",
+    "ink": "#ffffff",
+    "pages": 967,
+    "cover": 6569666,
+    "olid": "OL15123202W"
+   }
+  },
+  {
+   "n": 65,
+   "title": "Capitalism Without Capital: The Rise of the Intangible Economy",
+   "author": "Stian Westlake, Jonathan Haskel",
+   "note": "I love big idea books and this is one of of those. They make a compelling argument that the fundamental nature of the US economy has, for the first time in over 150 years, changed.",
+   "spine": {
+    "bg": "#444c56",
+    "ink": "#ffffff",
+    "pages": 149,
+    "cover": 8835481,
+    "olid": "OL20186801W"
+   }
+  },
+  {
+   "n": 64,
+   "title": "Getting Naked: A Business Fable About Shedding The Three Fears That Sabotage Client Loyalty",
+   "author": "Patrick Lencioni",
+   "note": "Another quick business fable style book about consulting. A super interesting read if you work in the services business.",
+   "spine": {
+    "bg": "#02094a",
+    "ink": "#ffffff",
+    "pages": 220,
+    "cover": 10864337,
+    "olid": "OL15187547W"
+   }
+  },
+  {
+   "n": 63,
+   "title": "SPQR: A History of Ancient Rome",
+   "author": "Mary Beard",
+   "note": "Makes an argument for what made Rome, Rome. Not what I expected or was taught in school and pretty damn fascinating. One of my all time favorite books.",
+   "spine": {
+    "bg": "#f7f7f4",
+    "ink": "#111111",
+    "pages": 644,
+    "cover": 7418788,
+    "olid": "OL17340134W"
+   }
+  },
+  {
+   "n": 62,
+   "title": "Everybody Lies: Big Data, New Data, and What the Internet Can Tell Us About Who We Really Are",
+   "author": "Seth Stephens-Davidowitz",
+   "note": "The rise of search engines, and Google especially, has given us something we have never had: A source of truth about what people actually believe. A very timely read.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#111111",
+    "pages": 355,
+    "cover": 8814605,
+    "olid": "OL20055677W"
+   }
+  },
+  {
+   "n": 61,
+   "title": "Clashing Over Commerce: A History of US Trade Policy",
+   "author": "Douglas Irwin",
+   "note": "I read this comprehensive history of US tariffs because I wanted to understand what they were and what was going to happen with Trump's. Very enjoyable read.",
+   "spine": {
+    "bg": "#d8c785",
+    "ink": "#111111",
+    "pages": 860,
+    "cover": 12426639,
+    "olid": "OL19751713W"
+   }
+  },
+  {
+   "n": 60,
+   "title": "Liar's Poker: Rising through the Wreckage on Wall Street",
+   "author": "Michael Lewis",
+   "note": "Another amazing look at greed and excess in 1980s Wall Street. Yes, please.",
+   "spine": {
+    "bg": "#ece704",
+    "ink": "#111111",
+    "pages": 304,
+    "cover": 204556,
+    "olid": "OL7944812W"
+   }
+  },
+  {
+   "n": 59,
+   "title": "Limping on Water: My 40-year adventure with one of America's outstanding communications companies",
+   "author": "Philip Beuth",
+   "note": "Capital Cities is the greatest company you have never heard of, formerly run by the duo Warren Buffet called probably the best managers of the twentieth century. An insiders account by an early and long time employee.",
+   "spine": {
+    "bg": "#484b54",
+    "ink": "#d9d5c8",
+    "pages": 360,
+    "cover": 9145362,
+    "olid": "OL20482414W"
+   }
+  },
+  {
+   "n": 58,
+   "title": "Barbarians at the Gate: The Fall of RJR Nabisco",
+   "author": "Bryan Burrough, John Helyar",
+   "note": "A deep look at one of the earliest and largest leveraged buyouts ever. Engrossing.",
+   "spine": {
+    "bg": "#da0526",
+    "ink": "#fbfbf9",
+    "pages": 550,
+    "cover": 4095854,
+    "olid": "OL1975260W"
+   }
+  },
+  {
+   "n": 57,
+   "title": "The Ascent of Gravity: The Quest to Understand the Force that Explains Everything",
+   "author": "Marcus Chown",
+   "note": "An enjoyable physics book for the masses, really the history and future of gravity research.",
+   "spine": {
+    "pages": 267,
+    "olid": "OL19732514W"
+   }
+  },
+  {
+   "n": 56,
+   "title": "Personal History",
+   "author": "Katharine Graham",
+   "note": "The Pulitzer prize winning autobiography of the owner and publisher of The Washington Post is startling for the author's vulnerability in the account of her life and the major US events she participated in, like Watergate. Simply extraordinary.",
+   "spine": {
+    "bg": "#030202",
+    "ink": "#f8f8f8",
+    "pages": 642,
+    "cover": 253955,
+    "olid": "OL3353250W"
+   }
+  },
+  {
+   "n": 55,
+   "title": "Hess: The Last Oil Baron",
+   "author": "Tina Davis, Jessica Resnick-Ault",
+   "note": "I did not find this book well-written.",
+   "spine": {
+    "bg": "#1b5f34",
+    "ink": "#fbfcfb",
+    "pages": 288,
+    "cover": 8975133,
+    "olid": "OL20314169W"
+   }
+  },
+  {
+   "n": 54,
+   "title": "The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success",
+   "author": "William N. Thorndike",
+   "note": "A look at leaders in business that drive real value for shareholders, the old-fashioned way.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#221e1f",
+    "pages": 251,
+    "cover": 9145342,
+    "olid": "OL16599653W"
+   }
+  },
+  {
+   "n": 53,
+   "title": "Powerhouse: The Untold Story of Hollywood's Creative Artists Agency",
+   "author": "James A. Miller",
+   "note": "This book is really an edited transcript of interviews of the people involved in the creation and dominance of the greatest talent agency in American history. I'm not sure I would read another book of this writing style, but it was a fascinating look at this impressive organization.",
+   "spine": {
+    "bg": "#9b9385",
+    "ink": "#111111",
+    "pages": 707,
+    "cover": 13102607,
+    "olid": "OL20027674W"
+   }
+  },
+  {
+   "n": 52,
+   "title": "I Love Capitalism! An American Story",
+   "author": "Kenneth Langone",
+   "note": "Capitalism is the greatest force of moral good in the history of our species. Don't believe me? Well, I have a reading list for you and this book is on it.",
+   "spine": {
+    "pages": 278,
+    "olid": "OL19743122W"
+   }
+  },
+  {
+   "n": 51,
+   "title": "Factfulness: Ten Reasons We're Wrong About the World--and Why Things Are Better Than You Think",
+   "author": "Anna Rosling Rönnlund, Hans Rosling, and Ola Rosling",
+   "note": "I like (though they don't) to remind my friends and family in conversation that if we had a parade every day for a decade it still would not be enough to celebrate the unprecedented elevation of literally billions of people from poverty to middle income that the West has achieved in the last seventy years. Don't believe me? Read this book and you just might.",
+   "spine": {
+    "bg": "#fcfcfc",
+    "ink": "#111111",
+    "pages": 352,
+    "cover": 8186237,
+    "olid": "OL17877260W"
+   }
+  },
+  {
+   "n": 50,
+   "title": "The People's Tycoon",
+   "author": "Steven Watts",
+   "note": "A beautiful biography of Henry Ford and the birth of American consumerism. Henry Ford was not the man you thought he was.",
+   "spine": {
+    "bg": "#020705",
+    "ink": "#e8d8a8",
+    "pages": 614,
+    "cover": 225943,
+    "olid": "OL2670786W"
+   }
+  },
+  {
+   "n": 49,
+   "title": "Against the Gods: The Remarkable Story of Risk",
+   "author": "Peter L. Bernstein",
+   "note": "A badly written account of the history of probability, which is a fascinating topic on its own but unintentionally funny when you read lots of books on Wall Street excess.",
+   "spine": {
+    "bg": "#383427",
+    "ink": "#ffffff",
+    "pages": 383,
+    "cover": 300823,
+    "olid": "OL3294011W"
+   }
+  },
+  {
+   "n": 48,
+   "title": "Sapiens: A Brief History of Humankind",
+   "author": "Yuval Noah Harari",
+   "note": "Not so much a history as an argument for what the unique trait that makes us human really is. If Harari was a stronger writer and had a better editor I'm convinced this would have won the Pulitzer. Required reading.",
+   "spine": {
+    "bg": "#fefbfa",
+    "ink": "#111111",
+    "pages": 456,
+    "cover": 8634250,
+    "olid": "OL17075811W"
+   }
+  },
+  {
+   "n": 47,
+   "title": "When Genius Failed: The Rise and Fall of Long-Term Capital Management",
+   "author": "Roger Lowenstein",
+   "note": "Oh man, if reading books about finance has taught me one thing it's that people are neurologically wired to believe future outcomes are predictable. Great book.",
+   "spine": {
+    "bg": "#2a2936",
+    "ink": "#ffffff",
+    "pages": 282,
+    "cover": 885122,
+    "olid": "OL3268118W"
+   }
+  },
+  {
+   "n": 46,
+   "title": "Turn the Ship Around!: A True Story of Turning Followers into Leaders",
+   "author": "L. David Marquet",
+   "note": "A really interesting and insightful read from a retired Submarine Captain on a different way to think about leadership.",
+   "spine": {
+    "bg": "#f8f8f7",
+    "ink": "#111111",
+    "pages": 236,
+    "cover": 8142531,
+    "olid": "OL17845539W"
+   }
+  },
+  {
+   "n": 45,
+   "title": "Shoe Dog: A Memoir by the Creator of Nike",
+   "author": "Phil Knight",
+   "note": "The history of the Nike as told by it's founder. Such a great read for anyone interested in business.",
+   "spine": {
+    "bg": "#fe4332",
+    "ink": "#111111",
+    "pages": 386,
+    "cover": 8858487,
+    "olid": "OL17825802W"
+   }
+  },
+  {
+   "n": 44,
+   "title": "The Guns of August",
+   "author": "Barbara W. Tuchman",
+   "note": "An incredible read about the folly that lead to the outbreak of World War I. A well-deserved Pulitzer winner. Reading this allegedly helped Kennedy deal with the Cuban missile crisis, whose deft handling (in doubt after Bay of Pigs) every American benefits from.",
+   "spine": {
+    "bg": "#a8aba4",
+    "ink": "#020202",
+    "pages": 575,
+    "cover": 6616967,
+    "olid": "OL3378527W"
+   }
+  },
+  {
+   "n": 43,
+   "title": "The First Tycoon: The Epic Life of Cornelius Vanderbilt",
+   "author": "T. J. Stiles",
+   "note": "Vanderbilt may have been the most fascinating son of a bitch of the nineteenth century. Also a great history of transportation, the dominant sector in that era.",
+   "spine": {
+    "bg": "#fcf9e8",
+    "ink": "#111111",
+    "pages": 371,
+    "cover": 6676377,
+    "olid": "OL4316955W"
+   }
+  },
+  {
+   "n": 42,
+   "title": "Narconomics: How to Run a Drug Cartel",
+   "author": "Tom Wainwright",
+   "note": "The result of using economics to understand the global drug trade. Multidisciplinary for the win.",
+   "spine": {
+    "bg": "#c6a902",
+    "ink": "#770604",
+    "pages": 310,
+    "cover": 13059156,
+    "olid": "OL17923994W"
+   }
+  },
+  {
+   "n": 41,
+   "title": "The Master Algorithm: How the Quest for the Ultimate Learning Machine Will Remake Our World",
+   "author": "Pedro Domingos",
+   "note": "I wanted to understand machine learning better so I read this book. A great introduction and deep dive into this newly popular realm of computer science.",
+   "spine": {
+    "bg": "#f47733",
+    "ink": "#111111",
+    "pages": 352,
+    "cover": 9321915,
+    "olid": "OL19663805W"
+   }
+  },
+  {
+   "n": 40,
+   "title": "Americana: A 400-Year History of American Capitalism",
+   "author": "Bhu Srinivasan",
+   "note": "An enjoyable comprehensive history of American business.",
+   "spine": {
+    "bg": "#feebd3",
+    "ink": "#111111",
+    "pages": 568,
+    "cover": 10710426,
+    "olid": "OL19718748W"
+   }
+  },
+  {
+   "n": 39,
+   "title": "Machine, Platform, Crowd: Harnessing Our Digital Future",
+   "author": "Andrew McAfee, Erik Brynjolfsson",
+   "note": "A light introduction to the major trends driving in technology right now.",
+   "spine": {
+    "bg": "#160c19",
+    "ink": "#ffffff",
+    "pages": 409,
+    "cover": 8829243,
+    "olid": "OL20058417W"
+   }
+  },
+  {
+   "n": 38,
+   "title": "Make Your Own Neural Network: A Gentle Journey Through the Mathematics of Neural Networks, and Making Your Own Using the Python Computer Language",
+   "author": "Tariq Rashid",
+   "note": "Another book I read to understand machine learning. Gets a little heavy into the math for non-practitioners, but still good.",
+   "spine": {
+    "bg": "#222254",
+    "ink": "#ffffff",
+    "pages": 222,
+    "cover": 13218934,
+    "olid": "OL20036972W"
+   }
+  },
+  {
+   "n": 37,
+   "title": "Three Scientists and Their Gods: Looking for Meaning in an Age of Information",
+   "author": "Robert Wright",
+   "note": "I don't know man, maybe I'm not old enough? This book was about three smart people who went a little off book in their old age. I did not enjoy it.",
+   "spine": {
+    "bg": "#968668",
+    "ink": "#111111",
+    "pages": 324,
+    "cover": 7109653,
+    "olid": "OL93478W"
+   }
+  },
+  {
+   "n": 36,
+   "title": "Benjamin Franklin",
+   "author": "Carl Van Doren",
+   "note": "A must-read about one of our important Founding Fathers.",
+   "spine": {
+    "bg": "#a89857",
+    "ink": "#332825",
+    "pages": 845,
+    "cover": 96023,
+    "olid": "OL4459891W"
+   }
+  },
+  {
+   "n": 35,
+   "title": "Judgment in managerial decision making",
+   "author": "Max H. Bazerman",
+   "note": "A touch dry, but interesting stuff about managing people in organizations.",
+   "spine": {
+    "bg": "#feea87",
+    "ink": "#111111",
+    "pages": 198,
+    "cover": 304343,
+    "olid": "OL1965645W"
+   }
+  },
+  {
+   "n": 34,
+   "title": "Platform Revolution: How Networked Markets Are Transforming the Economy - and How to Make Them Work for You",
+   "author": "Geoffrey G Parker, Marshall Van Alstyne, and Sangeet Paul Choudary",
+   "note": "This book really helped me grasp platform businesses, which is useful in today's technological scene.",
+   "spine": {
+    "bg": "#fdfdfb",
+    "ink": "#111111",
+    "pages": 336,
+    "cover": 9283851,
+    "olid": "OL20029923W"
+   }
+  },
+  {
+   "n": 33,
+   "title": "Hard Drive: Bill Gates and the Making of the Microsoft Empire",
+   "author": "James Wallace, Jim Erickson",
+   "note": "The story about a hugely talented, petulant geek that helped create the personal computer revolution. Terrific read.",
+   "spine": {
+    "bg": "#a3aca5",
+    "ink": "#272727",
+    "pages": 426,
+    "cover": 7446249,
+    "olid": "OL2630748W"
+   }
+  },
+  {
+   "n": 32,
+   "title": "Seeking Wisdom: From Darwin to Munger",
+   "author": "Peter Bevelin",
+   "note": "An attempt to distill the right way to think about things based on one of America's most wise elders: Charlie Munger.",
+   "spine": {
+    "bg": "#080909",
+    "ink": "#ffffff",
+    "pages": 328,
+    "cover": 9671797,
+    "olid": "OL9288328W"
+   }
+  },
+  {
+   "n": 31,
+   "title": "Outliers: The Story of Success",
+   "author": "Malcolm Gladwell",
+   "note": "Love him or hate him Gladwell writes some thought-provoking stuff.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#111111",
+    "pages": 320,
+    "cover": 10021591,
+    "olid": "OL5749847W"
+   }
+  },
+  {
+   "n": 30,
+   "title": "Yes!: 50 Scientifically Proven Ways to Be Persuasive",
+   "author": "Noah J. Goldstein, Steve J. Martin",
+   "note": "The science of why we are all stupid is useful to know.",
+   "spine": {
+    "bg": "#fdfdfd",
+    "ink": "#da2329",
+    "pages": 273,
+    "cover": 5424007,
+    "olid": "OL12438246W"
+   }
+  },
+  {
+   "n": 29,
+   "title": "Master of the Game: Steve Ross and the Creation of Time Warner",
+   "author": "Connie Bruck",
+   "note": "A book about how Steve Ross turned a family funeral home and Manhattan-based mob run parking lot company into the largest media empire in the world. If I could have a cocktail with any CEO, Ross would probably be it.",
+   "spine": {
+    "bg": "#685648",
+    "ink": "#ffffff",
+    "pages": 406,
+    "cover": 98959,
+    "olid": "OL3960562W"
+   }
+  },
+  {
+   "n": 28,
+   "title": "Living Within Limits: Ecology, Economics, and Population Taboos",
+   "author": "Garrett Hardin",
+   "note": "You know I really can't figure out if this guy is on to something or he's just another Malthus. Made me think though.",
+   "spine": {
+    "bg": "#b9c9b4",
+    "ink": "#111111",
+    "pages": 339,
+    "cover": 4000729,
+    "olid": "OL2725530W"
+   }
+  },
+  {
+   "n": 27,
+   "title": "In The Plex: How Google Thinks, Works, and Shapes Our Lives",
+   "author": "Steven Levy",
+   "note": "Enjoyable read into the origin of Google. Also a really funny bit about diapers.",
+   "spine": {
+    "bg": "#fefefe",
+    "ink": "#111111",
+    "pages": 424,
+    "cover": 7010312,
+    "olid": "OL16114174W"
+   }
+  },
+  {
+   "n": 26,
+   "title": "Titan: The Life of John D. Rockefeller, Sr.",
+   "author": "Ron Chernow",
+   "note": "Another Chernow gem. A must-read if you are interested in the history of the nineteenth century.",
+   "spine": {
+    "bg": "#2b2823",
+    "ink": "#ffffff",
+    "pages": 832,
+    "cover": 12373738,
+    "olid": "OL2665190W"
+   }
+  },
+  {
+   "n": 25,
+   "title": "The Selfish Gene",
+   "author": "Richard Dawkins",
+   "note": "Another book in the category of cracked my head open like an egg. A great book for an amateur (like me) to understand evolution.",
+   "spine": {
+    "bg": "#fefefd",
+    "ink": "#111111",
+    "pages": 352,
+    "cover": 133936,
+    "olid": "OL1966488W"
+   }
+  },
+  {
+   "n": 24,
+   "title": "The Industries of the Future",
+   "author": "Alec Ross",
+   "note": "A timely, sweeping analysis what the major growth industries of the next fifty years are. His former position in the Clinton State Department gives him a useful global perspective.",
+   "spine": {
+    "bg": "#ce092c",
+    "ink": "#ffffff",
+    "pages": 320,
+    "cover": 9227976,
+    "olid": "OL20586404W"
+   }
+  },
+  {
+   "n": 23,
+   "title": "Genome: The Autobiography of a Species in 23 Chapters",
+   "author": "Matt Ridley",
+   "note": "Delightful survey of the genes that make us who we are.",
+   "spine": {
+    "bg": "#253129",
+    "ink": "#ffffff",
+    "pages": 344,
+    "cover": 1315392,
+    "olid": "OL2078897W"
+   }
+  },
+  {
+   "n": 22,
+   "title": "The Third Chimpanzee",
+   "author": "Jared Diamond",
+   "note": "There are always interesting ideas to be found in a Diamond book, and this one doesn't disappoint.",
+   "spine": {
+    "bg": "#161418",
+    "ink": "#ffffff",
+    "pages": 432,
+    "cover": 12915215,
+    "olid": "OL276556W"
+   }
+  },
+  {
+   "n": 21,
+   "title": "Guns, Germs, and Steel",
+   "author": "Jared Diamond",
+   "note": "God damn this is a fucking great book. Just read it.",
+   "spine": {
+    "bg": "#010101",
+    "ink": "#ffffff",
+    "pages": 528,
+    "cover": 7884018,
+    "olid": "OL276558W"
+   }
+  },
+  {
+   "n": 20,
+   "title": "Andrew Carnegie",
+   "author": "Joseph Frazier Wall",
+   "note": "Carnegie was a titan of the twentieth century, and his life story is a fascinating rags to riches tale of hard work and heaps of luck.",
+   "spine": {
+    "bg": "#2a3535",
+    "ink": "#ffffff",
+    "pages": 1137,
+    "cover": 4066988,
+    "olid": "OL3344005W"
+   }
+  },
+  {
+   "n": 19,
+   "title": "Only the Paranoid Survive: How to Identify and Exploit the Crisis Points that Challenge Every Business",
+   "author": "Andy Grove",
+   "note": "An early and long-time CEO of Intel and one hell of a leader. This book recalls how he pulled off a rare feat for a successful, established company: a second act.",
+   "spine": {
+    "bg": "#f6f5fb",
+    "ink": "#08050a",
+    "pages": 217,
+    "cover": 241061,
+    "olid": "OL2355832W"
+   }
+  },
+  {
+   "n": 18,
+   "title": "High Output Management",
+   "author": "Andy Grove",
+   "note": "A field guide to modern management. Excellent.",
+   "spine": {
+    "bg": "#2a46b8",
+    "ink": "#fbfbfb",
+    "pages": 235,
+    "cover": 421244,
+    "olid": "OL2355834W"
+   }
+  },
+  {
+   "n": 17,
+   "title": "Influence: Science and Practice",
+   "author": "Robert Cialdini",
+   "note": "The first book you need to read on the hard-wired folly of the human brain.",
+   "spine": {
+    "bg": "#fdfcfc",
+    "ink": "#053649",
+    "pages": 287,
+    "cover": 431011,
+    "olid": "OL3902892W"
+   }
+  },
+  {
+   "n": 16,
+   "title": "Getting to Yes: Negotiating Agreement Without Giving In",
+   "author": "William Ury, Roger Fisher",
+   "note": "An important, alternative idea on how to approach negotiations.",
+   "spine": {
+    "bg": "#fcfcfc",
+    "ink": "#151b39",
+    "pages": 200,
+    "cover": 96165,
+    "olid": "OL1837566W"
+   }
+  },
+  {
+   "n": 15,
+   "title": "Fiasco: The Inside Story of a Wall Street Trader",
+   "author": "Frank Partnoy",
+   "note": "Another great read about another no-so-great crisis on Wall Street.",
+   "spine": {
+    "bg": "#020302",
+    "ink": "#a37601",
+    "pages": 254,
+    "cover": 247285,
+    "olid": "OL2682890W"
+   }
+  },
+  {
+   "n": 14,
+   "title": "Models of My Life",
+   "author": "Herbert A. Simon",
+   "note": "Somewhat long but interesting autobiography of an early, important thinker on artificial intelligence and economics.",
+   "spine": {
+    "bg": "#190218",
+    "ink": "#fefef6",
+    "pages": 415,
+    "cover": 152467,
+    "olid": "OL1205031W"
+   }
+  },
+  {
+   "n": 13,
+   "title": "A Matter of Degrees: What Temperature Reveals about the Past and Future of Our Species, Planet, and Universe",
+   "author": "Gino Claudio Segrè",
+   "note": "I love a good, narrow science book and this one does not disappoint. Temperature is a lot more fascinating than I expected.",
+   "spine": {
+    "bg": "#fcf4e8",
+    "ink": "#111111",
+    "pages": 300,
+    "cover": 7986609,
+    "olid": "OL12039166W"
+   }
+  },
+  {
+   "n": 12,
+   "title": "Ice Age",
+   "author": "John Gribbin, Mary Gribbin",
+   "note": "Super fast but detailed read on the history of the science of ice ages, with the single most fascinating epilogue I have ever read in my entire life.",
+   "spine": {
+    "bg": "#a7adb6",
+    "ink": "#111111",
+    "pages": 112,
+    "cover": 106643,
+    "olid": "OL29341079W"
+   }
+  },
+  {
+   "n": 11,
+   "title": "How the Scots Invented the Modern World",
+   "author": "Arthur L. Herman",
+   "note": "So good! A big idea book if there ever was one.",
+   "spine": {
+    "bg": "#f6f4b7",
+    "ink": "#151a18",
+    "pages": 392,
+    "cover": 390462,
+    "olid": "OL46797W"
+   }
+  },
+  {
+   "n": 10,
+   "title": "The Autobiography of Benjamin Franklin",
+   "author": "Benjamin Franklin",
+   "note": "His unfinished biography. Not a good biography of the man, but some good insight into him.",
+   "spine": {
+    "bg": "#8a7565",
+    "ink": "#ffffff",
+    "pages": 214,
+    "cover": 5647361,
+    "olid": "OL26492W"
+   }
+  },
+  {
+   "n": 9,
+   "title": "Deep Simplicity: Chaos, Complexity and the Emergence of Life",
+   "author": "John Gribbin",
+   "note": "Another terrific science book with wider implications.",
+   "spine": {
+    "bg": "#fcfcfc",
+    "ink": "#b94606",
+    "pages": 304,
+    "cover": 746400,
+    "olid": "OL7918911W"
+   }
+  },
+  {
+   "n": 8,
+   "title": "The Wealth and Poverty of Nations: Why Some are So Rich and Some So Poor",
+   "author": "David Landes",
+   "note": "Of all the books I have ever read this one changed me more than any other. Should be required reading in public school.",
+   "spine": {
+    "bg": "#f8f8f7",
+    "ink": "#111111",
+    "pages": 650,
+    "cover": 247065,
+    "olid": "OL894117W"
+   }
+  },
+  {
+   "n": 7,
+   "title": "The Warren Buffett Portfolio: Mastering the Power of the Focus Investment Strategy",
+   "author": "Robert G. Hagstrom",
+   "note": "How the Oracle of Omaha thinks about investing.",
+   "spine": {
+    "bg": "#e4e7da",
+    "ink": "#050605",
+    "pages": 251,
+    "cover": 6797853,
+    "olid": "OL15833896W"
+   }
+  },
+  {
+   "n": 6,
+   "title": "The Greatest Trade Ever",
+   "author": "Gregory Zuckerman",
+   "note": "Another inside look at a Wall Street crisis. Super engaging and hard to put down.",
+   "spine": {
+    "bg": "#0c0c0b",
+    "ink": "#ffffff",
+    "pages": 295,
+    "cover": 10564559,
+    "olid": "OL18578074W"
+   }
+  },
+  {
+   "n": 5,
+   "title": "Business Adventures",
+   "author": "John Brooks",
+   "note": "Bill Gates says this is his favorite business book, and it is a great one. There is always much to learn from other people's folly. I suspect the greats learn from their own like no other.",
+   "spine": {
+    "bg": "#c90202",
+    "ink": "#ffffff",
+    "pages": 400,
+    "cover": 8231778,
+    "olid": "OL465748W"
+   }
+  },
+  {
+   "n": 4,
+   "title": "The Richest Man in Babylon",
+   "author": "George S. Clason",
+   "note": "Classic folk wisdom is wisdom for a reason. A foundational read on building wealth and building a business. As relevant today as it was a hundred years ago when it was written.",
+   "spine": {
+    "bg": "#252325",
+    "ink": "#ffffff",
+    "pages": 124,
+    "cover": 10491331,
+    "olid": "OL8165007W"
+   }
+  },
+  {
+   "n": 3,
+   "title": "The Nine: Inside the Secret World of the Supreme Court",
+   "author": "Jeffrey Toobin",
+   "note": "A fascinating and enjoyable look at the Supreme Court in the era of the contested 2000 election. The Justices of the United States Supreme Court are as talented as they are flawed. They are people after all, just like us.",
+   "spine": {
+    "bg": "#010102",
+    "ink": "#ffffff",
+    "pages": 384,
+    "cover": 242895,
+    "olid": "OL119176W"
+   }
+  },
+  {
+   "n": 2,
+   "title": "Poor Charlie's Almanack: The Essential Wit and Wisdom of Charles T. Munger",
+   "author": "Charles T. Munger",
+   "note": "An insightful look into the mind of the one of the wisest people who ever lived.",
+   "spine": {
+    "bg": "#050902",
+    "ink": "#ffffff",
+    "pages": 512,
+    "cover": 8337563,
+    "olid": "OL8928012W"
+   }
+  },
+  {
+   "n": 1,
+   "title": "How to Win Friends and Influence People",
+   "author": "Dale Carnegie",
+   "note": "Considered classic and timeless for a reason.",
+   "spine": {
+    "bg": "#fefbf1",
+    "ink": "#0c0d0c",
+    "pages": 283,
+    "cover": 13314878,
+    "olid": "OL1063267W"
+   }
+  }
+ ],
+ "current": [
+  {
+   "title": "Stand The F*ck Out: The No-Nonsense Guide to Positioning Your Business, Finding Your People, and Building a Durable Brand",
+   "author": "Louis Grenier",
+   "spine": {
+    "olid": "OL37878703W"
+   }
+  },
+  {
+   "title": "The New Roman Empire: A History of Byzantium",
+   "author": "Anthony Kaldellis",
+   "spine": {
+    "olid": "OL29054625W"
+   }
+  },
+  {
+   "title": "A Fabulous Debt: The Epic Story of How Bonds Built the Modern World",
+   "author": "Robin Wigglesworth",
+   "spine": {
+    "bg": "#14130c",
+    "ink": "#98765a",
+    "pages": 404,
+    "cover": 15274511,
+    "olid": "OL46198472W"
+   }
+  },
+  {
+   "title": "Chains of Command: The Rise and Cruel Reign of the Franchise Economy",
+   "author": "Brian Callaci"
+  },
+  {
+   "title": "The Madness of Markets: Why Smart Investors Make Crazy Decisions—and How to Exploit Them",
+   "author": "Alex Edmans"
+  },
+  {
+   "title": "1873: The Rothschilds, the First Great Depression, and the Making of the Modern World",
+   "author": "Liaquat Ahamed",
+   "spine": {
+    "bg": "#fef8e3",
+    "ink": "#181914",
+    "cover": 15245333,
+    "olid": "OL45881729W"
+   }
+  },
+  {
+   "title": "Biological War: A Scenario",
+   "author": "Annie Jacobsen",
+   "spine": {
+    "bg": "#010a15",
+    "ink": "#f7f7f8",
+    "pages": 432,
+    "cover": 15249414,
+    "olid": "OL45937241W"
+   }
+  },
+  {
+   "title": "How Progress Ends: Technology, Innovation, and the Fate of Nations",
+   "author": "Carl Benedikt Frey",
+   "spine": {
+    "bg": "#01010c",
+    "ink": "#fcfcf9",
+    "pages": 552,
+    "cover": 15160650,
+    "olid": "OL44586832W"
+   }
+  }
+ ],
+ "greatestHits": [
+  "The Wealth and Poverty of Nations: Why Some are So Rich and Some So Poor",
+  "Guns, Germs, and Steel",
+  "The Swerve: How the World Became Modern",
+  "SPQR: A History of Ancient Rome",
+  "A Bright Shining Lie",
+  "How the Scots Invented the Modern World",
+  "Sapiens: A Brief History of Humankind",
+  "The Radicalism of the American Revolution",
+  "Washington: A Life",
+  "Enlightenment Now",
+  "Black Rednecks and White Liberals"
+ ],
+ "lists": [
+  {
+   "name": "To see the world from a different angle — in this exact order",
+   "items": [
+    "How the Scots Invented the Modern World",
+    "The Wealth and Poverty of Nations: Why Some are So Rich and Some So Poor",
+    "Guns, Germs, and Steel",
+    "The Swerve: How the World Became Modern",
+    "Deep Simplicity: Chaos, Complexity and the Emergence of Life",
+    "Sapiens: A Brief History of Humankind",
+    "Megamistakes: Forecasting and the Myth of Rapid Technological Change",
+    "Washington: A Life",
+    "Factfulness: Ten Reasons We're Wrong About the World",
+    "Enlightenment Now",
+    "The Radicalism of the American Revolution"
+   ]
+  },
+  {
+   "name": "The culture thesis",
+   "items": [
+    "Black Rednecks and White Liberals",
+    "The Most Powerful Idea in the World",
+    "The Radicalism of the American Revolution",
+    "Sapiens: A Brief History of Humankind",
+    "The Selfish Gene",
+    "The Structure of Scientific Revolutions",
+    "The Swerve: How the World Became Modern",
+    "Wealth and Poverty of Nations"
+   ]
+  },
+  {
+   "name": "The best about business",
+   "items": [
+    "Master of the Game: Steve Ross and the Creation of Time Warner",
+    "The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success",
+    "How to Lie with Statistics",
+    "No Forms. No Spam. No Cold Calls",
+    "When I Stop Talking, You'll Know I'm Dead",
+    "Sam Walton: Made in America",
+    "Hard Drive: Bill Gates and the Making of the Microsoft Empire",
+    "Shoe Dog: A Memoir by the Creator of Nike",
+    "Let My People Go Surfing: The Education of a Reluctant Businessman",
+    "Blue Magic: The People, Power and Politics Behind the IBM Personal Computer",
+    "Good Profit: How Creating Value for Others Built One of the World's Most Successful Companies",
+    "High Output Management"
+   ]
+  },
+  {
+   "name": "For history lovers",
+   "items": [
+    "SPQR: A History of Ancient Rome",
+    "The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century",
+    "Clashing Over Commerce: A History of US Trade Policy",
+    "A Bright Shining Lie",
+    "Armies of Deliverance: A New History of the Civil War",
+    "The Guns of August",
+    "The Anarchy: The Relentless Rise of the East India Company"
+   ]
+  },
+  {
+   "name": "On leadership",
+   "items": [
+    "Call Sign Chaos: Learning to Lead",
+    "Who Is Michael Ovitz?",
+    "Where are the Customers' Yachts? Or, A Good Hard Look at Wall Street",
+    "Good Profit: How Creating Value for Others Built One of the World's Most Successful Companies"
+   ]
+  },
+  {
+   "name": "And science, of course",
+   "items": [
+    "Deep Simplicity: Chaos, Complexity and the Emergence of Life",
+    "Ice Age",
+    "Outliers: The Story of Success",
+    "The Selfish Gene",
+    "The Mosquito: A Human History of Our Deadliest Predator",
+    "The Emperor of All Maladies: A Biography of Cancer",
+    "The Consciousness Instinct: Unraveling the Mystery of How the Brain Makes the Mind"
+   ]
+  }
+ ],
+ "abandoned": [
+  {
+   "title": "Enzo Ferrari: Power, Politics and the Making of an Automobile Empire",
+   "note": "After 150 pages and two serious mentions of supernatural magic in a biography I had to dismiss this as utter drivel.",
+   "spine": {
+    "bg": "#12151d",
+    "ink": "#f6330a",
+    "pages": 480,
+    "cover": 7146165,
+    "olid": "OL8067407W"
+   }
+  },
+  {
+   "title": "The Rise of English",
+   "note": "Less a book and more a form of punishment."
+  },
+  {
+   "title": "Fantastic Numbers and Where to Find Them: A Cosmic Quest from Zero to Infinity",
+   "note": "I thought was going to be a book about math but it was a meandering unexciting book about physics.",
+   "spine": {
+    "bg": "#040304",
+    "ink": "#787777",
+    "cover": 13160738,
+    "olid": "OL26510343W"
+   }
+  },
+  {
+   "title": "Athens: A Portrait of the City in its Golden Age",
+   "note": "Could not get my arms around the prose."
+  }
+ ]
+}

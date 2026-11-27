@@ -1,0 +1,83 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-26T14:09:18Z"
+ },
+ "title": "Reading list redesign",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1700,
+   "title": "A · The Shelf (Kenneth-inspired)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Wall.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 2100,
+   "title": "B · The Wall (covers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Verdicts.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 3400,
+   "title": "C · The Verdicts (type-led)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Stack.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 4600,
+   "title": "D · The Stack (one pile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Stack-final.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 5200,
+   "title": "D · The Stack — final (real spines)",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Wall.dc.html",
+  "Verdicts.dc.html",
+  "Stack.dc.html",
+  "Stack-final.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "justinemond.com reading list: four directions",
+   "kind": "title1",
+   "maxW": 5360
+  },
+  "t2": {
+   "x": 5440,
+   "y": -300,
+   "text": "Chosen: The Stack, with real spines",
+   "kind": "title1",
+   "maxW": 1280
+  }
+ },
+ "designSystems": []
+}

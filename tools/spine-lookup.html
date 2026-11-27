@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spine lookup (repo tool, not deployed)</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 16px;background:#f6f3ec;color:#1c1a16}
+input,button{font:inherit;padding:8px 10px}input{width:280px}
+.c{display:flex;gap:14px;align-items:flex-start;padding:12px;border-top:1px solid #d8d1c2}
+.c img{width:60px;border-radius:2px}.sw{display:inline-block;width:120px;height:18px;vertical-align:middle;padding:0 8px;font:600 10px/18px system-ui;text-transform:uppercase}
+pre{background:#fff;padding:12px;border-radius:6px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>Spine lookup</h1>
+<p>Open this file in a browser. Finds a book on Open Library and builds the <code>"spine"</code> object for <code>data/reading.json</code>: real cover colour, text colour, page count, cover id.</p>
+<form id="f"><input id="t" placeholder="Title (main title only)" required> <input id="a" placeholder="Author surname"> <button>Search</button></form>
+<div id="out"></div>
+<script>
+const lum=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+// Same algorithm used to build the original data (see spec-design/reading-stack/README.md, "Spine data").
+async function colors(id){
+  const img=new Image();img.crossOrigin='anonymous';img.src='https://covers.openlibrary.org/b/id/'+id+'-M.jpg';await img.decode();
+  const W=48,H=72,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(img,0,0,W,H);
+  const d=g.getImageData(0,0,W,H).data,B=new Map();
+  for(let i=0;i<d.length;i+=4){const k=(d[i]>>4)<<8|(d[i+1]>>4)<<4|(d[i+2]>>4);const e=B.get(k)||[0,0,0,0];e[0]+=d[i];e[1]+=d[i+1];e[2]+=d[i+2];e[3]++;B.set(k,e)}
+  const top=[...B.values()].sort((a,b)=>b[3]-a[3]).slice(0,8).map(e=>[e[0]/e[3],e[1]/e[3],e[2]/e[3],e[3]/(W*H)]);
+  const bg=top[0].slice(0,3);let ink=null,best=0;
+  for(const t of top.slice(1)){const r=cr(bg,t);if(r>best&&t[3]>.01){best=r;ink=t.slice(0,3)}}
+  if(best<4.5)ink=cr(bg,[255,255,255])>=cr(bg,[17,17,17])?[255,255,255]:[17,17,17];
+  return{bg:hex(bg),ink:hex(ink)};
+}
+document.getElementById('f').onsubmit=async e=>{
+  e.preventDefault();const t=document.getElementById('t').value,a=document.getElementById('a').value,out=document.getElementById('out');
+  out.textContent='Searching…';
+  const r=await fetch('https://openlibrary.org/search.json?title='+encodeURIComponent(t)+(a?'&author='+encodeURIComponent(a):'')+'&limit=6&fields=key,title,author_name,cover_i,number_of_pages_median,first_publish_year').then(r=>r.json());
+  out.innerHTML='';
+  if(!r.docs.length){out.textContent='No match. Leave "spine" out; the build uses a fallback colour.';return}
+  for(const d of r.docs){
+    const div=document.createElement('div');div.className='c';out.appendChild(div);
+    let s={pages:d.number_of_pages_median||null,cover:d.cover_i||null,olid:d.key};
+    if(d.cover_i){try{Object.assign(s,await colors(d.cover_i))}catch(err){}}
+    div.innerHTML=(d.cover_i?'<img alt="" src="https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg">':'')+
+      '<div><b>'+d.title+'</b> · '+(d.author_name||[]).join(', ')+' · '+(d.first_publish_year||'')+
+      '<br><span class="sw" style="background:'+(s.bg||'#ccc')+';color:'+(s.ink||'#000')+'">'+t+'</span>'+
+      '<pre>"spine": '+JSON.stringify({bg:s.bg,ink:s.ink,pages:s.pages,cover:s.cover,olid:s.olid})+'</pre></div>';
+  }
+};
+</script>
+</body>
+</html>

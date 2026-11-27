@@ -6,57 +6,41 @@
 - **The live site is everything under `docs/`.** GitHub Pages is configured (repo Settings → Pages) to serve from `master` / `/docs`, not the repo root. Files outside `docs/` (this file, `.claude/`, `README.md`, `spec-design/`) are in the repo but never served on justinemond.com.
 - Push to `master` branch to deploy — anything under `docs/` goes live; everything else is just repo housekeeping.
 
-## Books I've Read — Format
-New books go at the **top** of the `<ol class="booklist">` list (numbering runs high-to-low, newest first — bump every existing number by one, or just recompute from the total count). Format:
+## Reading pages: source of truth
+**Never hand-edit `docs/index.html` or `docs/list/index.html`.** They are generated. All reading content lives in `data/reading.json`; run `python3 scripts/build.py` after every change. Full design and build spec: `spec-design/reading-stack/README.md`.
 
-```html
-<li><span class="num">N</span><span class="entry"><em>Full Title: Full Subtitle</em>, <strong>by First Last</strong> &mdash; Review text.</span></li>
+- `/` (homepage) = **The Stack**: every book as a spine in one pile. `/list/` = the same content as plain text.
+- Old homepage anchors (`/#books`, `/#current`, `/#hits`, `/#lists`, `/#abandoned`) now live on `/list/`; `stack.js` forwards them.
+
+## Books I've Read — Format
+New books go at the **top** of `books` in `data/reading.json` with the next number (`n` = current highest + 1). Numbers never change once given. Format:
+
+```json
+{ "n": 260, "title": "Full Title: Full Subtitle", "author": "First Last", "note": "Review text.",
+  "spine": { "pages": 320, "cover": 12345678 } }
 ```
 
 Rules:
 - Always look up the **full proper title and author** before adding any book
-- Author is wrapped in `<strong>`, prefixed with "by "; annotation is separated by `&mdash;`
+- Author has no "by " and no trailing period; `note` is the verdict, no em dash prefix
 - No category labels
+- `spine` is optional. Use `tools/spine-lookup.html` in a browser to find the page count and cover ID on Open Library. The build assigns colours from the curated palette and uses 15px when the page count is unknown.
 
 ## Current Reading List — Format
-Located below the Books I've Read section, `<ol class="plainlist">`. Format:
-
-```html
-<li><em>Full Title: Full Subtitle</em>, by First Last</li>
-```
-
-Rules:
-- Always look up the **full proper title and author**
-- Author is plain text, not bold — no annotation
-- No category labels (e.g., no "History —", "Economics —")
-- Update the `<p class="section__meta">Updated [Month Year]</p>` line when updating
+`current` in `data/reading.json`: `{ "title": "Full Title: Full Subtitle", "author": "First Last", "spine": {…} }`. No annotation, no category labels. Update `currentUpdated` (e.g. `"November 2026"`) whenever the list changes.
 
 ## Greatest Hits — Format
-`<ul class="titlelist">`. Title only, no `<em>`, no author, no annotation:
-
-```html
-<li>Full Title: Full Subtitle</li>
-```
-
-A book only needs to already appear in Books I've Read to be added here.
+`greatestHits`: list of titles. The short title is fine ("Guns, Germs, and Steel"); it must match a book in `books` (part before the colon, case-insensitive, leading "The" ignored) or the build fails. Hits get a gold ribbon on the stack and appear in the Greatest hits shortlist.
 
 ## Suggested Reading Lists — Format
-Each themed list is a `<div><h2>Label</h2><ol class="numlist">…</ol></div>` inside `.listgroup`. Same title-only rule as Greatest Hits — no `<em>`, no author:
+`lists`: `[{ "name": "The culture thesis", "items": ["Title", …] }]`. Same title-matching rule; unmatched items warn and render without a link.
 
-```html
-<li>Full Title</li>
-```
-
-## Books Started but Not Finished ("Abandoned") — Format
-`<ol class="numlist numlist--annotated">`. Title in `<em>`, plus a short reason after an em dash:
-
-```html
-<li><em>Full Title</em> &mdash; reason.</li>
-```
+## Abandoned — Format
+`abandoned`: `{ "title": "Full Title", "note": "reason.", "spine": {…} }`.
 
 ## Layout
-- The homepage uses the same `.layout` grid as an essay: a 190px margin column (holds `.section__label`) beside the 640px reading column (`.section__body`). Every section is two siblings sharing `.section-top` so their rules align across the gutter.
-- Collapses to one column at 960px — labels move above their body.
+- Homepage and `/list/` use `docs/assets/stack.css` (+ `stack.js` on the homepage). Tokens and anatomy: `spec-design/reading-stack/README.md`.
+- Essays still use the Editorial `/site.css` (190px margin column + 640px measure, collapses at 960px).
 
 ## SEO
 - `<meta name="description">`, Open Graph, Twitter card tags, canonical link, and a `Person` JSON-LD block live in `<head>`. Update the description/OG copy if the page's purpose changes.
@@ -79,9 +63,11 @@ Rules:
 - The same template covers a 200-word riff and a 5,000-word essay; only the amount of body copy changes
 
 ## Design
-Colors, fonts, and typography rules are documented in `.claude/design.md`.
+Reading pages (The Stack): `spec-design/reading-stack/README.md`. Essays (Editorial): `.claude/design.md`.
 
 ## Workflow
-1. Look up full title + author for any book before touching the HTML
-2. Edit `docs/index.html`
-3. `git add docs/index.html && git commit && git push`
+1. Look up full title + author for any book before touching the data
+2. Edit `data/reading.json` and add page count and cover ID when available
+3. `python3 scripts/build.py` (fix any ERROR; warnings are fine)
+4. `python3 tests/test_static.py` (must pass; `node tests/e2e.mjs` too when CSS/JS changed)
+5. `git add data docs && git commit && git push`

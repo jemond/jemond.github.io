@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- BANNER -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Justin Emond, CEO of Third and Grove</title>
+  <meta name="description" content="Justin Emond is the founder of Third and Grove. This is every book he has read since 2017, stacked, with a one-line verdict on each, plus his current reading, greatest hits, and suggested reading lists.">
+  <link rel="canonical" href="https://justinemond.com/">
+  <link rel="shortcut icon" href="/icon-48x48.png" />
+  <link rel="apple-touch-icon" href="/icon-48x48.png" />
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Justin Emond, CEO of Third and Grove">
+  <meta property="og:description" content="{{COUNT}} books, stacked. Every book Justin Emond has read since 2017, with a one-line verdict on each.">
+  <meta property="og:url" content="https://justinemond.com/">
+  <meta property="og:site_name" content="Justin Emond">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Justin Emond, CEO of Third and Grove">
+  <meta name="twitter:description" content="{{COUNT}} books, stacked. Every book Justin Emond has read since 2017, with a one-line verdict on each.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Justin Emond",
+    "url": "https://justinemond.com/",
+    "jobTitle": "Founder",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Third and Grove",
+      "url": "https://www.thirdandgrove.com/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/justinemond/"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/stack.css">
+  <script src="/assets/stack.js" defer></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZRX4YKCQN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-ZZRX4YKCQN');
+  </script>
+</head>
+<body class="stack-page">
+<a class="skip" href="/list/">Skip the stack: read the plain list</a>
+<div class="wrap">
+  <header class="top">
+    <a class="top__name" href="/">Justin Emond</a>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/" aria-current="page">The stack</a>
+      <a href="/list/">The list</a>
+      <a href="/essays/250-years/">Essays</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="intro">
+      <h1 class="intro__h">{{COUNT}} books, <em>stacked.</em></h1>
+      <p class="intro__p">Hi. I&rsquo;m <a href="https://www.linkedin.com/in/justinemond/">Justin Emond</a>, founder of <a href="https://www.thirdandgrove.com/">Third and Grove</a>, the best little agency in the whole world. I believe that work makes the man, that you are what you read, and that <a href="/essays/250-years/">the United States is the answer</a>.</p>
+      <p class="intro__p">This is every book I have read since 2017, newest on top, the {{NOW_COUNT}} I am reading now teetering above. Pull one out for my verdict.</p>
+
+      <div class="ctas">
+        <button type="button" class="btn btn--hits" id="hits-toggle" aria-pressed="false" aria-controls="pile hitlist">
+          <span class="btn__ribbon" aria-hidden="true"></span>Greatest hits <span class="btn__n">{{HITS_COUNT}}</span>
+        </button>
+        <a class="btn btn--list" href="/list/">The plain list <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <p class="also">Also on the list page: <a href="/list/#lists">suggested reading lists</a> &middot; <a href="/list/#abandoned">books I quit</a></p>
+      <ol class="hitlist" id="hitlist" hidden>
+{{HITLIST}}
+      </ol>
+
+      <section class="card" id="card" aria-live="polite" aria-label="Selected book">
+        <button type="button" class="card__close" aria-label="Close">&times;</button>
+        <div class="card__row">
+          <img class="card__cover" src="{{CARD_COVER}}"{{CARD_COVER_HIDDEN}} alt="" width="88" height="132" loading="lazy" style="background:{{CARD_BG}}">
+          <div class="card__head">
+            <p class="card__tag">{{CARD_TAG}}</p>
+            <h2 class="card__title">{{CARD_TITLE}}</h2>
+            <p class="card__sub">{{CARD_SUB}}</p>
+            <p class="card__by">{{CARD_AUTHOR}}</p>
+          </div>
+        </div>
+        <p class="card__note">{{CARD_NOTE}}</p>
+        <p class="card__hit" hidden><span class="btn__ribbon" aria-hidden="true"></span>Greatest hit</p>
+      </section>
+
+    </aside>
+
+    <main class="stack" id="stack">
+      <h2 class="stack__label" id="now-label">Reading now <span>&middot; updated {{UPDATED}}</span></h2>
+      <ol class="pile pile--now" aria-labelledby="now-label">
+{{NOW}}
+      </ol>
+
+      <h2 class="visually-hidden" id="pile-label">Books I&rsquo;ve read, newest first</h2>
+      <ol class="pile" id="pile" reversed aria-labelledby="pile-label">
+{{PILE}}
+      </ol>
+      <div class="floor" aria-hidden="true"></div>
+      <div class="floor-row">
+        <span class="stack__label">No. 1 &middot; 2017</span>
+        <div class="quit">
+          <h2 class="stack__label" id="quit-label">Abandoned</h2>
+          <ol class="pile pile--quit" aria-labelledby="quit-label">
+{{QUIT}}
+          </ol>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <a href="https://www.linkedin.com/in/justinemond/">LinkedIn</a>
+    <span>Boston</span>
+  </footer>
+</div>
+</body>
+</html>
