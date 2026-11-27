@@ -45,7 +45,8 @@ deep-pile click on No. 120 at 1440 × 900. All are captured at device scale fact
 }
 ```
 
-`spine` is optional on every record. The build uses `pages` for thickness and `cover` for the drawer image.
+`spine` is optional on every record. The build uses `pages` for thickness. Set `coverFile` to a filename
+under `docs/covers/` for a local drawer image, or `cover` for an Open Library cover ID.
 
 **Title matching** (greatest hits, list items): case-insensitive, compares the part before the first
 colon, ignores a leading "The". "Guns, Germs, and Steel" matches "Guns, Germs, and Steel: The Fates of
@@ -98,7 +99,7 @@ the title hash using `300 + hash(title + "w") % 81` and `hash(title + "x") % 21 
      buttons. The shortlist scrolls independently when it reaches 40vh. Each item opens that book.
    - **The plain list →** (outline pill): `/list/`.
    - A mono line under both: suggested reading lists · books I quit (both on `/list/`).
-4. **The pile:** "Reading now" as slightly tilted spines with muted dashed outlines and ink text,
+4. **The pile:** "Reading now" as slightly tilted palette-coloured spines with muted dashed outlines,
    then the 259 finished spines, a milestone every 25 books positioned 12px to the left of its
    spine, the floor, and the abandoned books leaning against the floor at the bottom right. Every
    greatest hit carries a gold ribbon bookmark.

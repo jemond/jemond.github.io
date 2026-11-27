@@ -129,7 +129,7 @@ a:hover { color: var(--accent); }
 .slab__ribbon { position: absolute; right: 22px; top: calc(100% - 2px); width: 8px; height: 15px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); z-index: 1; pointer-events: none; }
 
 /* Reading now: dashed outlines, slightly askew */
-.pile--now .slab { background: transparent; color: var(--ink); border: 1.5px dashed var(--muted); }
+.pile--now .slab { border: 1.5px dashed var(--muted); }
 .pile--now .slab-item:nth-child(3n+1) .slab { rotate: -0.8deg; }
 .pile--now .slab-item:nth-child(3n+3) .slab { rotate: 0.8deg; }
 
