@@ -36,7 +36,8 @@ a:hover { color: var(--accent); }
 .layout { display: flex; flex-wrap: wrap; gap: 64px; margin-top: 64px; align-items: stretch; }
 .intro { flex: 1 1 340px; min-width: 0; max-width: 420px; }
 @media (min-width: 901px) { .intro { position: sticky; top: 24px; align-self: flex-start; } }
-.stack { flex: 999 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+/* --gutter: room each side of the pile for milestone labels (left) and the abandoned books (right). */
+.stack { --gutter: 150px; flex: 999 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 .intro__h { margin: 0; font: 400 clamp(48px, 6vw, 76px)/0.98 var(--serif); letter-spacing: -0.03em; }
 .intro__h em { font-weight: 600; }
 .intro__p { margin: 18px 0 0; color: #3f3b33; }
@@ -90,9 +91,9 @@ a:hover { color: var(--accent); }
 .stack__label { margin: 0 0 12px; font: 500 11px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .stack__label span { letter-spacing: .06em; text-transform: none; }
 .pile { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
-.pile--now { margin-bottom: 28px; gap: 2px; }
+.pile--now { margin-bottom: 44px; gap: 2px; }
 .slab-item {
-  --slab-w: min(var(--w), 100% - 96px); --offset: var(--dx); --pull: 36px; --hit-pull: 24px;
+  --slab-w: min(var(--w), 100% - 2 * var(--gutter)); --offset: var(--dx); --pull: 36px; --hit-pull: 24px;
   position: relative; width: 100%; display: flex; flex-direction: column; align-items: center;
 }
 .hits-on .slab-item.is-hit { --shift: var(--hit-pull); }
@@ -136,24 +137,28 @@ a:hover { color: var(--accent); }
 /* Greatest-hits mode */
 .pile.hits-on .slab-item:not(.is-hit) .slab:not([aria-expanded="true"], :focus-visible) { opacity: .18; filter: saturate(.3); }
 
-.floor { width: 100%; height: 6px; background: var(--ink); border-radius: 3px; margin-top: 2px; }
-.floor-row { position: relative; width: 100%; margin-top: 12px; }
-.floor-row > .stack__label { position: absolute; top: 0; left: 0; }
-.quit { width: min(560px, 100%); margin-inline: auto; text-align: right; }
-/* Share a grid row so any abandoned spine can open the full-width drawer below it. */
-.pile--quit { display: grid; align-items: start; padding-top: 12px; text-align: start; }
-.pile--quit .slab-item { grid-area: 1 / 1; --lean: -14deg; --end: 84px; pointer-events: none; }
+/* The footer rule is the floor: the pile and the abandoned books both stand on it. */
+.base { position: relative; width: 100%; }
+.quit { --quit-height: 80px; position: relative; }
+.quit > .stack__label { position: absolute; bottom: var(--quit-height); right: 0; margin-bottom: 8px; }
+/* Only the spines lean against the floor. Their drawers stay in flow and in tab order. */
+.pile--quit .slab-item { position: static; --lean: -14deg; --end: 84px; }
+.pile--quit .slab { position: absolute; right: var(--end); bottom: 0; width: 18px; height: var(--quit-height); padding: 0; transform: rotate(var(--lean)); transform-origin: bottom left; }
+/* At 11px minimum per spine, the floor group can reach into the final ten rows. */
+@media (width > 1100px) {
+  #pile > :nth-last-child(-n+10) > .drawer, .pile--quit .drawer {
+    width: min(560px, 100% - var(--gutter)); margin-inline-end: var(--gutter);
+  }
+}
+.pile--quit .slab::after { display: none; }
 .pile--quit .slab-item:nth-child(2) { --lean: -22deg; --end: 56px; }
 .pile--quit .slab-item:nth-child(3) { --lean: -30deg; --end: 28px; }
 .pile--quit .slab-item:nth-child(4) { --lean: -40deg; --end: 0px; }
-.pile--quit .slab, .pile--quit .drawer { pointer-events: auto; }
-.pile--quit .slab { align-self: end; width: 18px; height: 80px; margin-inline-end: var(--end); padding: 0; transform: rotate(var(--lean)); transform-origin: bottom center; }
 .pile--quit .slab__t, .pile--quit .slab__a { display: none; }
-.pile--quit .slab[aria-expanded="true"] { transform: rotate(0deg); }
-.pile--quit .slab[aria-expanded="true"]::after { left: 3px; }
 
 .foot { display: flex; justify-content: space-between; margin-top: 96px; padding-top: 16px; border-top: 2px solid var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .foot a { text-decoration: none; }
+.stack-page .foot { margin-top: 0; }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 900px) {
@@ -161,9 +166,22 @@ a:hover { color: var(--accent); }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 36px; gap: 40px; }
   .intro { position: static; max-width: none; }
   .drawer__content { padding: 16px; }
-  .slab-item { --slab-w: min(var(--w), 100% - 104px); --offset: calc(var(--dx) / 2); --pull: 16px; --hit-pull: 10px; }
+  .slab-item { --pull: 16px; --hit-pull: 10px; }
   .slab-item[data-mark]::before { font-size: 10px; }
   .pile--now .slab { --dx: 0px; }
+}
+/* The two-column layout also needs a compact floor on small laptops. */
+@media (max-width: 1100px) {
+  .stack { --gutter: 64px; }
+  .slab-item { --offset: calc(var(--dx) / 2); }
+  .quit { --quit-height: 44px; }
+  .quit > .stack__label { margin-bottom: 6px; font-size: 9px; letter-spacing: .1em; }
+  .pile--quit .slab-item { --lean: -6deg; --end: 33px; }
+  .pile--quit .slab-item:nth-child(2) { --lean: -9deg; --end: 22px; }
+  .pile--quit .slab-item:nth-child(3) { --lean: -12deg; --end: 11px; }
+  .pile--quit .slab-item:nth-child(4) { --lean: -16deg; --end: 0px; }
+  .pile--quit .slab { width: 8px; }
+  #pile > :nth-last-child(-n+6) > .drawer, .pile--quit .drawer { margin-bottom: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .slab, .slab-item[data-mark]::before { transition: none; }

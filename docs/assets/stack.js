@@ -24,11 +24,13 @@
   }
 
   function reveal(btn, jump, smooth) {
-    const top = btn.getBoundingClientRect().top;
-    const overflow = drawer.getBoundingClientRect().bottom - innerHeight;
-    const nextTop = Math.max(0, Math.min(jump ? innerHeight / 4 : top, top - overflow));
-    if (jump || top > nextTop) {
-      window.scrollBy({ top: top - nextTop, behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant' });
+    const spine = btn.getBoundingClientRect();
+    const details = drawer.getBoundingClientRect();
+    const top = Math.min(spine.top, details.top);
+    const overflow = Math.max(spine.bottom, details.bottom) - innerHeight;
+    const scroll = Math.min(top, Math.max(overflow, jump ? spine.top - innerHeight / 4 : 0));
+    if (scroll) {
+      window.scrollBy({ top: scroll, behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant' });
     }
   }
 

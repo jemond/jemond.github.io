@@ -56,6 +56,18 @@ async function checkMilestone(p, width) {
   }), `D11 ${width}px: milestone No. 200 ends within 24px of its spine`);
 }
 
+async function drawerClearsFloor(page) {
+  return page.locator('#drawer').evaluate(drawer => {
+    const bounds = drawer.getBoundingClientRect();
+    const group = document.querySelectorAll('#quit-label, .pile--quit .slab');
+    return [...group].every(element => {
+      const rect = element.getBoundingClientRect();
+      return bounds.right <= rect.left || bounds.left >= rect.right ||
+        bounds.bottom <= rect.top || bounds.top >= rect.bottom;
+    });
+  });
+}
+
 try {
   const [startup] = await once(server.stdout, 'data', { signal: AbortSignal.timeout(5000) });
   const port = startup.toString().match(/port (\d+)/)?.[1];
@@ -136,7 +148,7 @@ try {
   check(await spine246.evaluate(e => getComputedStyle(e).opacity === '1'), 'a selected book stays visible with greatest hits highlighted');
   await p.locator('#hits-toggle').click();
   await spine246.press('Escape');
-  const floor = p.locator('.floor');
+  const floor = p.locator('.foot');
   const floorBefore = await floor.evaluate(el => el.getBoundingClientRect().top + scrollY);
   check(await spine246.evaluate(async el => {
     el.click();
@@ -148,7 +160,7 @@ try {
   check(await drawer.evaluate((el, floorBefore) => {
     const { top, bottom, height } = el.getBoundingClientRect();
     const { marginTop, marginBottom } = getComputedStyle(el);
-    const floorAfter = document.querySelector('.floor').getBoundingClientRect().top + scrollY;
+    const floorAfter = document.querySelector('.foot').getBoundingClientRect().top + scrollY;
     const added = height + parseFloat(marginTop) + parseFloat(marginBottom);
     const spineBottom = el.previousElementSibling.getBoundingClientRect().bottom;
     const nextTop = el.parentElement.nextElementSibling.getBoundingClientRect().top;
@@ -203,6 +215,51 @@ try {
   await m.evaluate(() => window.scrollTo(0, 3000));
   check(await m.locator('.intro').evaluate(el => scrollY === 3000 && getComputedStyle(el).position === 'static' &&
     el.getBoundingClientRect().bottom < 0), 'D10 phone intro scrolls away at scrollY = 3000');
+
+  console.log('Floor and labels');
+  for (const [w, h] of [[1440, 900], [1024, 768], [901, 768], [390, 844], [320, 640]]) {
+    const f = await page({ viewport: { width: w, height: h }, isMobile: w < 768, hasTouch: w < 768 });
+    await f.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await f.evaluate(() => document.querySelector('[aria-expanded="true"]')?.click());
+    const r = await f.evaluate(() => {
+      const box = el => el.getBoundingClientRect();
+      const rule = box(document.querySelector('.foot')).top;
+      const last = box(document.querySelector('#no-1 .slab'));
+      const quit = [...document.querySelectorAll('.pile--quit .slab')].map(box);
+      const label = box(document.getElementById('quit-label'));
+      const low = [...document.querySelectorAll('#pile .slab')].slice(-8).map(box);
+      const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      return {
+        pileOnFloor: Math.abs(last.bottom - rule) <= 2,
+        quitOnFloor: quit.every(q => Math.abs(q.bottom - rule) <= 3),
+        quitClear: quit.concat([label]).every(q => low.every(s => !hit(q, s))),
+        readLabel: getComputedStyle(document.getElementById('pile-label')).position !== 'absolute' && box(document.getElementById('pile-label')).height > 0,
+      };
+    });
+    check(r.pileOnFloor, `${w}px: the pile stands on the footer rule`);
+    check(r.quitOnFloor, `${w}px: the abandoned books stand on the same rule`);
+    check(r.quitClear, `${w}px: the abandoned books and label overlap no spine`);
+    check(r.readLabel, `${w}px: the read pile has a visible label`);
+    if (w === 901) {
+      check(await f.locator('#no-1 .slab').evaluate(el => el.offsetWidth >= 250),
+        'spines keep room for titles at the narrowest two-column width');
+    }
+    for (const id of ['no-2', 'no-1']) {
+      await f.locator(`#${id} > .slab`).click();
+      await drawerReady(f);
+      check(await drawerClearsFloor(f), `${w}px: ${id}'s drawer clears the abandoned books and label`);
+    }
+    for (const spine of await f.locator('.pile--quit .slab').all()) {
+      await spine.click();
+      await drawerReady(f);
+      check(await spine.evaluate(el => el.nextElementSibling.id === 'drawer') && await drawerClearsFloor(f),
+        `${w}px: ${await spine.getAttribute('aria-label')} opens its drawer clear of the leaning books`);
+    }
+    await f.keyboard.press('Tab');
+    check(await f.locator('.drawer__close').evaluate(el => el === document.activeElement),
+      `${w}px: Tab from the open abandoned book reaches its drawer`);
+    await f.close();
+  }
 
   console.log('No JavaScript');
   const n = await page({ javaScriptEnabled: false });

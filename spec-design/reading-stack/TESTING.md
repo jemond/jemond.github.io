@@ -8,8 +8,7 @@ node tests/e2e.mjs                      # needs: npm i --no-save playwright && n
 OFFLINE=1 node tests/e2e.mjs            # same, blocking fonts/analytics/Open Library (sandboxes, CI)
 ```
 
-Last run on 27 Nov 2026 passed **42/42 static checks** and **58/58 browser checks**
-with `OFFLINE=1`.
+On 27 Nov 2026, all **44 static checks** passed. All **114 browser checks** passed both with external resources enabled and with `OFFLINE=1`.
 
 ## 1. Static (`tests/test_static.py`)
 
@@ -23,7 +22,7 @@ with `OFFLINE=1`.
 | S6 | Pile has one slab per book, ids `no-259…no-1` in order; 8 reading-now; 4 abandoned | Nothing dropped |
 | S7 | 11 slabs carry `is-hit` | Ribbon and highlight mode |
 | S8 | Every verdict appears in the homepage HTML | Indexability; no-JS readers |
-| S9 | Milestone label every 25 books | |
+| S9 | Milestone labels on every 25th book and No. 1 | |
 | S10 | Every slab uses a background and ink pair from `PALETTE`, adjacent slabs in a run use different colours, and thickness is 11–26px | Consistent appearance across all three runs |
 | S11 | Every verdict on `/list/`; one row per book; ids `books, current, hits, lists, abandoned` exist | Old links keep working |
 | S12 | All internal links (`/`, `/list/`, `#no-N`, `/essays/…`) resolve to a file and an id | |
@@ -69,6 +68,16 @@ with `OFFLINE=1`.
 - Both `/` and `/list/` fit horizontally at every tested width.
 - With an empty hash on phones, all drawers start closed.
 - CTA, drawer and nav controls are at least 44px tall on phones.
+
+### Floor and labels (1440, 1024, 901, 390, 320)
+
+- F1 The pile's bottom book stands on the footer rule; the abandoned books stand on the same rule.
+- F2 The abandoned books and their label overlap no spine.
+- F3 The read pile has a visible "Books I've read" label.
+- F4 An abandoned book's drawer opens under the pile without covering the leaning books.
+- F5 Drawers for the two oldest finished books clear the abandoned books and their label.
+- F6 Each abandoned spine opens its own drawer. Tab from the expanded spine reaches the close button.
+- F7 At the narrowest two-column width, spines keep at least 250px for the title and author.
 
 ## 3. Manual pass (10 minutes, real devices)
 

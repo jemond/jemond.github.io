@@ -171,3 +171,12 @@ leads to the plain list, which provides an alternative to the 11–26px finished
 - Not changed, flagged for you: No. 238's author is "collected essays" (the book is edited by Wiemer
   Snijders); No. 170's verdict has a typo ("identiy"); current-list "The Madness of Markets" by Alex
   Edmans has no Open Library match, so check the title.
+
+
+## Round 4 (27 Nov 2026)
+
+- "Books I've read · 259, newest first" label above the main pile, 44px below the reading-now books, so the two groups read as separate.
+- No separate floor bar: on the homepage the footer's 2px rule is the floor. The pile and the abandoned books both stand on it.
+- The abandoned books lean in the right gutter beside the bottom of the pile. Each pivots on its bottom-left corner. The gutter is 150px wide on large screens and 64px at viewport widths up to 1100px.
+- Drawers near the floor leave room for the abandoned books and their label. An abandoned book opens its drawer below the finished pile, and Tab from its spine reaches the close button.
+- "No. 1" is a milestone label on the bottom book; "No. 1 · 2017" is gone.

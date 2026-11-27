@@ -117,8 +117,11 @@ def main():
     text = " ".join(I.text)
     missing = [b["n"] for b in books if build.html.unescape(build.esc(b["note"])) not in text]
     check(not missing, f"every verdict is in the homepage markup (missing: {missing[:5]})")
-    marks = [a for a in pile if a.get("data-mark")]
-    check(len(marks) == len(books) // 25, f"a milestone every 25 books ({len(marks)})")
+    marks = {a["id"]: a["data-mark"] for a in pile if a.get("data-mark")}
+    milestones = [n for n in range(1, len(books) + 1) if n == 1 or n % 25 == 0]
+    check(marks == {f"no-{n}": f"No. {n}" for n in milestones}, "milestones label every 25th book and No. 1")
+    check(any(a.get("id") == "pile-label" for a in I.has_class("stack__label")), "the read pile has a visible label")
+    check(not I.has_class("floor"), "the footer supplies the floor rule")
     check(len(I.has_class("slab")) == len(items), "one button per slab")
 
     print("Spine colours")

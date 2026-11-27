@@ -92,13 +92,11 @@
 {{NOW}}
       </ol>
 
-      <h2 class="visually-hidden" id="pile-label">Books I&rsquo;ve read, newest first</h2>
-      <ol class="pile" id="pile" reversed aria-labelledby="pile-label">
+      <h2 class="stack__label" id="pile-label">Books I&rsquo;ve read <span>&middot; {{COUNT}}, newest first</span></h2>
+      <div class="base">
+        <ol class="pile" id="pile" reversed aria-labelledby="pile-label">
 {{PILE}}
-      </ol>
-      <div class="floor" aria-hidden="true"></div>
-      <div class="floor-row">
-        <span class="stack__label">No. 1 &middot; 2017</span>
+        </ol>
         <div class="quit">
           <h2 class="stack__label" id="quit-label">Abandoned</h2>
           <ol class="pile pile--quit" aria-labelledby="quit-label">

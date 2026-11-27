@@ -88,7 +88,7 @@ def slab(item, kind, anchor, n=None):
         "data-kind": kind, "data-title": title, "data-sub": sub, "data-author": item.get("author", ""),
         "data-cover": cover_url(sp, n), "data-tag": {"book": f"No. {n}", "now": "Reading now", "quit": "Abandoned"}[kind],
     }
-    if kind == "book" and n % 25 == 0:
+    if kind == "book" and (n % 25 == 0 or n == 1):
         attrs["data-mark"] = f"No. {n}"
     paper = " slab--paper" if bg == "#f7f4ec" else ""
     a = " ".join(f'{k}="{esc(str(v))}"' for k, v in attrs.items())
