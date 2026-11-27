@@ -3327,14 +3327,16 @@
    "title": "Stand The F*ck Out: The No-Nonsense Guide to Positioning Your Business, Finding Your People, and Building a Durable Brand",
    "author": "Louis Grenier",
    "spine": {
-    "olid": "OL37878703W"
+    "olid": "OL37878703W",
+    "coverFile": "stand-the-fck-out.jpg"
    }
   },
   {
    "title": "The New Roman Empire: A History of Byzantium",
    "author": "Anthony Kaldellis",
    "spine": {
-    "olid": "OL29054625W"
+    "olid": "OL29054625W",
+    "coverFile": "the-new-roman-empire.jpg"
    }
   },
   {
@@ -3345,16 +3347,23 @@
     "ink": "#98765a",
     "pages": 404,
     "cover": 15274511,
-    "olid": "OL46198472W"
+    "olid": "OL46198472W",
+    "coverFile": "a-fabulous-debt.jpg"
    }
   },
   {
    "title": "Chains of Command: The Rise and Cruel Reign of the Franchise Economy",
-   "author": "Brian Callaci"
+   "author": "Brian Callaci",
+   "spine": {
+    "coverFile": "chains-of-command.jpg"
+   }
   },
   {
    "title": "The Madness of Markets: Why Smart Investors Make Crazy Decisions—and How to Exploit Them",
-   "author": "Alex Edmans"
+   "author": "Alex Edmans",
+   "spine": {
+    "coverFile": "the-madness-of-markets.jpg"
+   }
   },
   {
    "title": "1873: The Rothschilds, the First Great Depression, and the Making of the Modern World",
@@ -3363,7 +3372,8 @@
     "bg": "#fef8e3",
     "ink": "#181914",
     "cover": 15245333,
-    "olid": "OL45881729W"
+    "olid": "OL45881729W",
+    "coverFile": "1873-the-rothschilds.jpg"
    }
   },
   {
@@ -3374,7 +3384,8 @@
     "ink": "#f7f7f8",
     "pages": 432,
     "cover": 15249414,
-    "olid": "OL45937241W"
+    "olid": "OL45937241W",
+    "coverFile": "biological-war.jpg"
    }
   },
   {
@@ -3385,7 +3396,8 @@
     "ink": "#fcfcf9",
     "pages": 552,
     "cover": 15160650,
-    "olid": "OL44586832W"
+    "olid": "OL44586832W",
+    "coverFile": "how-progress-ends.jpg"
    }
   }
  ],

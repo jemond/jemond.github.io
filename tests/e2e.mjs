@@ -107,8 +107,17 @@ try {
   await drawerReady(p);
   check(await p.locator('#no-245 > #drawer').isVisible() && await p.locator('#no-245 > .slab').evaluate(el => el === document.activeElement),
     'D5 Older opens No. 245 and focuses its spine');
+  check(await p.locator('.pile--now .slab').evaluateAll(spines => spines.every(spine => {
+    const style = getComputedStyle(spine);
+    const swatch = document.createElement('span').style;
+    swatch.color = style.getPropertyValue('--bg');
+    return style.backgroundColor === swatch.color;
+  })), 'reading-now spines use their palette backgrounds');
   await p.locator('#now-1 > .slab').click();
   check(await p.locator('#now-1 > #drawer .drawer__newer').isDisabled(), 'D5 Newer is disabled on the first reading-now book');
+  check(await p.locator('#now-1 > #drawer .drawer__cover').evaluate(image =>
+    image.decode().then(() => image.naturalWidth > 1 && new URL(image.src).pathname === '/covers/stand-the-fck-out.jpg', () => false)
+  ), 'the first reading-now book opens with its local cover');
 
   await p.click('#hits-toggle');
   check(await p.locator('#hits-toggle').getAttribute('aria-pressed') === 'true', 'greatest-hits toggle reports pressed');

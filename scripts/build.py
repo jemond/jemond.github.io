@@ -65,6 +65,9 @@ def asset_url(name):
 def cover_url(sp, n=None):
     if n is not None and os.path.exists(os.path.join(DOCS, "covers", f"{n}.jpg")):
         return f"/covers/{n}.jpg"
+    filename = sp.get("coverFile")
+    if filename and os.path.isfile(os.path.join(DOCS, "covers", filename)):
+        return f"/covers/{filename}"
     if sp.get("cover"):
         return f"https://covers.openlibrary.org/b/id/{sp['cover']}-M.jpg"
     return ""

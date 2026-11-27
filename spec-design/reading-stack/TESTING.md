@@ -8,7 +8,7 @@ node tests/e2e.mjs                      # needs: npm i --no-save playwright && n
 OFFLINE=1 node tests/e2e.mjs            # same, blocking fonts/analytics/Open Library (sandboxes, CI)
 ```
 
-Last run on `stack-drawer` (27 Nov 2026) passed **42/42 static checks** and **56/56 browser checks**
+Last run on 27 Nov 2026 passed **42/42 static checks** and **58/58 browser checks**
 with `OFFLINE=1`.
 
 ## 1. Static (`tests/test_static.py`)
@@ -36,6 +36,7 @@ with `OFFLINE=1`.
 **Interaction, 1440 × 900**
 
 - The newest book opens on load and loads its local cover. Finished spines contain zero images.
+- Reading-now spines use palette backgrounds, and the first book opens with its local cover.
 - Clicking No. 246 updates the URL to `#no-246` and brings its verdict into view. ArrowDown moves
   focus to No. 245.
 - Greatest hits sets `aria-pressed="true"`, shows all 11 shortlist entries, and highlights the pile.
