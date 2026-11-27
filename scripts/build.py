@@ -58,7 +58,7 @@ def surname(author):
 def asset_url(name):
     """Change the browser cache key whenever a reading-page asset changes."""
     with open(os.path.join(DOCS, "assets", name), "rb") as f:
-        version = hashlib.sha256(f.read()).hexdigest()[:12]
+        version = hashlib.sha256(f.read()).hexdigest()[:16]
     return f"/assets/{name}?v={version}"
 
 
