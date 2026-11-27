@@ -55,6 +55,13 @@ def surname(author):
     return first.split()[-1] if first else ""
 
 
+def asset_url(name):
+    """Change the browser cache key whenever a reading-page asset changes."""
+    with open(os.path.join(DOCS, "assets", name), "rb") as f:
+        version = hashlib.sha256(f.read()).hexdigest()[:12]
+    return f"/assets/{name}?v={version}"
+
+
 def cover_url(sp, n=None):
     if n is not None and os.path.exists(os.path.join(DOCS, "covers", f"{n}.jpg")):
         return f"/covers/{n}.jpg"
@@ -155,6 +162,7 @@ def render_index(d):
         "COUNT": str(len(books)), "NOW_COUNT": str(len(d["current"])), "HITS_COUNT": str(len(hits)),
         "UPDATED": esc(d.get("currentUpdated", "")),
         "NOW": now, "PILE": pile, "QUIT": quit_, "HITLIST": hitlist,
+        "STACK_CSS": asset_url("stack.css"), "STACK_JS": asset_url("stack.js"),
     }
     return fill("index.template.html", rep)
 
@@ -184,7 +192,7 @@ def render_list(d):
     now = "\n".join(f'<li>{chip(c)}<div><span class="t">{esc(c["title"])}</span><span class="by">by {esc(c["author"])}</span></div></li>' for c in d["current"])
     quit_ = "\n".join(f'<li>{chip(a)}<div><span class="t">{esc(a["title"])}</span><p>{esc(a["note"])}</p></div></li>' for a in d["abandoned"])
     rep = {"COUNT": str(len(books)), "HITS": hits, "LISTS": lists, "BOOKS": allb, "NOW": now, "QUIT": quit_,
-           "UPDATED": esc(d.get("currentUpdated", ""))}
+           "UPDATED": esc(d.get("currentUpdated", "")), "STACK_CSS": asset_url("stack.css")}
     return fill("list.template.html", rep)
 
 
