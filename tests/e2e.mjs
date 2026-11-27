@@ -30,6 +30,32 @@ async function page(opts = {}) {
   return p;
 }
 
+const drawerReady = p => p.waitForFunction(() => {
+  const drawer = document.querySelector('#drawer');
+  return !drawer.hidden && drawer.getAnimations().every(animation => animation.playState === 'finished');
+});
+
+async function checkDeepDrawer(p, width) {
+  const spine = p.locator('#no-120 > .slab');
+  await spine.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - innerHeight + 80));
+  if (width === 390) await spine.tap();
+  else await spine.click();
+  await drawerReady(p);
+  check(await p.locator('#no-120 > #drawer').evaluate(el => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return el.previousElementSibling.getBoundingClientRect().top >= 0 && top >= 0 && bottom <= innerHeight + 1;
+  }), `D6 ${width}px: No. 120 and its whole drawer fit after a click deep in the pile`);
+}
+
+async function checkMilestone(p, width) {
+  check(await p.locator('#no-200').evaluate(item => {
+    const mark = getComputedStyle(item, '::before');
+    const end = item.getBoundingClientRect().left + parseFloat(mark.left);
+    const gap = item.firstElementChild.getBoundingClientRect().left - end;
+    return mark.content === '"No. 200"' && gap >= 0 && gap <= 24;
+  }), `D11 ${width}px: milestone No. 200 ends within 24px of its spine`);
+}
+
 try {
   const [startup] = await once(server.stdout, 'data', { signal: AbortSignal.timeout(5000) });
   const port = startup.toString().match(/port (\d+)/)?.[1];
@@ -40,47 +66,106 @@ try {
   console.log('Interaction (desktop 1440)');
   let p = await page();
   await p.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
-  check(await p.locator('#no-259 .slab').getAttribute('aria-pressed') === 'true', 'newest book is selected on load');
-  check(await p.locator('#pile img').count() === 0, 'the pile contains no images');
-  const cover = p.locator('#card .card__cover');
-  check(await cover.evaluate(image => image.decode().then(() => image.naturalWidth > 0 && image.src === location.origin + '/covers/259.jpg', () => false)), 'the card loads the newest book’s local cover');
-  check(await p.locator('.card__spine-credit').count() === 0, 'the card has no spine credit');
-  await p.click('#no-246 .slab');
-  check(await p.locator('#card .card__title').textContent() === 'Everything Is Tuberculosis', 'clicking a slab updates the card title');
-  check((await p.locator('#card .card__note').textContent()).startsWith('An unserious book'), 'card shows that book\'s verdict');
-  check(await p.locator('#card .card__note').evaluate(e => e.getBoundingClientRect().bottom <= innerHeight), 'clicking a book near the top brings its verdict into view');
-  check(await p.locator('#no-246 .slab').getAttribute('aria-pressed') === 'true' && await p.locator('#no-259 .slab').getAttribute('aria-pressed') === 'false', 'exactly one slab is pressed');
-  check(!(await p.locator('#card .card__hit').isVisible()), 'no Greatest hit badge on a book that is not one');
+  const drawer = p.locator('#drawer');
+  const spine246 = p.locator('#no-246 > .slab');
+  await drawerReady(p);
+  check(await p.locator('#no-259 > #drawer').isVisible(), 'desktop opens the newest book on load');
+  check(await p.locator('#pile .slab img').count() === 0, 'the finished spines contain no images');
+  const cover = drawer.locator('.drawer__cover');
+  check(await cover.evaluate(image => image.decode().then(() => image.naturalWidth > 0 && image.src === location.origin + '/covers/259.jpg', () => false)), 'the drawer loads the newest book’s local cover');
+  check(await drawer.locator('.drawer__newer').isDisabled(), 'D5 Newer is disabled on No. 259');
+  await spine246.click();
+  await drawerReady(p);
+  check(await p.locator('#no-246 > .slab + #drawer').evaluate(el => {
+    const drawer = el.getBoundingClientRect();
+    const spine = el.previousElementSibling.getBoundingClientRect();
+    const gap = drawer.top - spine.bottom;
+    return gap >= 0 && gap <= 16 && drawer.left < spine.right && drawer.right > spine.left;
+  }), 'D1 the drawer sits immediately below No. 246 and overlaps it horizontally');
+  check(await drawer.locator('.drawer__title').textContent() === 'Everything Is Tuberculosis', 'D2 the drawer shows the title');
+  check((await drawer.locator('.drawer__note').textContent()).startsWith('An unserious book'), 'D2 the drawer shows the verdict');
+  check(await drawer.locator('.drawer__tag').textContent() === 'No. 246', 'D2 the drawer shows the book number');
+  check(!(await drawer.locator('.drawer__hit').isVisible()), 'D2 the drawer hides the badge for a non-hit');
+  check(await drawer.locator('.drawer__note').evaluate(e => e.getBoundingClientRect().bottom <= innerHeight), 'clicking a book near the top brings its verdict into view');
+  check(await drawer.count() === 1 && await p.locator('.slab[aria-expanded="true"]').count() === 1 &&
+    await spine246.getAttribute('aria-expanded') === 'true', 'D3 exactly one drawer and one expanded spine');
   check(new URL(p.url()).hash === '#no-246', 'URL hash updates to #no-246');
-  await p.locator('#no-246 .slab').focus();
+  await spine246.focus();
   await p.keyboard.press('ArrowDown');
   check(await p.evaluate(() => document.activeElement.closest('li').id) === 'no-245', 'ArrowDown moves focus to the next book');
+  await spine246.click();
+  check(!(await drawer.isVisible()) && await spine246.getAttribute('aria-expanded') === 'false', 'D4 clicking the same spine closes the drawer');
+  await spine246.press('Enter');
+  await drawer.locator('.drawer__close').click();
+  check(!(await drawer.isVisible()) && await spine246.evaluate(el => el === document.activeElement), 'D4 the close button hides the drawer and restores focus');
+  await spine246.press('Space');
+  await drawer.locator('.drawer__close').focus();
+  await p.keyboard.press('Escape');
+  check(!(await drawer.isVisible()) && await spine246.evaluate(el => el === document.activeElement), 'D4 Escape from the drawer closes it and restores focus');
+  await spine246.click();
+  await drawer.locator('.drawer__older').click();
+  await drawerReady(p);
+  check(await p.locator('#no-245 > #drawer').isVisible() && await p.locator('#no-245 > .slab').evaluate(el => el === document.activeElement),
+    'D5 Older opens No. 245 and focuses its spine');
+  await p.locator('#now-1 > .slab').click();
+  check(await p.locator('#now-1 > #drawer .drawer__newer').isDisabled(), 'D5 Newer is disabled on the first reading-now book');
+
   await p.click('#hits-toggle');
   check(await p.locator('#hits-toggle').getAttribute('aria-pressed') === 'true', 'greatest-hits toggle reports pressed');
   check(await p.locator('#hitlist').isVisible() && await p.locator('#hitlist li').count() === 11, 'greatest-hits shortlist shows 11 books');
   check(await p.locator('#pile').evaluate(e => e.classList.contains('hits-on')), 'pile enters highlight mode');
   await p.locator('#hitlist a').first().click();
-  await p.waitForTimeout(600);
   const hitId = await p.locator('#hitlist a').first().getAttribute('data-jump');
-  check(await p.locator(`#${hitId} .slab`).getAttribute('aria-pressed') === 'true', 'shortlist link selects that book');
-  check(await p.locator('#card .card__hit').isVisible(), 'card shows the Greatest hit badge');
+  await p.waitForFunction(id => Math.abs(document.querySelector('#' + id + ' > .slab').getBoundingClientRect().top - innerHeight / 4) < 2, hitId);
+  check(await p.locator(`#${hitId} > .slab`).getAttribute('aria-expanded') === 'true', 'shortlist link opens that book');
+  check(await drawer.locator('.drawer__hit').isVisible(), 'D2 the drawer shows the Greatest hit badge');
   check(await p.locator(`#${hitId} .slab`).evaluate(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }), 'shortlist link scrolls the book into view');
-  const cardTop = await p.locator('#card').evaluate(e => e.getBoundingClientRect().top);
-  check(cardTop >= 0 && cardTop < 900, 'card stays on screen while deep in the pile (sticky)');
+  await checkDeepDrawer(p, 1440);
+  await checkMilestone(p, 1440);
   await p.emulateMedia({ reducedMotion: 'reduce' });
-  await p.click('#no-246 .slab');
-  check(await p.locator('#no-246 .slab').evaluate(e => getComputedStyle(e).opacity === '1'), 'a selected book stays visible with greatest hits highlighted');
+  await spine246.click();
+  check(await spine246.evaluate(e => getComputedStyle(e).opacity === '1'), 'a selected book stays visible with greatest hits highlighted');
+  await p.locator('#hits-toggle').click();
+  await spine246.press('Escape');
+  const floor = p.locator('.floor');
+  const floorBefore = await floor.evaluate(el => el.getBoundingClientRect().top + scrollY);
+  check(await spine246.evaluate(async el => {
+    el.click();
+    await new Promise(requestAnimationFrame);
+    const drawer = el.nextElementSibling;
+    return drawer.id === 'drawer' && getComputedStyle(drawer).opacity === '1' &&
+      drawer.offsetHeight === drawer.querySelector('.drawer__content').offsetHeight;
+  }), 'D9 reduced motion opens the full drawer within one frame');
+  check(await drawer.evaluate((el, floorBefore) => {
+    const { top, bottom, height } = el.getBoundingClientRect();
+    const { marginTop, marginBottom } = getComputedStyle(el);
+    const floorAfter = document.querySelector('.floor').getBoundingClientRect().top + scrollY;
+    const added = height + parseFloat(marginTop) + parseFloat(marginBottom);
+    const spineBottom = el.previousElementSibling.getBoundingClientRect().bottom;
+    const nextTop = el.parentElement.nextElementSibling.getBoundingClientRect().top;
+    return Math.abs(floorAfter - floorBefore - added) <= 1 && spineBottom <= top && bottom <= nextTop;
+  }, floorBefore), 'D7 the drawer adds its height plus gaps and overlaps neither neighboring spine');
+  await p.locator('#pile .slab-item[data-cover=""] > .slab').first().click();
+  check(await drawer.evaluate(el => {
+    const cover = el.querySelector('img');
+    const tag = el.querySelector('.drawer__tag');
+    const padding = parseFloat(getComputedStyle(el.querySelector('.drawer__content')).paddingLeft);
+    return cover.getClientRects().length === 0 && Math.abs(tag.getBoundingClientRect().left - el.getBoundingClientRect().left - padding) < 1;
+  }), 'D8 a book without a cover has no image box and its text starts at the left padding');
+  await p.evaluate(() => window.scrollTo(0, 3000));
+  check(await p.locator('.intro').evaluate(el => scrollY === 3000 && getComputedStyle(el).position === 'sticky' &&
+    Math.abs(el.getBoundingClientRect().top - 24) < 1), 'D10 desktop intro remains visible at scrollY = 3000');
   check(p.errors.length === 0, `no page errors (${p.errors.join('; ')})`);
 
   console.log('Deep links');
   await p.close();
   p = await page();                       // fresh load, as when arriving from another site
   await p.goto(BASE + '/#no-100', { waitUntil: 'domcontentloaded' });
-  await p.waitForTimeout(200);
-  check(await p.locator('#card .card__tag').textContent() === 'No. 100', '/#no-100 opens that book');
+  await drawerReady(p);
+  check(await p.locator('#no-100 > #drawer .drawer__tag').textContent() === 'No. 100', '/#no-100 opens that book');
   await p.evaluate(() => { location.hash = 'no-50'; });   // in-page hash change
-  await p.waitForTimeout(200);
-  check(await p.locator('#card .card__tag').textContent() === 'No. 50', 'changing the hash in place selects that book');
+  await p.locator('#no-50 > #drawer').waitFor();
+  check(await p.locator('#no-50 > #drawer .drawer__tag').textContent() === 'No. 50', 'changing the hash in place selects that book');
   for (const h of ['books', 'current', 'hits', 'lists', 'abandoned']) {
     const f = await page();
     await f.goto(BASE + '/#' + h, { waitUntil: 'domcontentloaded' });
@@ -99,42 +184,24 @@ try {
     }
     await q.close();
   }
-  const smallDesktop = await page({ viewport: { width: 920, height: 800 } });
-  await smallDesktop.goto(BASE + '/#no-100', { waitUntil: 'domcontentloaded' });
-  check(await smallDesktop.locator('#card').evaluate(e => e.getBoundingClientRect().top >= 0), '920px: the selected book card stays beside the pile');
-  await smallDesktop.close();
-
   const m = await page({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await m.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
-  check(!(await m.locator('#card').isVisible()), 'phone: no card until a book is tapped');
-  await m.locator('#no-240 .slab').tap();
-  await m.waitForTimeout(400);
-  check(await m.locator('#card').isVisible(), 'phone: tapping a book opens the bottom sheet');
-  const slabBox = await m.locator('#no-240 .slab').boundingBox();
-  const sheetBox = await m.locator('#card').boundingBox();
-  check(slabBox.y + slabBox.height <= sheetBox.y, 'phone: the tapped book stays visible above the sheet');
-  const targets = await m.$$eval('.btn, .card__close, .top__nav a', els => els.filter(e => e.offsetParent).map(e => e.getBoundingClientRect().height).filter(h => h < 44));
+  check(!(await m.locator('#drawer').isVisible()), 'phone: no drawer opens on load');
+  await checkDeepDrawer(m, 390);
+  await checkMilestone(m, 390);
+  const targets = await m.$$eval('.btn, #drawer button, .top__nav a', els => els.filter(e => e.offsetParent).map(e => e.getBoundingClientRect().height).filter(h => h < 44));
   check(targets.length === 0, `phone: buttons and nav links are at least 44px tall (${targets.length} small)`);
-  await m.locator('.card__close').tap();
-  check(!(await m.locator('#card').isVisible()), 'phone: close button dismisses the sheet');
-  await m.locator('#no-239 .slab').tap();
-  await m.locator('.card__close').focus();
-  await m.keyboard.press('Escape');
-  check(!(await m.locator('#card').isVisible()), 'Escape dismisses the sheet');
-  check(await m.locator('#no-239 .slab').evaluate(e => e === document.activeElement), 'Escape from the sheet restores focus to the selected book');
-  await m.goto(BASE + '/#quit-4', { waitUntil: 'domcontentloaded' });
-  const floorBook = await m.locator('#quit-4 .slab').boundingBox();
-  const floorSheet = await m.locator('#card').boundingBox();
-  check(floorBook.y >= 0 && floorBook.y + floorBook.height <= floorSheet.y, 'phone: the last abandoned book stays visible above the sheet');
+  await m.evaluate(() => window.scrollTo(0, 3000));
+  check(await m.locator('.intro').evaluate(el => scrollY === 3000 && getComputedStyle(el).position === 'static' &&
+    el.getBoundingClientRect().bottom < 0), 'D10 phone intro scrolls away at scrollY = 3000');
 
   console.log('No JavaScript');
   const n = await page({ javaScriptEnabled: false });
   await n.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
-  check(await n.locator('#pile .slab').count() === 259, 'stack renders all 259 books without JS');
+  check(await n.locator('#pile .slab').count() === 259, 'D12 stack renders all 259 books without JS');
   check(await n.locator('a[href="/list/"]').first().isVisible(), 'plain list link is visible without JS');
-  check((await n.locator('#card .card__title').textContent()).length > 0, 'card shows the newest book without JS');
-  await n.setViewportSize({ width: 390, height: 844 });
-  check(await n.locator('#card').isVisible(), 'phone: the newest book card remains visible without JS');
+  check(await n.locator('noscript a[href="/list/"]').isVisible(), 'D12 the noscript plain-list link is visible');
+  check(!(await n.locator('#drawer').isVisible()), 'D12 no drawer is displayed without JS');
 } finally {
   await browser?.close();
   server.kill();

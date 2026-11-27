@@ -78,25 +78,11 @@
         </button>
         <a class="btn btn--list" href="/list/">The plain list <span aria-hidden="true">&rarr;</span></a>
       </div>
+      <noscript><p class="also">Verdicts for every book are on <a href="/list/">the plain list</a>.</p></noscript>
       <p class="also">Also on the list page: <a href="/list/#lists">suggested reading lists</a> &middot; <a href="/list/#abandoned">books I quit</a></p>
       <ol class="hitlist" id="hitlist" hidden>
 {{HITLIST}}
       </ol>
-
-      <section class="card" id="card" aria-live="polite" aria-label="Selected book">
-        <button type="button" class="card__close" aria-label="Close">&times;</button>
-        <div class="card__row">
-          <img class="card__cover" src="{{CARD_COVER}}"{{CARD_COVER_HIDDEN}} alt="" width="88" height="132" loading="lazy" style="background:{{CARD_BG}}">
-          <div class="card__head">
-            <p class="card__tag">{{CARD_TAG}}</p>
-            <h2 class="card__title">{{CARD_TITLE}}</h2>
-            <p class="card__sub">{{CARD_SUB}}</p>
-            <p class="card__by">{{CARD_AUTHOR}}</p>
-          </div>
-        </div>
-        <p class="card__note">{{CARD_NOTE}}</p>
-        <p class="card__hit" hidden><span class="btn__ribbon" aria-hidden="true"></span>Greatest hit</p>
-      </section>
 
     </aside>
 
@@ -120,6 +106,30 @@
           </ol>
         </div>
       </div>
+      <section id="drawer" class="drawer" hidden role="region" aria-labelledby="drawer-title">
+        <div class="drawer__clip">
+          <div class="drawer__content">
+            <button type="button" class="drawer__close" aria-label="Close">&times;</button>
+            <div class="drawer__row">
+              <img class="drawer__cover" alt="" width="72" height="108" hidden>
+              <div class="drawer__head">
+                <p class="drawer__tag"></p>
+                <h2 class="drawer__title" id="drawer-title"></h2>
+                <p class="drawer__sub"></p>
+                <p class="drawer__by"></p>
+              </div>
+            </div>
+            <p class="drawer__note"></p>
+            <div class="drawer__footer">
+              <p class="drawer__hit" hidden><span class="btn__ribbon" aria-hidden="true"></span>Greatest hit</p>
+              <div class="drawer__nav">
+                <button type="button" class="drawer__newer"><span aria-hidden="true">&uarr;</span> Newer</button>
+                <button type="button" class="drawer__older">Older <span aria-hidden="true">&darr;</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 

@@ -105,6 +105,8 @@ def main():
         check("G-ZZRX4YKCQN" in raw, f"{name}: analytics tag present")
 
     print("Homepage content")
+    check('id="card"' not in idx + lst and "CARD_" not in idx + lst, "generated pages have no selected-card markup or placeholders")
+    check((I.ids + L.ids).count("drawer") == 1, "generated pages contain exactly one drawer")
     items = [a for t, a in I.els if t == "li" and "slab-item" in (a.get("class") or "")]
     pile = [a for a in items if a.get("data-kind") == "book"]
     check(len(pile) == len(books), f"pile has {len(books)} books (found {len(pile)})")

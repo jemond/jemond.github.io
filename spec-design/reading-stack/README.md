@@ -4,7 +4,8 @@ Redesign of the justinemond.com reading list (the homepage). Chosen direction: *
 all 259 books lying flat in one pile, newest on top, with curated colours and thickness based
 on page count. The `design/` folder holds the design canvas files, and `screens/` holds renders of the built site.
 
-The curated palette and regenerated screenshots are on the local `reading-stack` branch.
+The regenerated screenshots include the default views, open drawers on desktop and phone, and a
+deep-pile click on No. 120 at 1440 × 900. All are captured at device scale factor 2.
 
 ## What changed, in one table
 
@@ -44,7 +45,7 @@ The curated palette and regenerated screenshots are on the local `reading-stack`
 }
 ```
 
-`spine` is optional on every record. The build uses `pages` for thickness and `cover` for the card image.
+`spine` is optional on every record. The build uses `pages` for thickness and `cover` for the drawer image.
 
 **Title matching** (greatest hits, list items): case-insensitive, compares the part before the first
 colon, ignores a leading "The". "Guns, Germs, and Steel" matches "Guns, Germs, and Steel: The Fates of
@@ -75,7 +76,7 @@ The 14 colour pairs have contrast ratios of at least 5.2:1 to one decimal place.
 The full title's MD5 hash modulo 14 gives the initial index. The build walks reading now, finished
 books, and abandoned books as three separate runs. When a colour would repeat the previous colour
 in the same run, the build advances one index, wrapping at 14. The assigned colour also drives the
-list chip and card cover background. Paper gets an extra inset border to define its edge against
+list chip and drawer cover background. Paper gets an extra inset border to define its edge against
 the page.
 
 The earlier cover-derived palette was 34% near-white and 20% near-black. Spine photos covered
@@ -89,19 +90,24 @@ the title hash using `300 + hash(title + "w") % 81` and `hash(title + "x") % 21 
 
 1. **Top bar:** name, nav (The stack · The list · Essays). Nav targets are 44px tall.
 2. **Intro column** (340-420px): H1 "259 books, *stacked.*" (count is generated), bio (copy carried
-   over verbatim from the old homepage), how-to line.
+   over verbatim from the old homepage), how-to line. From 901px up, the intro and its links stick
+   24px from the top as the pile scrolls.
 3. **Calls to action** (the prominent links asked for):
    - **Greatest hits** (dark pill with a gold ribbon, count badge): toggles highlight mode. Non-hits fade
-     to 18% opacity, hits slide out 24px, and an 11-item shortlist opens under the buttons; each item
-     jumps to and selects that book.
+     to 18% opacity, hits slide out 24px on desktop, and an 11-item shortlist opens under the
+     buttons. The shortlist scrolls independently when it reaches 40vh. Each item opens that book.
    - **The plain list →** (outline pill): `/list/`.
    - A mono line under both: suggested reading lists · books I quit (both on `/list/`).
-4. **Card** (sticky at 24px on desktop): real cover (lazy, from `/covers/` or Open Library; hidden if it
-   fails), tag (No. N / Reading now / Abandoned), title, subtitle, byline, verdict, gold "Greatest hit"
-   badge when it applies. Server-rendered with the newest book, so it works without JS.
-5. **The pile:** "Reading now" as dashed outlines teetering on top, then the 259 slabs, a milestone label
-   every 25 books, the floor, and the abandoned books leaning against the floor at the bottom right.
-   Every greatest hit carries a gold ribbon bookmark hanging out of its spine at all times.
+4. **The pile:** "Reading now" as slightly tilted spines with muted dashed outlines and ink text,
+   then the 259 finished spines, a milestone every 25 books positioned 12px to the left of its
+   spine, the floor, and the abandoned books leaning against the floor at the bottom right. Every
+   greatest hit carries a gold ribbon bookmark.
+5. **Inline drawer:** A single region moves immediately after the expanded spine button. It is
+   centered on the pile, up to 560px wide, with a notch pointing at the spine. It shows the tag
+   (No. N / Reading now / Abandoned), title, subtitle, byline, verdict, and greatest-hit badge
+   when applicable. A 72 × 108 cover from `/covers/` or Open Library appears when available.
+   Missing and failed images leave the text the full width. The drawer includes a close button
+   and Newer and Older buttons with 44px targets.
 
 ## Page anatomy: `/list/`
 
@@ -109,44 +115,49 @@ Text-first page in the same visual language. Jump pills, then: Greatest hits (pa
 verdict), Suggested lists (2-up grid, items link to the book on the stack), Books I've read (all 259:
 number, colour chip, title, author, verdict), Reading now, Abandoned. Every title links to `/#no-N`.
 
-## Behaviour (`stack.js`, ~90 lines)
+## Behaviour (`stack.js`, 110 lines)
 
-- Click/tap a slab: it slides out 36px (16px on phones), gets a ring, `aria-pressed="true"`; the card
-  updates; URL becomes `/#no-N` (or `#now-N`, `#quit-N`) via `replaceState`, so every book has a shareable link.
-- Load or `hashchange` with `#no-N`: select and scroll it to centre.
+- Click or tap a spine to expand its drawer and update the URL to `/#no-N` (or `#now-N`, `#quit-N`)
+  via `replaceState`. Horizontal spines pull out 36px on desktop or 16px on narrower screens.
+  The drawer expands over 180ms and scrolls into view only as far as needed, keeping the spine
+  visible. With reduced motion, it opens instantly.
+- Click the same spine, press the close button, or press Escape with focus in the pile or drawer
+  to close it and return focus to the spine. Newer and Older open and focus the adjacent spines
+  within the same run of reading-now, finished, or abandoned books.
+- On an initial load without a hash, the newest finished book opens from 901px up.
+- A book hash opens that spine and places it about a quarter of the way down the viewport when space
+  permits. Greatest-hits links use the same placement with smooth scrolling when motion is enabled.
 - Load or `hashchange` with an old anchor (`#books`, `#current`, `#hits`, `#lists`, `#abandoned`):
   `location.replace('/list/#…')`.
-- ArrowUp/ArrowDown move focus between slabs.
-- ≤900px: the card becomes a bottom sheet (max 55vh) with a 44px close button; the tapped slab scrolls
-  to 30% from the top so it stays visible above the sheet; Escape closes.
-- Without JS: every slab, title and verdict is in the HTML; the card shows the newest book; the plain
-  list is one link away (plus a skip link for keyboard users).
+- ArrowUp and ArrowDown move focus between spines. Enter and Space toggle the focused spine.
+- Without JavaScript, the spines and verdicts remain in the HTML, and a link below the buttons
+  directs readers to the plain list.
 
 ## Design tokens
 
 | Token | Value | Use |
 |---|---|---|
 | `--ground` | `#e9e4d8` | Page |
-| `--paper` | `#fbf9f3` | Card, hits panel |
+| `--paper` | `#fbf9f3` | Drawer, hits panel |
 | `--ink` | `#1c1a16` | Text, floor, focus ring |
 | `--muted` | `#5f5a4f` | Labels, bylines (5.9:1 on ground) |
 | `--line` | `#cfc8b8` | Row dividers |
 | `--accent` | `#0f5f6b` | Link hover, focus outline |
 | `--gold` / `--gold-ink` | `#b8860b` / `#7a5a06` | Ribbon / gold text (5.0:1 on paper) |
 
-Type: **Fraunces** (H1, card title, verdicts), **Inter** (UI, slab text 9px caps), **IBM Plex Mono**
+Type: **Fraunces** (H1, drawer title, verdicts), **Inter** (UI, slab text 9px caps), **IBM Plex Mono**
 (labels, milestones, footer). Loaded from Google Fonts in one request.
 
-Accessibility: every slab is a real `<button>` with `aria-label="Title by Author"`; slab text is
-decorative (`aria-hidden`); verdicts are in visually-hidden paragraphs after each button so screen
-readers and search engines get them; targets ≥44px except the slabs themselves (11-26px tall, a
-deliberate trade-off for the metaphor; the plain list is the accessible alternative and is linked first
-via the skip link).
+Every spine is a `<button>` with an accessible title and author, `aria-expanded`, and
+`aria-controls="drawer"`. The drawer is a region named by its title. Moving it directly after the
+button puts its controls next in the Tab order. Visually hidden verdicts remain in each list item
+for screen readers and indexing. Drawer, CTA and nav targets are at least 44px tall. The skip link
+leads to the plain list, which provides an alternative to the 11–26px finished spines.
 
 ## Known trade-offs (read before you ship)
 
 1. **Palette colours are assigned by title.** Adding a book can shift adjacent colours when a collision occurs.
-2. **Card covers depend on available assets.** The build prefers a local JPEG and otherwise uses
+2. **Drawer covers depend on available assets.** The build prefers a local JPEG and otherwise uses
    Open Library. `scripts/fetch_covers.py` can fetch local copies.
 3. **The homepage includes all 259 verdicts in its HTML** for indexing and access without JavaScript.
 4. **Essays use the Editorial stylesheet.** The reading pages use `stack.css`.

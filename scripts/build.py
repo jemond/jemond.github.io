@@ -86,7 +86,7 @@ def slab(item, kind, anchor, n=None):
     author_bit = f'<span class="slab__a" aria-hidden="true">{esc(surname(item.get("author", "")))}</span>' if item.get("author") else ""
     ribbon = '<span class="slab__ribbon" aria-hidden="true"></span>' if item.get("hit") else ""
     note = f'<p class="slab__note">{esc(item["note"])}</p>' if item.get("note") else ""
-    return (f'<li {a}><button type="button" class="slab{paper}" aria-pressed="false" aria-label="{esc(label)}">'
+    return (f'<li {a}><button type="button" class="slab{paper}" aria-expanded="false" aria-controls="drawer" aria-label="{esc(label)}">'
             f'<span class="slab__t" aria-hidden="true">{esc(title)}</span>{author_bit}{ribbon}</button>{note}</li>')
 
 
@@ -151,17 +151,10 @@ def render_index(d):
     quit_ = "\n".join(slab(a, "quit", f"quit-{i + 1}") for i, a in enumerate(d["abandoned"]))
     hits = [b for b in books if b["hit"]]
     hitlist = "\n".join(f'<li><a href="#no-{b["n"]}" data-jump="no-{b["n"]}">{esc(split_title(b["title"])[0])}</a></li>' for b in hits)
-    first = books[0]
-    ft, fs = split_title(first["title"])
-    cover = cover_url(first.get("spine") or {}, first["n"])
     rep = {
         "COUNT": str(len(books)), "NOW_COUNT": str(len(d["current"])), "HITS_COUNT": str(len(hits)),
         "UPDATED": esc(d.get("currentUpdated", "")),
         "NOW": now, "PILE": pile, "QUIT": quit_, "HITLIST": hitlist,
-        "CARD_TAG": f"No. {first['n']}", "CARD_TITLE": esc(ft), "CARD_SUB": esc(fs),
-        "CARD_AUTHOR": esc("by " + first["author"]), "CARD_NOTE": esc(first["note"]),
-        "CARD_COVER": esc(cover), "CARD_BG": first["palette"][0],
-        "CARD_COVER_HIDDEN": "" if cover else " hidden",
     }
     return fill("index.template.html", rep)
 

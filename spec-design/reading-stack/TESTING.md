@@ -8,7 +8,8 @@ node tests/e2e.mjs                      # needs: npm i --no-save playwright && n
 OFFLINE=1 node tests/e2e.mjs            # same, blocking fonts/analytics/Open Library (sandboxes, CI)
 ```
 
-Last run on `reading-stack` (26 Nov 2026) passed **40/40 static checks** and **48/48 browser checks**.
+Last run on `stack-drawer` (27 Nov 2026) passed **42/42 static checks** and **56/56 browser checks**
+with `OFFLINE=1`.
 
 ## 1. Static (`tests/test_static.py`)
 
@@ -28,43 +29,55 @@ Last run on `reading-stack` (26 Nov 2026) passed **40/40 static checks** and **4
 | S12 | All internal links (`/`, `/list/`, `#no-N`, `/essays/…`) resolve to a file and an id | |
 | S13 | `sitemap.xml` lists `/` and `/list/` | |
 | S14 | Published HTML contains zero `slab--photo`, `slab__image`, or `/spines/` references, and `docs/spines/` is absent | Keeps archived assets outside the served site |
+| S15 | Generated pages have one drawer ID and zero retired selection IDs or placeholders | A single drawer serves every spine |
 
 ## 2. Browser (`tests/e2e.mjs`, Playwright/Chromium)
 
-**Interaction, 1440x900**
-- E1 Newest book selected on load.
-- The pile contains zero images, and the initial card loads the newest book's local cover and contains zero spine credits.
-- E2 Clicking No. 246 updates card title and verdict; exactly one slab pressed; no hit badge on a non-hit.
-- E3 URL hash becomes `#no-246`.
-- E4 ArrowDown moves focus to No. 245.
-- E5 Greatest hits toggle: `aria-pressed=true`, shortlist of 11 visible, pile in highlight mode.
-- E6 Shortlist link selects that book, shows the badge, and scrolls the book into view.
-- E7 Card is still on screen deep in the pile (sticky).
-- E8 No page errors.
+**Interaction, 1440 × 900**
+
+- The newest book opens on load and loads its local cover. Finished spines contain zero images.
+- Clicking No. 246 updates the URL to `#no-246` and brings its verdict into view. ArrowDown moves
+  focus to No. 245.
+- Greatest hits sets `aria-pressed="true"`, shows all 11 shortlist entries, and highlights the pile.
+  A shortlist link opens the book and scrolls it into view. An expanded non-hit stays fully visible.
+- The interactions produce zero page errors.
+
+| Check | Expected result |
+|---|---|
+| D1 | The drawer is the next element after No. 246's button, 0–16px below it, with horizontal overlap. |
+| D2 | No. 246 shows the correct title, verdict, and number. The badge appears for a greatest hit. |
+| D3 | The DOM has one drawer and exactly one spine is expanded. |
+| D4 | A second click on the spine, the close button, and Escape each close the drawer. The close button and Escape return focus to the spine. |
+| D5 | Older on No. 246 opens and focuses No. 245. Newer is disabled for No. 259 and the first reading-now book. |
+| D6 | No. 120 and its full drawer fit in the viewport after a deep-pile click at 1440 × 900 and 390 × 844. |
+| D7 | The floor moves down by the drawer's height plus gaps. The drawer clears both neighboring spines. |
+| D8 | A book without a cover has no image box and its text starts at the left padding. |
+| D9 | Reduced motion opens the full drawer within one frame. |
+| D10 | At scrollY = 3000, the desktop intro stays visible and the static phone intro has scrolled away. |
+| D11 | The No. 200 milestone ends within 24px of its spine at 1440px and 390px. |
+| D12 | Without JavaScript, the noscript link and all 259 finished spines render. The drawer stays hidden. |
 
 **Deep links**
-- E9 Fresh load of `/#no-100` opens No. 100.
-- E10 Changing the hash in place selects that book.
-- E11 Each old anchor `/#books|current|hits|lists|abandoned` lands on `/list/#same`.
+
+- A fresh load of `/#no-100` opens No. 100.
+- Changing the hash in place opens the newly linked book.
+- Each old anchor `/#books|current|hits|lists|abandoned` lands on its matching `/list/` anchor.
 
 **Responsive** (320, 390, 768, 1440 wide)
-- E12 No horizontal scroll on `/` or `/list/` at any width.
-- E13 Phone: no card until a tap; tap opens the sheet; the tapped book stays visible above it.
-- E14 Phone: buttons and nav links ≥ 44px tall.
-- E15 Close button and Escape dismiss the sheet.
 
-**No JavaScript**
-- E16 All 259 slabs render; the plain list link is visible; the card shows the newest book.
+- Both `/` and `/list/` fit horizontally at every tested width.
+- With an empty hash on phones, all drawers start closed.
+- CTA, drawer and nav controls are at least 44px tall on phones.
 
 ## 3. Manual pass (10 minutes, real devices)
 
-- [ ] Safari iPhone and Chrome Android: tap three books near the top, middle and bottom of the pile; the sheet never hides the tapped book.
-- [ ] Real covers load in the card (they're blocked in the automated runs).
+- [ ] On Safari iPhone and Chrome Android, tap books near the top, middle and bottom. Each verdict opens directly under its spine.
+- [ ] Covers appear where available. A failed image gives its space back to the text.
 - [ ] Fonts load (Fraunces H1 with the italic "stacked.").
-- [ ] VoiceOver: Tab to the first slab, hear "Title by Author, toggle button"; the verdict is read after it.
+- [ ] With VoiceOver, confirm each spine announces its expanded or collapsed state. Open a spine and confirm the drawer controls come next in the Tab order.
 - [ ] Share `/#no-246` in a message: opens to that book.
 - [ ] Old link `justinemond.com/#hits` lands on the list's greatest hits.
-- [ ] Spot-check the palette, paper borders, and thickness in the eight desktop and phone screenshots.
+- [ ] Spot-check the palette, paper borders, and thickness in the nine desktop and phone screenshots.
 - [ ] Print `/list/`: clean, no nav.
 - [ ] GA real-time view shows the page view.
 
