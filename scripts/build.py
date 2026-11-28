@@ -90,6 +90,9 @@ def slab(item, kind, anchor, n=None):
     }
     if kind == "book" and (n % 25 == 0 or n == 1):
         attrs["data-mark"] = f"No. {n}"
+    if kind == "now" and sp.get("lengthIn") and sp.get("thicknessIn"):
+        attrs["class"] += " slab-item--measured"
+        attrs["style"] += f";--length-in:{sp['lengthIn']};--thickness-in:{sp['thicknessIn']}"
     paper = " slab--paper" if bg == "#f7f4ec" else ""
     a = " ".join(f'{k}="{esc(str(v))}"' for k, v in attrs.items())
     label = f"{title}" + (f" by {item['author']}" if item.get("author") else "")

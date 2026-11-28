@@ -99,14 +99,13 @@
     event.preventDefault();
     open(document.getElementById(link.dataset.jump).firstElementChild, { jump: true, smooth: true, focus: true });
   });
-  function syncHash(initial = false) {
+  function syncHash() {
     const hash = location.hash.slice(1);
     if (legacy.has(hash)) return location.replace('/list/#' + hash);
     const item = document.getElementById(hash);
     if (item?.classList.contains('slab-item')) open(item.firstElementChild, { jump: true, hash: false });
-    else if (!hash && initial && matchMedia('(min-width: 901px)').matches) open(pile.querySelector('.slab'), { hash: false });
     else if (!hash) close();
   }
-  window.addEventListener('hashchange', () => syncHash());
-  syncHash(true);
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
 })();

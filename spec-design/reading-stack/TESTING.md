@@ -8,7 +8,7 @@ node tests/e2e.mjs                      # needs: npm i --no-save playwright && n
 OFFLINE=1 node tests/e2e.mjs            # same, blocking fonts/analytics/Open Library (sandboxes, CI)
 ```
 
-On 27 Nov 2026, all **44 static checks** passed. All **114 browser checks** passed both with external resources enabled and with `OFFLINE=1`.
+On 27 Nov 2026, all **44 static checks** passed. All **117 browser checks** passed both with external resources enabled and with `OFFLINE=1`.
 
 ## 1. Static (`tests/test_static.py`)
 
@@ -23,7 +23,7 @@ On 27 Nov 2026, all **44 static checks** passed. All **114 browser checks** pass
 | S7 | 11 slabs carry `is-hit` | Ribbon and highlight mode |
 | S8 | Every verdict appears in the homepage HTML | Indexability; no-JS readers |
 | S9 | Milestone labels on every 25th book and No. 1 | |
-| S10 | Every slab uses a background and ink pair from `PALETTE`, adjacent slabs in a run use different colours, and thickness is 11–26px | Consistent appearance across all three runs |
+| S10 | Every slab uses a background and ink pair from `PALETTE`, adjacent slabs in a run use different colours, and page-count thicknesses are 11–26px | Consistent appearance across all three runs |
 | S11 | Every verdict on `/list/`; one row per book; ids `books, current, hits, lists, abandoned` exist | Old links keep working |
 | S12 | All internal links (`/`, `/list/`, `#no-N`, `/essays/…`) resolve to a file and an id | |
 | S13 | `sitemap.xml` lists `/` and `/list/` | |
@@ -34,8 +34,8 @@ On 27 Nov 2026, all **44 static checks** passed. All **114 browser checks** pass
 
 **Interaction, 1440 × 900**
 
-- The newest book opens on load and loads its local cover. Finished spines contain zero images.
-- Reading-now spines use palette backgrounds, and the first book opens with its local cover.
+- The homepage opens with every preview closed. Selecting the newest book and reloading restores its preview and local cover. Finished spines contain zero images.
+- Reading-now spines use palette backgrounds and scale to the print editions' spine lengths and thicknesses at 1440px and 390px. The first book opens with its local cover.
 - Clicking No. 246 updates the URL to `#no-246` and brings its verdict into view. ArrowDown moves
   focus to No. 245.
 - Greatest hits sets `aria-pressed="true"`, shows all 11 shortlist entries, and highlights the pile.
@@ -66,7 +66,7 @@ On 27 Nov 2026, all **44 static checks** passed. All **114 browser checks** pass
 **Responsive** (320, 390, 768, 1440 wide)
 
 - Both `/` and `/list/` fit horizontally at every tested width.
-- With an empty hash on phones, all drawers start closed.
+- With an empty hash, all drawers start closed on desktop and phone.
 - CTA, drawer and nav controls are at least 44px tall on phones.
 
 ### Floor and labels (1440, 1024, 901, 390, 320)

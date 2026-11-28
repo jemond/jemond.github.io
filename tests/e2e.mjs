@@ -8,10 +8,12 @@
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs');
+const { current } = JSON.parse(await readFile(new URL('../data/reading.json', import.meta.url), 'utf8'));
 const server = spawn('python3', ['-u', '-m', 'http.server', '--bind', '127.0.0.1', '0'], {
   cwd: root, stdio: ['ignore', 'pipe', 'ignore']
 });
@@ -56,6 +58,19 @@ async function checkMilestone(p, width) {
   }), `D11 ${width}px: milestone No. 200 ends within 24px of its spine`);
 }
 
+async function checkReadingNowSizes(p, width) {
+  const sizes = await p.locator('.pile--now .slab').evaluateAll(spines =>
+    spines.map(spine => [spine.offsetWidth, spine.offsetHeight]));
+  const measured = current.map(({ spine }, i) => ({ ...spine, size: sizes[i] }))
+    .filter(book => book.lengthIn && book.thicknessIn);
+  const first = measured[0];
+  const pixelsPerInch = first && first.size[0] / first.lengthIn;
+  check(measured.length > 0 && measured.every(({ lengthIn, thicknessIn, size: [w, h] }) =>
+    Math.abs(w - lengthIn * pixelsPerInch) <= 1 &&
+    Math.abs(h - Math.max(12, thicknessIn * pixelsPerInch)) <= 1),
+    `${width}px: measured reading-now spines retain their relative print lengths and thicknesses`);
+}
+
 async function drawerClearsFloor(page) {
   return page.locator('#drawer').evaluate(drawer => {
     const bounds = drawer.getBoundingClientRect();
@@ -80,8 +95,13 @@ try {
   await p.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
   const drawer = p.locator('#drawer');
   const spine246 = p.locator('#no-246 > .slab');
+  check(await drawer.isHidden() && await p.locator('.slab[aria-expanded="true"]').count() === 0,
+    'desktop starts with every book preview closed');
+  await checkReadingNowSizes(p, 1440);
+  await p.locator('#no-259 > .slab').click();
+  await p.reload({ waitUntil: 'domcontentloaded' });
   await drawerReady(p);
-  check(await p.locator('#no-259 > #drawer').isVisible(), 'desktop opens the newest book on load');
+  check(await p.locator('#no-259 > #drawer').isVisible(), 'reloading a selected book restores its preview from the URL');
   check(await p.locator('#pile .slab img').count() === 0, 'the finished spines contain no images');
   const cover = drawer.locator('.drawer__cover');
   check(await cover.evaluate(image => image.decode().then(() => image.naturalWidth > 0 && image.src === location.origin + '/covers/259.jpg', () => false)), 'the drawer loads the newest book’s local cover');
@@ -208,6 +228,7 @@ try {
   const m = await page({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await m.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
   check(!(await m.locator('#drawer').isVisible()), 'phone: no drawer opens on load');
+  await checkReadingNowSizes(m, 390);
   await checkDeepDrawer(m, 390);
   await checkMilestone(m, 390);
   const targets = await m.$$eval('.btn, #drawer button, .top__nav a', els => els.filter(e => e.offsetParent).map(e => e.getBoundingClientRect().height).filter(h => h < 44));
@@ -220,7 +241,6 @@ try {
   for (const [w, h] of [[1440, 900], [1024, 768], [901, 768], [390, 844], [320, 640]]) {
     const f = await page({ viewport: { width: w, height: h }, isMobile: w < 768, hasTouch: w < 768 });
     await f.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
-    await f.evaluate(() => document.querySelector('[aria-expanded="true"]')?.click());
     const r = await f.evaluate(() => {
       const box = el => el.getBoundingClientRect();
       const rule = box(document.querySelector('.foot')).top;

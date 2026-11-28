@@ -91,7 +91,7 @@ a:hover { color: var(--accent); }
 .stack__label { margin: 0 0 12px; font: 500 11px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .stack__label span { letter-spacing: .06em; text-transform: none; }
 .pile { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
-.pile--now { margin-bottom: 44px; gap: 2px; }
+.pile--now { container-type: inline-size; margin-bottom: 44px; gap: 2px; }
 .slab-item {
   --slab-w: min(var(--w), 100% - 2 * var(--gutter)); --offset: var(--dx); --pull: 36px; --hit-pull: 24px;
   position: relative; width: 100%; display: flex; flex-direction: column; align-items: center;
@@ -131,6 +131,14 @@ a:hover { color: var(--accent); }
 
 /* Reading now: dashed outlines, slightly askew */
 .pile--now .slab { border: 1.5px dashed var(--muted); }
+.slab-item--measured > .slab {
+  /* Fit a ten-inch spine between the gutters, scaling both dimensions together. */
+  --spine-inch: min(36px, (100cqi - 2 * var(--gutter)) / 10);
+  width: min(var(--length-in) * var(--spine-inch), 100% - 2 * var(--gutter));
+  aspect-ratio: var(--length-in) / var(--thickness-in);
+  height: auto;
+  min-height: 12px;
+}
 .pile--now .slab-item:nth-child(3n+1) .slab { rotate: -0.8deg; }
 .pile--now .slab-item:nth-child(3n+3) .slab { rotate: 0.8deg; }
 

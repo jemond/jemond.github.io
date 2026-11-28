@@ -62,8 +62,7 @@ works on every screen size, so the bottom sheet goes away.
 | Deep link `/#no-N` or `hashchange` | Open that drawer; scroll so the spine sits about 25% down the viewport |
 | Legacy anchors `#books` etc. | Redirect to `/list/#…` (unchanged) |
 | Greatest-hits shortlist link | Open that book's drawer, smooth-scroll as above (instant with reduced motion) |
-| First load, ≥ 901px, no hash | Open the newest book (top of the pile) so the interaction teaches itself |
-| First load, ≤ 900px, no hash | Nothing open |
+| First load, any screen width, no hash | All book previews start closed |
 
 **Scrolling:** after opening, if the drawer's bottom is below the viewport, scroll just enough to show it
 (`block: 'nearest'`), and never scroll the spine above the top edge. If the drawer is already fully visible, don't scroll.

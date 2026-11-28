@@ -87,6 +87,11 @@ Page count sets slab thickness with `clamp(11px, 9 + pages/45, 26px)`, rounded t
 Missing page counts and counts under 60 use 15px. Length and horizontal offset are seeded from
 the title hash using `300 + hash(title + "w") % 81` and `hash(title + "x") % 21 - 10`.
 
+Reading now supports print-edition measurements in `spine.lengthIn` (the height of the upright book)
+and `spine.thicknessIn` (its depth), both in inches. When both are present, the horizontal spine
+uses those proportions on desktop and mobile, with a 12px minimum thickness for the label.
+Books with missing measurements use the page-count sizing above.
+
 ## Page anatomy: `/`
 
 1. **Top bar:** name, nav (The stack · The list · Essays). Nav targets are 44px tall.
@@ -125,7 +130,7 @@ number, colour chip, title, author, verdict), Reading now, Abandoned. Every titl
 - Click the same spine, press the close button, or press Escape with focus in the pile or drawer
   to close it and return focus to the spine. Newer and Older open and focus the adjacent spines
   within the same run of reading-now, finished, or abandoned books.
-- On an initial load without a hash, the newest finished book opens from 901px up.
+- A visit to the homepage without a book in the URL starts with every preview closed at all screen widths.
 - A book hash opens that spine and places it about a quarter of the way down the viewport when space
   permits. Greatest-hits links use the same placement with smooth scrolling when motion is enabled.
 - Load or `hashchange` with an old anchor (`#books`, `#current`, `#hits`, `#lists`, `#abandoned`):

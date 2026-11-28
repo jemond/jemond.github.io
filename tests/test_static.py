@@ -143,7 +143,7 @@ def main():
             invalid_thickness.append((a["id"], t))
     check(not colours, f"every slab uses a curated background and ink pair ({colours[:4]})")
     check(not repeated, f"adjacent slabs in each run use different colours ({repeated[:4]})")
-    check(not invalid_thickness, f"every slab's thickness is 11–26px ({invalid_thickness[:4]})")
+    check(not invalid_thickness, f"page-count spine thicknesses are 11–26px ({invalid_thickness[:4]})")
 
     print("Published assets")
     markers = ("slab--photo", "slab__image", "/spines/")
