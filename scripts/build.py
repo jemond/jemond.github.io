@@ -98,9 +98,10 @@ def slab(item, kind, anchor, n=None):
     label = f"{title}" + (f" by {item['author']}" if item.get("author") else "")
     author_bit = f'<span class="slab__a" aria-hidden="true">{esc(surname(item.get("author", "")))}</span>' if item.get("author") else ""
     ribbon = '<span class="slab__ribbon" aria-hidden="true"></span>' if item.get("hit") else ""
+    mark = f'<span class="slab__mark">No. {n}</span>' if item.get("hit") or "data-mark" in attrs else ""
     note = f'<p class="slab__note">{esc(item["note"])}</p>' if item.get("note") else ""
     return (f'<li {a}><button type="button" class="slab{paper}" aria-expanded="false" aria-controls="drawer" aria-label="{esc(label)}">'
-            f'<span class="slab__t" aria-hidden="true">{esc(title)}</span>{author_bit}{ribbon}</button>{note}</li>')
+            f'<span class="slab__t" aria-hidden="true">{esc(title)}</span>{author_bit}{ribbon}</button>{mark}{note}</li>')
 
 
 def validate(d):
@@ -163,11 +164,10 @@ def render_index(d):
     now = "\n".join(slab(c, "now", f"now-{i + 1}") for i, c in enumerate(d["current"]))
     quit_ = "\n".join(slab(a, "quit", f"quit-{i + 1}") for i, a in enumerate(d["abandoned"]))
     hits = [b for b in books if b["hit"]]
-    hitlist = "\n".join(f'<li><a href="#no-{b["n"]}" data-jump="no-{b["n"]}">{esc(split_title(b["title"])[0])}</a></li>' for b in hits)
     rep = {
         "COUNT": str(len(books)), "NOW_COUNT": str(len(d["current"])), "HITS_COUNT": str(len(hits)),
         "UPDATED": esc(d.get("currentUpdated", "")),
-        "NOW": now, "PILE": pile, "QUIT": quit_, "HITLIST": hitlist,
+        "NOW": now, "PILE": pile, "QUIT": quit_,
         "STACK_CSS": asset_url("stack.css"), "STACK_JS": asset_url("stack.js"),
     }
     return fill("index.template.html", rep)

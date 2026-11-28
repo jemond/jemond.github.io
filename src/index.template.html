@@ -73,17 +73,14 @@
       <p class="intro__p">This is every book I have read since 2017, newest on top, the {{NOW_COUNT}} I am reading now teetering above. Pull one out for my verdict.</p>
 
       <div class="ctas">
-        <button type="button" class="btn btn--hits" id="hits-toggle" aria-pressed="false" aria-controls="pile hitlist">
+        <a class="btn btn--hits" id="hits-toggle" href="/list/#hits">
           <span class="btn__ribbon" aria-hidden="true"></span>Greatest hits <span class="btn__n">{{HITS_COUNT}}</span>
-        </button>
+        </a>
         <a class="btn btn--list" href="/list/">The plain list <span aria-hidden="true">&rarr;</span></a>
       </div>
       <noscript><p class="also">Verdicts for every book are on <a href="/list/">the plain list</a>.</p></noscript>
       <p class="also">Also on the list page: <a href="/list/#lists">suggested reading lists</a> &middot; <a href="/list/#abandoned">books I quit</a></p>
-      <ol class="hitlist" id="hitlist" hidden>
-{{HITLIST}}
-      </ol>
-
+      <p class="visually-hidden" id="stack-status" aria-live="polite">Showing all {{COUNT}} books</p>
     </aside>
 
     <main class="stack" id="stack">
@@ -92,7 +89,10 @@
 {{NOW}}
       </ol>
 
-      <h2 class="stack__label" id="pile-label">Books I&rsquo;ve read <span>&middot; {{COUNT}}, newest first</span></h2>
+      <div class="pile-heading">
+        <h2 class="stack__label" id="pile-label"><span class="all-title">Books I&rsquo;ve read <small>&middot; {{COUNT}}, newest first</small></span><span class="hits-title">Greatest hits <small>&middot; {{HITS_COUNT}} &middot; In no order, these cracked my head open like an egg.</small></span></h2>
+        <button type="button" id="show-all">Show all {{COUNT}}</button>
+      </div>
       <div class="base">
         <ol class="pile" id="pile" reversed aria-labelledby="pile-label">
 {{PILE}}

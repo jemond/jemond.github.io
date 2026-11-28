@@ -51,10 +51,9 @@ async function checkDeepDrawer(p, width) {
 
 async function checkMilestone(p, width) {
   check(await p.locator('#no-200').evaluate(item => {
-    const mark = getComputedStyle(item, '::before');
-    const end = item.getBoundingClientRect().left + parseFloat(mark.left);
-    const gap = item.firstElementChild.getBoundingClientRect().left - end;
-    return mark.content === '"No. 200"' && gap >= 0 && gap <= 24;
+    const mark = item.querySelector('.slab__mark');
+    const gap = item.firstElementChild.getBoundingClientRect().left - mark.getBoundingClientRect().right;
+    return mark.textContent === 'No. 200' && mark.offsetWidth > 0 && gap >= 0 && gap <= 24;
   }), `D11 ${width}px: milestone No. 200 ends within 24px of its spine`);
 }
 
@@ -81,6 +80,174 @@ async function drawerClearsFloor(page) {
         bounds.bottom <= rect.top || bounds.top >= rect.bottom;
     });
   });
+}
+
+// Sample actual browser effects and document width on each frame, including both settled endpoints.
+async function traceToggle(page, selector = '#hits-toggle', interruptAt = 0) {
+  return page.evaluate(async ({ selector, interruptAt }) => {
+    const start = performance.now();
+    const effects = new Map();
+    const root = document.documentElement;
+    let overflow = 0, peak = 0;
+    document.querySelector(selector).click();
+    if (interruptAt) setTimeout(() => document.querySelector('#hits-toggle').click(), interruptAt);
+    do {
+      await new Promise(requestAnimationFrame);
+      overflow = Math.max(overflow, root.scrollWidth - root.clientWidth);
+      const active = document.getAnimations();
+      peak = Math.max(peak, new Set(active.map(a => a.effect.target).filter(el => el.matches('.slab'))).size);
+      for (const a of active) {
+        if (effects.has(a)) continue;
+        const el = a.effect.target;
+        const { duration, delay } = a.effect.getTiming();
+        effects.set(a, { id: el.closest('li')?.id || el.id, slab: el.matches('.slab'), duration, delay,
+          frames: a.effect.getKeyframes() });
+      }
+    } while (root.dataset.stackSettled === 'false' && performance.now() - start < 2400);
+    return { elapsed: performance.now() - start, overflow, peak, effects: [...effects.values()],
+      settled: root.dataset.stackSettled === 'true' && !document.getAnimations().some(a => a.playState === 'running') };
+  }, { selector, interruptAt });
+}
+
+const waitForStack = p => p.waitForFunction(() => document.documentElement.dataset.stackSettled === 'true');
+const onlyProperties = (effect, allowed) => effect.frames.every(frame =>
+  Object.keys(frame).every(key => ['offset', 'computedOffset', 'easing', 'composite', ...allowed].includes(key)));
+
+async function checkHits(width, height) {
+  const p = await page({ viewport: { width, height }, isMobile: width < 768, hasTouch: width < 768 });
+  const verify = (ok, name) => check(ok, `${width}px: ${name}`);
+  await p.goto(BASE, { waitUntil: 'load' });
+  const expected = await p.locator('.slab').evaluateAll(spines => {
+    const hits = spines.filter(btn => btn.parentElement.matches('.is-hit'));
+    const near = spines.filter(btn => {
+      const r = btn.getBoundingClientRect();
+      return !hits.includes(btn) && r.bottom >= -innerHeight && r.top <= innerHeight * 2;
+    });
+    return { hits: hits.map(btn => btn.parentElement.id), near: near.map(btn => btn.parentElement.id),
+      rest: Object.fromEntries(spines.map(btn => [btn.parentElement.id, getComputedStyle(btn).transform])) };
+  });
+  const on = await traceToggle(p);
+  const offButton = '#show-all';
+  if (width !== 320) {
+    const items = p.locator('#pile > li:visible');
+    verify(await items.count() === 11 && await items.evaluateAll(els => els.every(el => el.matches('.is-hit'))) &&
+      await p.locator('#stack[data-view="hits"]').count() === 1 && await p.locator('.pile--now, .quit').evaluateAll(els =>
+        els.every(el => !el.getClientRects().length)) && p.url() === BASE + '/?view=hits' &&
+      await p.locator('button#hits-toggle').getAttribute('aria-pressed') === 'true', 'H1 only the eleven greatest hits remain');
+    verify(await items.last().evaluate(el => {
+      const rule = document.querySelector('.foot').getBoundingClientRect().top;
+      return Math.abs(el.firstElementChild.getBoundingClientRect().bottom - rule) <= 2 &&
+        Math.abs(rule - (innerHeight - 72)) <= 2;
+    }), 'H2 the bottom hit stands on the visible footer rule, 72px from the bottom');
+    verify(await p.locator('.hits-title').isVisible() && await p.locator('.all-title').isHidden() &&
+      await p.locator('.hits-title').textContent() === 'Greatest hits · 11 · In no order, these cracked my head open like an egg.' &&
+      await p.getByRole('button', { name: 'Show all 259' }).isVisible() &&
+      await p.locator('.slab__mark:visible').evaluateAll(els => els.length === 11 && els.every(el =>
+        el.textContent === 'No. ' + el.parentElement.id.slice(3))), 'H3 the heading, return control and individual hit numbers match the pile');
+    const falls = on.effects.filter(e => e.slab && e.duration === 220);
+    const drops = on.effects.filter(e => e.slab && e.duration === 560).sort((a, b) => a.delay - b.delay);
+    verify(on.settled && on.elapsed <= 1800 && on.peak >= 11 && on.effects.every(e => onlyProperties(e, ['transform', 'opacity'])) &&
+      await p.locator('.slab:visible').evaluateAll((els, rest) =>
+        els.every(btn => getComputedStyle(btn).transform === rest[btn.parentElement.id]), expected.rest),
+      'H4 real transform/opacity effects settle at rest within 1.8s');
+    verify(falls.length === expected.near.length && falls.every(e => expected.near.includes(e.id) && e.delay >= 0 && e.delay <= 120) &&
+      drops.length === 11 && drops.every((e, i) => e.id === expected.hits[10 - i] && e.delay === 60 * i &&
+        e.frames.map(f => f.offset).join() === '0,0.58,0.72,0.86,1'), 'H4 only nearby non-hits exit and all hits land bottom-first at 60ms intervals');
+    const give = on.effects.filter(e => e.slab && e.duration === 90);
+    verify(give.length === 27 && drops.every((drop, i) => give.filter(e => Math.abs(e.delay - drop.delay - .58 * 560) < .01)
+      .map(e => e.id).sort().join() === drops.slice(Math.max(0, i - 3), i).map(e => e.id).sort().join()),
+      'H4 impact gives exactly the three closest books already below each hit');
+    verify(await p.locator('[aria-live="polite"]').textContent() === 'Showing 11 greatest hits', 'H12 the hits count is announced');
+  }
+  const off = await traceToggle(p, offButton);
+  verify(on.overflow === 0 && off.overflow === 0, 'H10 no horizontal scrolling on any frame of either transition');
+  if (width !== 320) {
+    const label = await p.locator('#now-label').boundingBox();
+    verify(off.settled && await p.locator('#pile > li:visible').count() === 259 && await p.locator('.pile--now .slab:visible').count() === 8 &&
+      await p.locator('.quit .slab:visible').count() === 4 && p.url() === BASE + '/' && label.y >= 24 && label.y <= 60 &&
+      await p.locator('#hits-toggle').getAttribute('aria-pressed') === 'false', 'H5 All returns to Reading now with 259 + 8 + 4 spines');
+    verify(await p.locator('.slab').evaluateAll((els, rest) => els.every(btn =>
+      getComputedStyle(btn).transform === rest[btn.parentElement.id]), expected.rest), 'H4 every restored spine has its original resting transform');
+    const visible = await p.locator('.slab').evaluateAll(els => els.map(el => ({ id: el.parentElement.id, rect: el.getBoundingClientRect() }))
+      .filter(({ rect }) => rect.top < innerHeight && rect.bottom > 0).sort((a, b) => b.rect.top - a.rect.top).map(({ id }) => id));
+    const drops = off.effects.filter(e => e.slab && e.duration === 560).sort((a, b) => a.delay - b.delay);
+    const exits = off.effects.filter(e => e.slab && e.duration === 200);
+    verify(exits.length === 11 && exits.every(e => e.delay === expected.hits.indexOf(e.id) * 25) &&
+      drops.length === visible.length && drops.every((e, i) => e.id === visible[i] && Math.abs(e.delay - i * Math.min(22, 700 / visible.length)) < .01) &&
+      off.effects.every(e => onlyProperties(e, ['transform', 'opacity'])), 'H5 hits exit top-first and only viewport spines rain in bottom-first');
+    verify(await p.locator('[aria-live="polite"]').textContent() === 'Showing all 259 books', 'H12 the restored count is announced');
+    verify(await p.evaluate(() => window.dataLayer.filter(args => args[0] === 'event' && args[1] === 'greatest_hits')
+      .map(args => args[2].state).join() === 'on,off'), 'each toggle records its analytics state once');
+    const interrupted = await traceToggle(p, '#hits-toggle', 150);
+    verify(interrupted.elapsed < 2000 && interrupted.settled && p.url() === BASE + '/' &&
+      await p.locator('.slab:visible').count() === 271, 'H6 a reversal at 150ms settles in All within 2s');
+    const repeatedExits = interrupted.effects.filter(e => e.slab && e.duration === 220);
+    const originalExits = new Map(on.effects.filter(e => e.slab && e.duration === 220).map(e => [e.id, e]));
+    const overlap = repeatedExits.filter(e => originalExits.has(e.id));
+    verify(new Set(overlap.map(e => e.delay)).size > 1 && overlap.every(e => e.delay === originalExits.get(e.id).delay &&
+      e.frames.at(-1).transform === originalExits.get(e.id).frames.at(-1).transform), 'each title repeats its exit tilt and delay');
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    const fadeOn = await traceToggle(p);
+    const reducedHits = await p.locator('#stack[data-view="hits"] .slab:visible').count();
+    const fadeOff = await traceToggle(p);
+    verify(reducedHits === 11 && [fadeOn, fadeOff].every(f => f.settled && f.effects.length === 2 && f.effects.every(e =>
+      e.id === 'stack' && e.duration === 75 && onlyProperties(e, ['opacity']))) && p.url() === BASE + '/',
+      'H7 reduced motion uses a 150ms stack crossfade in each direction');
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
+    await p.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      window.initialSlabEffects = document.getAnimations().filter(a => a.constructor === Animation && a.effect.target.matches('.slab'))
+        .map(a => a.effect.getTiming().duration);
+    }));
+    await p.goto(BASE + '/?view=hits', { waitUntil: 'domcontentloaded' });
+    await waitForStack(p);
+    verify(await p.locator('#pile .slab:visible').count() === 11 && await p.evaluate(() =>
+      window.initialSlabEffects.filter(duration => duration === 560).length === 11 &&
+      window.initialSlabEffects.every(duration => duration === 560 || duration === 90)), 'H8 a direct hits URL plays just the landing');
+    const [first, second] = expected.hits;
+    const firstSpine = p.locator(`#${first} > .slab`), secondSpine = p.locator(`#${second} > .slab`);
+    await firstSpine.click();
+    await drawerReady(p);
+    await firstSpine.press('ArrowDown');
+    const arrowDown = await secondSpine.evaluate(el => el === document.activeElement);
+    await secondSpine.press('ArrowUp');
+    verify(arrowDown && await firstSpine.evaluate(el => el === document.activeElement) &&
+      await p.locator('.drawer__newer').isDisabled(), 'H9 arrow keys and drawer bounds skip hidden spines');
+    await p.locator('.drawer__older').click();
+    await drawerReady(p);
+    verify(await p.locator(`#${second} > #drawer`).isVisible(), 'H9 Older opens the next hit');
+    await p.locator('#show-all').click();
+    await waitForStack(p);
+    verify(await p.locator(`#${second} > #drawer`).isVisible() && Math.abs((await secondSpine.boundingBox()).y - height / 4) < 2,
+      'leaving hits keeps the drawer and places its spine at the quarter line');
+    const withDrawer = await traceToggle(p);
+    const lastDrop = withDrawer.effects.filter(e => e.slab && e.duration === 560).sort((a, b) => b.delay - a.delay)[0];
+    verify(lastDrop.id === second && withDrawer.effects.some(e => !e.slab && e.id === second && e.duration === 560 && e.delay === lastDrop.delay) &&
+      await p.locator(`#${second} > #drawer`).isVisible(), 'an expanded hit and its drawer land together last');
+    await p.evaluate(() => { location.hash = 'no-200'; });
+    await drawerReady(p);
+    verify(new URL(p.url()).search === '' && await p.locator('#no-200 > #drawer').isVisible(), 'an in-page non-hit link restores All');
+    await p.goto(BASE + '/?view=hits#no-200', { waitUntil: 'domcontentloaded' });
+    await drawerReady(p);
+    verify(p.url() === BASE + '/#no-200' && await p.locator('#no-200 > #drawer').isVisible() &&
+      await p.locator('#stack').getAttribute('data-view') === null && await p.evaluate(() => window.initialSlabEffects.length === 0),
+      'H8 a direct non-hit link opens that book in All without a stack transition');
+    await p.locator('#hits-toggle').click();
+    await waitForStack(p);
+    verify(await p.locator('#drawer').isHidden() && p.url() === BASE + '/?view=hits', 'entering hits closes a non-hit drawer and clears its hash');
+    const bottomHit = p.locator('#pile .is-hit > .slab').last();
+    await bottomHit.click();
+    await drawerReady(p);
+    await p.locator('#show-all').click();
+    await waitForStack(p);
+    verify(Math.abs((await bottomHit.boundingBox()).y - height / 4) <= 1 && await p.locator('#no-8 > #drawer').isVisible(),
+      'even the oldest open hit returns to the quarter line on exit');
+    await bottomHit.press('Escape');
+    const duringLanding = await traceToggle(p, '#hits-toggle', 650);
+    verify(duringLanding.settled && p.url() === BASE + '/' && await p.locator('.slab:visible').count() === 271,
+      'H6 reversing during the landing clears the outstanding drops and impacts');
+    verify(p.errors.length === 0, `no hits-mode page errors (${p.errors.join(', ')})`);
+  }
+  await p.context().close();
 }
 
 try {
@@ -151,23 +318,12 @@ try {
     image.decode().then(() => image.naturalWidth > 1 && new URL(image.src).pathname === '/covers/stand-the-fck-out.jpg', () => false)
   ), 'the first reading-now book opens with its local cover');
 
-  await p.click('#hits-toggle');
-  check(await p.locator('#hits-toggle').getAttribute('aria-pressed') === 'true', 'greatest-hits toggle reports pressed');
-  check(await p.locator('#hitlist').isVisible() && await p.locator('#hitlist li').count() === 11, 'greatest-hits shortlist shows 11 books');
-  check(await p.locator('#pile').evaluate(e => e.classList.contains('hits-on')), 'pile enters highlight mode');
-  await p.locator('#hitlist a').first().click();
-  const hitId = await p.locator('#hitlist a').first().getAttribute('data-jump');
-  await p.waitForFunction(id => Math.abs(document.querySelector('#' + id + ' > .slab').getBoundingClientRect().top - innerHeight / 4) < 2, hitId);
-  check(await p.locator(`#${hitId} > .slab`).getAttribute('aria-expanded') === 'true', 'shortlist link opens that book');
+  await p.locator('#pile .is-hit > .slab').first().click();
   check(await drawer.locator('.drawer__hit').isVisible(), 'D2 the drawer shows the Greatest hit badge');
-  check(await p.locator(`#${hitId} .slab`).evaluate(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }), 'shortlist link scrolls the book into view');
   await checkDeepDrawer(p, 1440);
   await checkMilestone(p, 1440);
   await p.emulateMedia({ reducedMotion: 'reduce' });
-  await spine246.click();
-  check(await spine246.evaluate(e => getComputedStyle(e).opacity === '1'), 'a selected book stays visible with greatest hits highlighted');
-  await p.locator('#hits-toggle').click();
-  await spine246.press('Escape');
+  await p.locator('#no-120 > .slab').press('Escape');
   const floor = p.locator('.foot');
   const floorBefore = await floor.evaluate(el => el.getBoundingClientRect().top + scrollY);
   check(await spine246.evaluate(async el => {
@@ -214,6 +370,9 @@ try {
     check(f.url().endsWith('/list/#' + h), `old link /#${h} lands on /list/#${h}`);
     await f.close();
   }
+
+  console.log('Greatest hits');
+  for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) await checkHits(w, h);
 
   console.log('Responsive');
   for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) {
@@ -288,6 +447,11 @@ try {
   check(await n.locator('a[href="/list/"]').first().isVisible(), 'plain list link is visible without JS');
   check(await n.locator('noscript a[href="/list/"]').isVisible(), 'D12 the noscript plain-list link is visible');
   check(!(await n.locator('#drawer').isVisible()), 'D12 no drawer is displayed without JS');
+  for (const width of [1440, 390]) {
+    await n.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
+    const link = n.getByRole('link', { name: /Greatest hits/ });
+    check(await link.isVisible() && await link.getAttribute('href') === '/list/#hits', `H11 ${width}px: the no-JS hits link goes to the plain list`);
+  }
 } finally {
   await browser?.close();
   server.kill();

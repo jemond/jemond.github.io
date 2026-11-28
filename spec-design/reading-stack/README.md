@@ -4,8 +4,9 @@ Redesign of the justinemond.com reading list (the homepage). Chosen direction: *
 all 259 books lying flat in one pile, newest on top, with curated colours and thickness based
 on page count. The `design/` folder holds the design canvas files, and `screens/` holds renders of the built site.
 
-The regenerated screenshots include the default views, open drawers on desktop and phone, and a
-deep-pile click on No. 120 at 1440 × 900. All are captured at device scale factor 2.
+The screenshots include the default views, Greatest hits, open drawers on desktop and phone, and a
+deep-pile click on No. 120 at 1440 × 900. All use device scale factor 2. The recordings show both
+transitions at [1440 × 900](screens/hits-mode-1440.webm) and [390 × 844](screens/hits-mode-390.webm).
 
 ## What changed, in one table
 
@@ -99,9 +100,9 @@ Books with missing measurements use the page-count sizing above.
    over verbatim from the old homepage), how-to line. From 901px up, the intro and its links stick
    24px from the top as the pile scrolls.
 3. **Calls to action** (the prominent links asked for):
-   - **Greatest hits** (dark pill with a gold ribbon, count badge): toggles highlight mode. Non-hits fade
-     to 18% opacity, hits slide out 24px on desktop, and an 11-item shortlist opens under the
-     buttons. The shortlist scrolls independently when it reaches 40vh. Each item opens that book.
+   - **Greatest hits** toggles the stack between all books and the 11 ribboned hits. Each hit keeps
+     its original number and opens its usual drawer. The pressed button is gold. The pile heading
+     includes a “Show all 259” button. Without JavaScript the Greatest hits link goes to `/list/#hits`.
    - **The plain list →** (outline pill): `/list/`.
    - A mono line under both: suggested reading lists · books I quit (both on `/list/`).
 4. **The pile:** "Reading now" as slightly tilted palette-coloured spines with muted dashed outlines,
@@ -121,7 +122,7 @@ Text-first page in the same visual language. Jump pills, then: Greatest hits (pa
 verdict), Suggested lists (2-up grid, items link to the book on the stack), Books I've read (all 259:
 number, colour chip, title, author, verdict), Reading now, Abandoned. Every title links to `/#no-N`.
 
-## Behaviour (`stack.js`, 110 lines)
+## Behaviour (`stack.js`)
 
 - Click or tap a spine to expand its drawer and update the URL to `/#no-N` (or `#now-N`, `#quit-N`)
   via `replaceState`. Horizontal spines pull out 36px on desktop or 16px on narrower screens.
@@ -129,15 +130,36 @@ number, colour chip, title, author, verdict), Reading now, Abandoned. Every titl
   visible. With reduced motion, it opens instantly.
 - Click the same spine, press the close button, or press Escape with focus in the pile or drawer
   to close it and return focus to the spine. Newer and Older open and focus the adjacent spines
-  within the same run of reading-now, finished, or abandoned books.
+  within the same run of visible reading-now, finished, or abandoned books.
 - A visit to the homepage without a book in the URL starts with every preview closed at all screen widths.
 - A book hash opens that spine and places it about a quarter of the way down the viewport when space
-  permits. Greatest-hits links use the same placement with smooth scrolling when motion is enabled.
+  permits. A non-hit book hash in hits mode opens that book in All.
 - Load or `hashchange` with an old anchor (`#books`, `#current`, `#hits`, `#lists`, `#abandoned`):
   `location.replace('/list/#…')`.
 - ArrowUp and ArrowDown move focus between spines. Enter and Space toggle the focused spine.
 - Without JavaScript, the spines and verdicts remain in the HTML, and a link below the buttons
   directs readers to the plain list.
+
+### Greatest hits
+
+The shareable URL is `/?view=hits`. The stack uses `data-view="hits"` to hide Reading now, abandoned
+books and finished non-hits. The hits stand on the footer rule, 72px above the viewport bottom.
+Loading this URL plays just the landing. The legacy `/#hits` link still opens the plain list.
+
+On entry, nearby non-hits fall away and the hits land bottom-first, 60ms apart. Each 560ms landing
+squashes and rebounds. The impact gives the three books immediately below it a 90ms settling motion.
+Layout switches occur at 300ms on entry and 260ms on return. Any remaining exit effects finish at the switch.
+Title hashes determine tilt and exit delays. An expanded hit lands last with its drawer. An expanded
+non-hit closes as the transition starts.
+
+On return, the hits fall away top-first. Reading now moves to 24px from the top of the viewport.
+Only spines intersecting that viewport rain back in, lowest first. An open drawer returns with its
+book to the quarter-viewport line. A second toggle finishes the current transition before reversing.
+Reduced motion uses a 150ms opacity crossfade. A polite live region announces the resulting count.
+
+The frame timings and interaction rules are in [HITS-MODE.md](HITS-MODE.md). Settled views are shown
+in the [desktop screenshot](screens/desktop-hits.png) and [phone screenshot](screens/phone-hits.png).
+The fresh build passed 46 static checks and 168 offline browser checks. [Testing details](TESTING.md)
 
 ## Design tokens
 

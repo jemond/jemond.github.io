@@ -8,7 +8,7 @@ node tests/e2e.mjs                      # needs: npm i --no-save playwright && n
 OFFLINE=1 node tests/e2e.mjs            # same, blocking fonts/analytics/Open Library (sandboxes, CI)
 ```
 
-On 27 Nov 2026, all **44 static checks** passed. All **117 browser checks** passed both with external resources enabled and with `OFFLINE=1`.
+On 28 Nov 2026, **46 static checks** and **168 browser checks** passed after a fresh build. The browser suite ran with `OFFLINE=1`.
 
 ## 1. Static (`tests/test_static.py`)
 
@@ -20,7 +20,7 @@ On 27 Nov 2026, all **44 static checks** passed. All **117 browser checks** pass
 | S4 | Tags balance, ids unique, no `{{PLACEHOLDER}}` left, GENERATED banner present | Template mistakes |
 | S5 | Canonical, description, OG tags and the GA tag on both pages | SEO and analytics parity with the old site |
 | S6 | Pile has one slab per book, ids `no-259…no-1` in order; 8 reading-now; 4 abandoned | Nothing dropped |
-| S7 | 11 slabs carry `is-hit` | Ribbon and highlight mode |
+| S7 | 11 slabs carry `is-hit` | Ribbons and the filtered pile |
 | S8 | Every verdict appears in the homepage HTML | Indexability; no-JS readers |
 | S9 | Milestone labels on every 25th book and No. 1 | |
 | S10 | Every slab uses a background and ink pair from `PALETTE`, adjacent slabs in a run use different colours, and page-count thicknesses are 11–26px | Consistent appearance across all three runs |
@@ -29,6 +29,7 @@ On 27 Nov 2026, all **44 static checks** passed. All **117 browser checks** pass
 | S13 | `sitemap.xml` lists `/` and `/list/` | |
 | S14 | Published HTML contains zero `slab--photo`, `slab__image`, or `/spines/` references, and `docs/spines/` is absent | Keeps archived assets outside the served site |
 | S15 | Generated pages have one drawer ID and zero retired selection IDs or placeholders | A single drawer serves every spine |
+| S16 | The homepage has no `#hitlist`. The generator, template and output contain no retired `HITLIST` placeholder. The hits control links to `/list/#hits`. | The plain-list fallback works before enhancement |
 
 ## 2. Browser (`tests/e2e.mjs`, Playwright/Chromium)
 
@@ -38,8 +39,6 @@ On 27 Nov 2026, all **44 static checks** passed. All **117 browser checks** pass
 - Reading-now spines use palette backgrounds and scale to the print editions' spine lengths and thicknesses at 1440px and 390px. The first book opens with its local cover.
 - Clicking No. 246 updates the URL to `#no-246` and brings its verdict into view. ArrowDown moves
   focus to No. 245.
-- Greatest hits sets `aria-pressed="true"`, shows all 11 shortlist entries, and highlights the pile.
-  A shortlist link opens the book and scrolls it into view. An expanded non-hit stays fully visible.
 - The interactions produce zero page errors.
 
 | Check | Expected result |
@@ -56,6 +55,23 @@ On 27 Nov 2026, all **44 static checks** passed. All **117 browser checks** pass
 | D10 | At scrollY = 3000, the desktop intro stays visible and the static phone intro has scrolled away. |
 | D11 | The No. 200 milestone ends within 24px of its spine at 1440px and 390px. |
 | D12 | Without JavaScript, the noscript link and all 259 finished spines render. The drawer stays hidden. |
+
+### Greatest hits (1440 × 900 and 390 × 844)
+
+| Check | Expected result |
+|---|---|
+| H1 | The upgraded button reports its pressed state. Only the 11 hits are visible at `/?view=hits`. |
+| H2 | The bottom hit meets the footer rule within 2px. The rule is 72px above the viewport bottom. |
+| H3 | The heading includes the hits description, matching book numbers and “Show all 259”. |
+| H4 | Actual Web Animations effects use transform and opacity. Nearby exits, the 60ms landing stagger, five keyframe offsets and three-book impact match the spec. Exit tilts and delays repeat for the same title. The pile settles in 1.8s or less and the spines return to their resting transforms. |
+| H5 | Restoring All clears the query and reveals 259 finished, eight current and four abandoned books. Reading now sits 24–60px from the top. The 25ms exits and viewport-only rain follow their specified order. Each toggle emits its analytics event once. |
+| H6 | Two toggles 150ms apart restore All within 2s with no running animations. Reversing during the landing also clears delayed impacts. |
+| H7 | The reduced-motion swap uses two 75ms opacity fades on the stack. |
+| H8 | A direct hits URL plays only the landing. A non-hit hash opens its drawer in All, on a fresh visit or a hash change. |
+| H9 | Arrow keys and drawer navigation step between visible hits. An expanded hit lands last with its drawer and returns to the quarter line on exit, including the oldest hit. Entering hits closes an expanded non-hit. |
+| H10 | No sampled frame overflows horizontally during either transition or after settling. Also checked at 320px. |
+| H11 | Without JavaScript, the hits link targets `/list/#hits`. |
+| H12 | The polite live region announces “Showing 11 greatest hits” and “Showing all 259 books”. |
 
 **Deep links**
 
@@ -87,7 +103,7 @@ On 27 Nov 2026, all **44 static checks** passed. All **117 browser checks** pass
 - [ ] With VoiceOver, confirm each spine announces its expanded or collapsed state. Open a spine and confirm the drawer controls come next in the Tab order.
 - [ ] Share `/#no-246` in a message: opens to that book.
 - [ ] Old link `justinemond.com/#hits` lands on the list's greatest hits.
-- [ ] Spot-check the palette, paper borders, and thickness in the nine desktop and phone screenshots.
+- [ ] Spot-check the palette, paper borders, and thickness in the desktop and phone screenshots.
 - [ ] Print `/list/`: clean, no nav.
 - [ ] GA real-time view shows the page view.
 

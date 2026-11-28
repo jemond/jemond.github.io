@@ -105,6 +105,11 @@ def main():
         check("G-ZZRX4YKCQN" in raw, f"{name}: analytics tag present")
 
     print("Homepage content")
+    build_source = Path(build.__file__).read_text(encoding="utf-8")
+    template = (Path(build.SRC) / "index.template.html").read_text(encoding="utf-8")
+    check("hitlist" not in I.ids and "HITLIST" not in idx + template + build_source, "the retired hits list and placeholder are absent")
+    check(any(t == "a" and a.get("id") == "hits-toggle" and a.get("href") == "/list/#hits" for t, a in I.els),
+          "the greatest hits control links to /list/#hits before enhancement")
     check('id="card"' not in idx + lst and "CARD_" not in idx + lst, "generated pages have no selected-card markup or placeholders")
     check((I.ids + L.ids).count("drawer") == 1, "generated pages contain exactly one drawer")
     items = [a for t, a in I.els if t == "li" and "slab-item" in (a.get("class") or "")]
