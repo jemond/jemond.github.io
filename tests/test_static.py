@@ -187,6 +187,13 @@ def main():
                 bad.append(href)
     check(not bad, f"internal links resolve ({sorted(set(bad))[:5]})")
 
+    print("Favicon")
+    import glob as _g
+    pages = ["index.html", "list/index.html"] + [os.path.relpath(x, DOCS) for x in _g.glob(os.path.join(DOCS, "essays", "*", "index.html"))]
+    miss = [p for p in pages if not all(t in read(p) for t in ('href="/favicon.ico"', 'href="/favicon.svg"', 'href="/apple-touch-icon.png"'))]
+    check(not miss, f"every served page links the JPE favicon ({miss})")
+    check(all(os.path.exists(os.path.join(DOCS, f)) for f in ("favicon.ico", "favicon.svg", "apple-touch-icon.png")), "favicon files exist in docs/")
+
     print("Sitemap")
     sm = read("sitemap.xml")
     check("https://justinemond.com/</loc>" in sm and "https://justinemond.com/list/</loc>" in sm, "sitemap lists / and /list/")
