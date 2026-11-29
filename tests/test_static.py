@@ -190,7 +190,7 @@ def main():
     print("Favicon")
     import glob as _g
     pages = ["index.html", "list/index.html"] + [os.path.relpath(x, DOCS) for x in _g.glob(os.path.join(DOCS, "essays", "*", "index.html"))]
-    miss = [p for p in pages if not all(t in read(p) for t in ('href="/favicon.ico"', 'href="/favicon.svg"', 'href="/apple-touch-icon.png"'))]
+    miss = [p for p in pages if not all(t in read(p) for t in ('href="/favicon.ico"', 'href="/favicon.svg?v=9ede5e3e37e5891a"', 'href="/apple-touch-icon.png"'))]
     check(not miss, f"every served page links the JPE favicon ({miss})")
     check(all(os.path.exists(os.path.join(DOCS, f)) for f in ("favicon.ico", "favicon.svg", "apple-touch-icon.png")), "favicon files exist in docs/")
 
