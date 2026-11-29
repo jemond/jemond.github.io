@@ -38,6 +38,9 @@ a:hover { color: var(--accent); }
 @media (min-width: 901px) { .intro { position: sticky; top: 24px; align-self: flex-start; } }
 /* --gutter: room each side of the pile for milestone labels (left) and the abandoned books (right). */
 .stack { --gutter: 150px; overflow-x: clip; flex: 999 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+/* Reserve the final layout before paint; recover even if stack.js never loads. */
+.pre-drop .stack .slab { opacity: 0; animation: reveal 1ms 1.2s forwards; }
+@keyframes reveal { to { opacity: 1; } }
 .intro__h { margin: 0; font: 400 clamp(48px, 6vw, 76px)/0.98 var(--serif); letter-spacing: -0.03em; }
 .intro__h em { font-weight: 600; }
 .intro__p { margin: 18px 0 0; color: #3f3b33; }
@@ -103,7 +106,7 @@ a:hover { color: var(--accent); }
   transform: translateX(calc(var(--offset) + var(--shift, 0px))); background: var(--bg); color: var(--sink);
   border: 0; border-radius: 1px; cursor: pointer; font: 600 9px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
   box-shadow: var(--edge), inset 0 -1px 0 rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.14), inset 3px 0 0 rgba(0,0,0,.08);
-  transition: transform .18s ease, filter .15s ease, opacity .2s ease;
+  transition: transform .18s ease, filter .15s ease;
 }
 .slab--paper { --edge: inset 0 0 0 1px rgba(0,0,0,.10); }
 .slab__t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }

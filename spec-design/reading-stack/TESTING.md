@@ -8,7 +8,7 @@ node tests/e2e.mjs                      # needs: npm i --no-save playwright && n
 OFFLINE=1 node tests/e2e.mjs            # same, blocking fonts/analytics/Open Library (sandboxes, CI)
 ```
 
-On 28 Nov 2026, **46 static checks** and **168 browser checks** passed after a fresh build. The browser suite ran with `OFFLINE=1`.
+On 28 Nov 2026, **48 static checks** and **209 browser checks** passed after a fresh build. The browser suite ran with `OFFLINE=1`.
 
 ## 1. Static (`tests/test_static.py`)
 
@@ -30,6 +30,7 @@ On 28 Nov 2026, **46 static checks** and **168 browser checks** passed after a f
 | S14 | Published HTML contains zero `slab--photo`, `slab__image`, or `/spines/` references, and `docs/spines/` is absent | Keeps archived assets outside the served site |
 | S15 | Generated pages have one drawer ID and zero retired selection IDs or placeholders | A single drawer serves every spine |
 | S16 | The homepage has no `#hitlist`. The generator, template and output contain no retired `HITLIST` placeholder. The hits control links to `/list/#hits`. | The plain-list fallback works before enhancement |
+| S17 | The inline pre-drop guard is under 300 bytes, precedes stylesheets and appears only on the homepage. | Prevents an initial flash without affecting `/list/` |
 
 ## 2. Browser (`tests/e2e.mjs`, Playwright/Chromium)
 
@@ -55,6 +56,36 @@ On 28 Nov 2026, **46 static checks** and **168 browser checks** passed after a f
 | D10 | At scrollY = 3000, the desktop intro stays visible and the static phone intro has scrolled away. |
 | D11 | The No. 200 milestone ends within 24px of its spine at 1440px and 390px. |
 | D12 | Without JavaScript, the noscript link and all 259 finished spines render. The drawer stays hidden. |
+
+### Load drop (1440 × 900 and 390 × 844)
+
+| Check | Expected result |
+|---|---|
+| L1 | Fresh loads and reloads run at least 15 slab animations, including give effects, and settle within 1.8s at opacity 1 and resting transforms. Only slabs in the first viewport land, bottom-first, at `min(28ms, 650ms / visibleCount)` intervals with the shared five keyframes and three-neighbour give. The H1 stays visible, slabs start hidden, headings fade at the first impact and milestones after the last landing. |
+| L2 | `/#no-120` opens its drawer without a load drop. |
+| L3 | Back from `/list/` runs no drop. |
+| L4 | Reduced motion shows slabs immediately with no animations. |
+| L5 | With stack.js blocked and JS enabled, the CSS failsafe reveals every slab by 1.5s. |
+| L6 | Without JS, pre-drop is absent and every slab is visible at first paint. |
+| L7 | Scroll, keydown and a real pointer click at the 200ms frame finish drop effects within one frame. The clicked book opens even when finishing moves it. The click test pauses that frame before browser input to reliably hit a moving spine. |
+| L8 | A PerformanceObserver records cumulative layout shift of exactly 0 through settlement. |
+| L9 | Frame sampling finds no horizontal overflow at 320, 390 and 1440px. |
+
+Additional load checks resolve a controlled fonts.ready before animation, hold it pending to verify
+the 300ms cap, simulate restored scroll before launch, dispatch persisted pageshow, and press a key
+during the font wait. Pending drops cancel with slabs visible and the restored scroll preserved.
+The existing hits checks wait for initial-load settlement before testing toggles and record direct
+hits-load animations as they are created, including those starting after DOMContentLoaded.
+
+Record both loads, including a settled hold, with:
+
+```bash
+OFFLINE=1 RECORD_LOAD_DROP=1 node tests/e2e.mjs
+```
+
+Outputs: [screens/load-drop-1440.webm](screens/load-drop-1440.webm) and
+[screens/load-drop-390.webm](screens/load-drop-390.webm). Videos use the named viewport dimensions
+and offline fallback fonts, matching the automated run.
 
 ### Greatest hits (1440 × 900 and 390 × 844)
 

@@ -107,6 +107,11 @@ def main():
     print("Homepage content")
     build_source = Path(build.__file__).read_text(encoding="utf-8")
     template = (Path(build.SRC) / "index.template.html").read_text(encoding="utf-8")
+    guard = re.search(r"<script>([^<]*pre-drop[^<]*)</script>", idx)
+    check(guard is not None and len(guard[1].encode("utf-8")) < 300,
+          "the inline pre-drop guard is under 300 bytes")
+    check(guard is not None and guard.start() < idx.index('rel="stylesheet"') and "pre-drop" not in lst,
+          "the pre-drop guard precedes stylesheets and only runs on the homepage")
     check("hitlist" not in I.ids and "HITLIST" not in idx + template + build_source, "the retired hits list and placeholder are absent")
     check(any(t == "a" and a.get("id") == "hits-toggle" and a.get("href") == "/list/#hits" for t, a in I.els),
           "the greatest hits control links to /list/#hits before enhancement")

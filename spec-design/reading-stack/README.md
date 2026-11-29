@@ -159,7 +159,7 @@ Reduced motion uses a 150ms opacity crossfade. A polite live region announces th
 
 The frame timings and interaction rules are in [HITS-MODE.md](HITS-MODE.md). Settled views are shown
 in the [desktop screenshot](screens/desktop-hits.png) and [phone screenshot](screens/phone-hits.png).
-The fresh build passed 46 static checks and 168 offline browser checks. [Testing details](TESTING.md)
+The fresh build passed 48 static checks and 209 offline browser checks. [Testing details](TESTING.md)
 
 ## Design tokens
 
@@ -207,3 +207,15 @@ leads to the plain list, which provides an alternative to the 11–26px finished
 - The abandoned books lean in the right gutter beside the bottom of the pile. Each pivots on its bottom-left corner. The gutter is 150px wide on large screens and 64px at viewport widths up to 1100px.
 - Drawers near the floor leave room for the abandoned books and their label. An abandoned book opens its drawer below the finished pile, and Tab from its spine reaches the close button.
 - "No. 1" is a milestone label on the bottom book; "No. 1 · 2017" is gone.
+
+## Round 6 (28 Nov 2026)
+
+Normal homepage loads rain in only the first viewport's slabs, bottom-first, using the existing
+560ms landing and three-book give with a `min(28ms, 650ms / visibleCount)` stagger. The head guard
+is under 300 bytes and hides only slabs; CSS reveals them after 1.2s if the main script fails.
+The script waits for fonts (at most 300ms) before measuring. Labels fade at the first impact and
+milestones after the last landing. Deep links, Back/Forward, restored scroll and reduced motion
+skip the drop. Scroll, pointer-down or a key finishes it immediately; clicking a falling book
+keeps its click through pointer capture and opens its drawer. The measured CLS is 0.
+
+Recordings: [1440 × 900](screens/load-drop-1440.webm), [390 × 844](screens/load-drop-390.webm).

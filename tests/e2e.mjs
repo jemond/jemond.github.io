@@ -113,10 +113,231 @@ const waitForStack = p => p.waitForFunction(() => document.documentElement.datas
 const onlyProperties = (effect, allowed) => effect.frames.every(frame =>
   Object.keys(frame).every(key => ['offset', 'computedOffset', 'easing', 'composite', ...allowed].includes(key)));
 
+// Install before parsing so even an early animation or a pre-drop flash is observable.
+async function watchLoad(p) {
+  await p.addInitScript(() => {
+    window.loadTrace = { effects: [], cls: 0, overflow: 0, peak: 0 };
+    const trace = window.loadTrace;
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      if (!trace.start) {
+        trace.start = performance.now();
+        trace.visible = [...document.querySelectorAll('.slab')].map(el => ({
+          id: el.parentElement.id, rect: el.getBoundingClientRect(), rest: getComputedStyle(el).transform,
+        })).filter(({ rect }) => rect.top < innerHeight && rect.bottom > 0);
+      }
+      const animation = animate.apply(this, args);
+      trace.effects.push({ id: this.closest('li')?.id || this.id, slab: this.matches('.slab'),
+        ...animation.effect.getTiming(), frames: animation.effect.getKeyframes() });
+      return animation;
+    };
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) trace.cls += entry.value;
+    }).observe({ type: 'layout-shift', buffered: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      trace.dom = performance.now();
+      trace.preDrop = document.documentElement.classList.contains('pre-drop');
+      trace.hiddenSlabs = [...document.querySelectorAll('.slab')].every(el => getComputedStyle(el).opacity === '0');
+      trace.headingVisible = getComputedStyle(document.querySelector('h1')).opacity === '1';
+    });
+    function sample() {
+      const root = document.documentElement;
+      if (root) trace.overflow = Math.max(trace.overflow, root.scrollWidth - root.clientWidth);
+      trace.peak = Math.max(trace.peak, new Set(document.getAnimations().filter(a =>
+        a.effect.target.matches('.slab')).map(a => a.effect.target)).size);
+      if (root?.dataset.stackSettled === 'true' && trace.effects.length && !trace.end) trace.end = performance.now();
+      requestAnimationFrame(sample);
+    }
+    requestAnimationFrame(sample);
+  });
+}
+
+const nextFrames = p => p.evaluate(async () => {
+  await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
+});
+const noLoadEffects = p => p.evaluate(() => !document.documentElement.classList.contains('pre-drop') &&
+  window.loadTrace.effects.every(e => !e.slab) && !document.querySelector('.slab').getAnimations().length);
+
+async function checkLoadDrop(width, height) {
+  const recording = process.env.RECORD_LOAD_DROP && width !== 320;
+  const p = await page({ viewport: { width, height }, ...(recording ? {
+    recordVideo: { dir: '/tmp/stack-load-drop-videos', size: { width, height } },
+  } : {}) });
+  const verify = (ok, name) => check(ok, `${width}px: ${name}`);
+  await watchLoad(p);
+  await p.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  await waitForStack(p);
+  await nextFrames(p);
+  const trace = await p.evaluate(() => window.loadTrace);
+  const drops = trace.effects.filter(e => e.slab && e.duration === 560).sort((a, b) => a.delay - b.delay);
+  const visible = [...trace.visible].sort((a, b) => b.rect.top - a.rect.top);
+  if (width !== 320) {
+    verify(trace.effects.filter(e => e.slab).length >= 15 && trace.end - trace.dom <= 1800 &&
+      await p.locator('.slab').evaluateAll((els, visible) => visible.every(({ id, rest }) => {
+        const style = getComputedStyle(els.find(el => el.parentElement.id === id));
+        return style.opacity === '1' && style.transform === rest;
+      }), visible), 'L1 a fresh load runs at least 15 slab animations and settles at rest within 1.8s');
+    verify(drops.length === visible.length && drops.every((e, i) => e.id === visible[i].id &&
+      Math.abs(e.delay - i * Math.min(28, 650 / visible.length)) < .01 &&
+      e.frames.map(f => f.offset).join() === '0,0.58,0.72,0.86,1') &&
+      trace.effects.every(e => onlyProperties(e, ['transform', 'opacity'])),
+      'L1 only first-viewport slabs land bottom-first with the load stagger and shared keyframes');
+    const give = trace.effects.filter(e => e.slab && e.duration === 90);
+    verify(drops.every((drop, i) => give.filter(e => Math.abs(e.delay - drop.delay - .58 * 560) < .01)
+      .map(e => e.id).sort().join() === drops.slice(Math.max(0, i - 3), i)
+      .filter(e => e.id.startsWith('now-') === drop.id.startsWith('now-')).map(e => e.id).sort().join()),
+      'L1 landings give only to the three physical neighbours already below');
+    const labels = trace.effects.filter(e => !e.slab);
+    verify(trace.preDrop && trace.hiddenSlabs && trace.headingVisible &&
+      labels.filter(e => e.id === 'now-label' || e.id === '').every(e => e.duration === 200 && e.delay === .58 * 560) &&
+      labels.some(e => e.id === 'now-label') && labels.filter(e => e.id.startsWith('no-'))
+        .every(e => e.duration === 200 && e.delay === drops.at(-1).delay + 560),
+      'L1 pre-drop hides slabs before launch while H1 stays visible; labels fade at impact and after landing');
+    verify(trace.cls === 0, 'L8 cumulative layout shift stays exactly zero during the drop');
+  }
+  verify(trace.overflow === 0, 'L9 no horizontal scrolling on any frame of the load drop');
+  verify(p.errors.length === 0, `load-drop has no page errors (${p.errors.join(', ')})`);
+  if (recording) {
+    await p.waitForTimeout(400);
+    await p.context().close();
+    const video = fileURLToPath(new URL(`../spec-design/reading-stack/screens/load-drop-${width}.webm`, import.meta.url));
+    await p.video().saveAs(video);
+    console.log(`  video ${video}`);
+  } else await p.context().close();
+  if (width === 320) return;
+
+  const q = await page({ viewport: { width, height } });
+  await watchLoad(q);
+  await q.goto(BASE + '/#no-120', { waitUntil: 'domcontentloaded' });
+  await drawerReady(q);
+  verify(await noLoadEffects(q) && await q.locator('#no-120 > #drawer').isVisible(), 'L2 a deep link opens No. 120 without a drop');
+  await q.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  await waitForStack(q);
+  await q.evaluate(() => { window.loadTrace.effects.length = 0; window.scrollTo(0, 2000); });
+  await q.getByRole('link', { name: 'The list', exact: true }).click();
+  await q.goBack({ waitUntil: 'load' });
+  await waitForStack(q);
+  await nextFrames(q);
+  verify(await noLoadEffects(q), 'L3 returning from /list/ with Back runs no drop');
+  await q.evaluate(() => window.scrollTo(0, 0));
+  await q.reload({ waitUntil: 'domcontentloaded' });
+  await waitForStack(q);
+  verify(await q.evaluate(() => window.loadTrace.effects.some(e => e.slab && e.duration === 560)),
+    'L1 a normal reload also plays the drop');
+  await q.emulateMedia({ reducedMotion: 'reduce' });
+  await q.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  verify(await noLoadEffects(q) && await q.locator('.slab').evaluateAll(els => els.every(el =>
+    getComputedStyle(el).opacity === '1')) && await q.evaluate(() => document.getAnimations().length === 0),
+    'L4 reduced motion shows every slab immediately without animations');
+  await q.context().close();
+
+  const broken = await page({ viewport: { width, height } });
+  await broken.route('**/assets/stack.js*', r => r.abort());
+  await broken.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  verify(await broken.locator('html').evaluate(el => el.classList.contains('pre-drop')) &&
+    await broken.locator('.slab').first().evaluate(el => getComputedStyle(el).opacity === '0'),
+    'L5 a blocked stack.js starts with the pre-drop guard active');
+  await broken.waitForFunction(() => [...document.querySelectorAll('.slab')].every(el => getComputedStyle(el).opacity === '1'),
+    null, { timeout: 1500, polling: 'raf' });
+  verify(await broken.locator('h1').isVisible(), 'L5 the CSS failsafe reveals the stack by 1.5s with stack.js blocked');
+  await broken.context().close();
+
+  const n = await page({ viewport: { width, height }, javaScriptEnabled: false });
+  await n.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  verify(await n.locator('html').evaluate(el => !el.classList.contains('pre-drop')) &&
+    await n.locator('.slab').evaluateAll(els => els.every(el => getComputedStyle(el).opacity === '1')),
+    'L6 without JS every slab is visible at first paint and pre-drop is absent');
+  await n.context().close();
+
+  for (const input of ['scroll', 'keydown']) {
+    const r = await page({ viewport: { width, height } });
+    await watchLoad(r);
+    await r.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    const result = await r.evaluate(async input => {
+      while (!window.loadTrace.start) await new Promise(requestAnimationFrame);
+      await new Promise(resolve => setTimeout(resolve, Math.max(0, window.loadTrace.start + 200 - performance.now())));
+      const wasDropping = document.documentElement.dataset.stackSettled === 'false';
+      if (input === 'scroll') window.scrollBy(0, 10);
+      else window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift', bubbles: true }));
+      await new Promise(requestAnimationFrame);
+      return { wasDropping, finished: document.documentElement.dataset.stackSettled === 'true' &&
+        !document.querySelector('#stack').getAnimations({ subtree: true }).some(a =>
+          a.constructor === Animation && a.effect.target.matches('.slab, .slab__mark, .pile-heading, #now-label') && a.playState === 'running'),
+      };
+    }, input);
+    verify(result.wasDropping && result.finished, `L7 ${input} at 200ms finishes all drop effects within one frame`);
+    await r.context().close();
+  }
+  const click = await page({ viewport: { width, height } });
+  await watchLoad(click);
+  await click.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  const target = await click.evaluate(async () => {
+    while (!window.loadTrace.start) await new Promise(requestAnimationFrame);
+    await new Promise(resolve => setTimeout(resolve, Math.max(0, window.loadTrace.start + 200 - performance.now())));
+    // Freeze the 200ms frame so browser input can hit the moving, often 15px-high book reliably.
+    const effects = document.getAnimations();
+    effects.forEach(a => a.pause());
+    await Promise.all(effects.map(a => a.ready));
+    const id = window.loadTrace.effects.find(e => e.slab && e.duration === 560).id;
+    const rect = document.querySelector(`#${id} > .slab`).getBoundingClientRect();
+    window.addEventListener('pointerdown', () => requestAnimationFrame(() => {
+      window.finishedOnPointerFrame = document.documentElement.dataset.stackSettled === 'true' &&
+        !document.getAnimations().some(a => a.constructor === Animation && a.playState !== 'finished');
+    }), { once: true });
+    return { id, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2,
+      dropping: document.documentElement.dataset.stackSettled === 'false' };
+  });
+  await click.mouse.click(target.x, target.y);
+  await nextFrames(click);
+  verify(target.dropping && await click.evaluate(() => window.finishedOnPointerFrame) &&
+    await click.locator(`#${target.id} > .slab`).getAttribute('aria-expanded') === 'true' &&
+    await click.locator(`#${target.id} > #drawer`).isVisible(),
+    'L7 a real click at the 200ms frame finishes the drop within one frame and opens that book');
+  await click.context().close();
+}
+
+async function checkLoadEdges() {
+  for (const edge of ['fonts-ready', 'fonts-cap', 'restored-scroll', 'persisted', 'early-input']) {
+    const p = await page();
+    await watchLoad(p);
+    await p.addInitScript(edge => {
+      if (edge === 'fonts-ready' || edge === 'fonts-cap' || edge === 'early-input') {
+        Object.defineProperty(document.fonts, 'ready', { value: new Promise(resolve => {
+          if (edge === 'fonts-ready') document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
+            window.fontsReleased = performance.now();
+            resolve();
+          }, 150));
+        }) });
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        if (edge === 'restored-scroll') window.scrollTo(0, 1500);
+        if (edge === 'persisted') window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+        if (edge === 'early-input') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift', bubbles: true }));
+      });
+    }, edge);
+    await p.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await waitForStack(p);
+    await nextFrames(p);
+    if (edge.startsWith('fonts-')) {
+      const trace = await p.evaluate(() => ({ ...window.loadTrace, released: window.fontsReleased }));
+      check(trace.effects.some(e => e.slab && e.duration === 560) &&
+        (edge === 'fonts-ready' ? trace.start >= trace.released : trace.start - trace.dom >= 280 && trace.start - trace.dom < 400),
+        `load edge: ${edge === 'fonts-ready' ? 'waits for fonts.ready before measuring and animating' : 'caps a stalled fonts.ready at 300ms'}`);
+    } else {
+      check(await noLoadEffects(p) && await p.locator('.slab').evaluateAll(els => els.every(el => getComputedStyle(el).opacity === '1')) &&
+        (edge !== 'restored-scroll' || await p.evaluate(() => scrollY === 1500)),
+        `load edge: ${edge} cancels the pending drop and leaves the stack visible`);
+    }
+    await p.context().close();
+  }
+}
+
 async function checkHits(width, height) {
   const p = await page({ viewport: { width, height }, isMobile: width < 768, hasTouch: width < 768 });
   const verify = (ok, name) => check(ok, `${width}px: ${name}`);
   await p.goto(BASE, { waitUntil: 'load' });
+  await waitForStack(p);
   const expected = await p.locator('.slab').evaluateAll(spines => {
     const hits = spines.filter(btn => btn.parentElement.matches('.is-hit'));
     const near = spines.filter(btn => {
@@ -194,10 +415,15 @@ async function checkHits(width, height) {
       e.id === 'stack' && e.duration === 75 && onlyProperties(e, ['opacity']))) && p.url() === BASE + '/',
       'H7 reduced motion uses a 150ms stack crossfade in each direction');
     await p.emulateMedia({ reducedMotion: 'no-preference' });
-    await p.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
-      window.initialSlabEffects = document.getAnimations().filter(a => a.constructor === Animation && a.effect.target.matches('.slab'))
-        .map(a => a.effect.getTiming().duration);
-    }));
+    await p.addInitScript(() => {
+      window.initialSlabEffects = [];
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (...args) {
+        const effect = animate.apply(this, args);
+        if (this.matches('.slab')) window.initialSlabEffects.push(effect.effect.getTiming().duration);
+        return effect;
+      };
+    });
     await p.goto(BASE + '/?view=hits', { waitUntil: 'domcontentloaded' });
     await waitForStack(p);
     verify(await p.locator('#pile .slab:visible').count() === 11 && await p.evaluate(() =>
@@ -256,6 +482,10 @@ try {
   if (!port) throw new Error(`Could not start the preview server: ${startup}`);
   BASE = `http://127.0.0.1:${port}`;
   browser = await chromium.launch({ args: ['--no-proxy-server'] });
+
+  console.log('Load drop');
+  for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) await checkLoadDrop(w, h);
+  await checkLoadEdges();
 
   console.log('Interaction (desktop 1440)');
   let p = await page();

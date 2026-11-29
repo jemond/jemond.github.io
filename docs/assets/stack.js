@@ -138,7 +138,7 @@
     // The heading's end delay sets the switch at 300/260ms, independent of the stagger.
     return Promise.all(labels().map(el => play(el, { opacity: [1, 0] }, { duration: 200, endDelay: on ? 100 : 60, fill: 'forwards' }).finished));
   }
-  function dropIn(on) {
+  function dropIn(on, load = false) {
     const layout = on ? hits : slabs;
     const boxes = new Map(layout.map(btn => [btn, btn.getBoundingClientRect()]));
     const books = [...boxes.keys()].filter(btn => on || (boxes.get(btn).top < innerHeight && boxes.get(btn).bottom > 0));
@@ -146,8 +146,14 @@
       if (on && (a === current || b === current)) return Number(a === current) - Number(b === current);
       return Number(a.closest('.quit') !== null) - Number(b.closest('.quit') !== null) || boxes.get(b).top - boxes.get(a).top;
     });
-    const stagger = on ? 60 : Math.min(22, 700 / books.length);
+    const stagger = on ? 60 : load ? Math.min(28, 650 / books.length) : Math.min(22, 700 / books.length);
     if (on) labels().forEach(el => play(el, { opacity: [0, 1] }, { delay: (books.length - 1) * stagger + 560, duration: 160, fill: 'backwards' }));
+    else if (load) {
+      [document.getElementById('now-label'), heading].forEach(el =>
+        play(el, { opacity: [0, 1] }, { delay: .58 * 560, duration: 200, fill: 'backwards' }));
+      labels().filter(el => el !== heading).forEach(el =>
+        play(el, { opacity: [0, 1] }, { delay: (books.length - 1) * stagger + 560, duration: 200, fill: 'backwards' }));
+    }
     const landed = new Set();
     books.forEach((btn, i) => {
       const hash = seed(btn), delay = i * stagger;
@@ -198,6 +204,7 @@
   }
   function complete(run) {
     finishEffects(run);
+    document.documentElement.classList.remove('pre-drop');
     if (run.on !== (stack.dataset.view === 'hits')) applyView(run.on);
     if (!run.on && current) {
       const top = current.getBoundingClientRect().top - innerHeight / 4;
@@ -209,21 +216,54 @@
     transition = null;
     settled(true);
   }
-  async function changeView(on, initial = false) {
+  // A load uses the same viewport rain and cleanup as returning from Greatest hits.
+  async function loadDrop(on) {
+    const root = document.documentElement;
+    if (!root.classList.contains('pre-drop')) {
+      if (on) applyView(true);
+      return;
+    }
+    const run = transition = { on, effects: [], load: true, scroll: scrollY };
+    settled(false);
+    await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 300))]);
+    await new Promise(requestAnimationFrame);
+    if (run !== transition) return;
+    if (scrollY > 0 || location.hash || reducedMotion.matches) return complete(run);
+    if (on) applyView(true);
+    run.scroll = scrollY;
+    root.classList.remove('pre-drop');
+    dropIn(on, true);
+    await Promise.all(run.effects.map(effect => effect.finished));
+    if (run === transition) complete(run);
+  }
+  function interruptLoad(event) {
+    if (!transition?.load || (event.type === 'scroll' && scrollY === transition.scroll)) return;
+    // Keep the click on its book when finishing the fall moves it before pointerup.
+    if (event.type === 'pointerdown' && event.isTrusted)
+      event.target.closest('.slab')?.setPointerCapture(event.pointerId);
+    complete(transition);
+  }
+  for (const type of ['scroll', 'pointerdown', 'keydown'])
+    window.addEventListener(type, interruptLoad, { capture: true, passive: true });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      if (transition?.load) complete(transition);
+      document.documentElement.classList.remove('pre-drop');
+    }
+  });
+  async function changeView(on) {
     if (transition) complete(transition);
     const run = transition = { on, effects: [] };
     const reduced = reducedMotion.matches;
     settled(false);
     toggle.setAttribute('aria-pressed', String(on));
     if (on && current && !hits.includes(current)) close();
-    if (!initial) {
-      window.gtag?.('event', 'greatest_hits', { state: on ? 'on' : 'off' });
-      await (reduced ? play(stack, { opacity: [1, 0] }, { duration: 75, fill: 'forwards' }).finished : fallAway(on));
-      if (run !== transition) return;
-      finishEffects(run);
-    }
+    window.gtag?.('event', 'greatest_hits', { state: on ? 'on' : 'off' });
+    await (reduced ? play(stack, { opacity: [1, 0] }, { duration: 75, fill: 'forwards' }).finished : fallAway(on));
+    if (run !== transition) return;
+    finishEffects(run);
     applyView(on);
-    if (reduced) play(stack, { opacity: [0, 1] }, { duration: initial ? 150 : 75 });
+    if (reduced) play(stack, { opacity: [0, 1] }, { duration: 75 });
     else dropIn(on);
     await Promise.all(run.effects.map(effect => effect.finished));
     if (run === transition) complete(run);
@@ -233,7 +273,7 @@
     toggle.focus({ preventScroll: true });
     await changeView(false);
   });
-  function syncHash(initial = false) {
+  function syncHash() {
     const hash = location.hash.slice(1);
     if (legacy.has(hash)) return location.replace('/list/#' + hash);
     const item = document.getElementById(hash);
@@ -245,9 +285,9 @@
     }
     if (book) open(book, { jump: true, hash: false });
     else if (!hash) close();
-    if (initial && wantsHits && (!book || hits.includes(book))) changeView(true, true);
   }
   settled(true);
   window.addEventListener('hashchange', () => syncHash());
-  syncHash(true);
+  syncHash();
+  loadDrop(new URLSearchParams(location.search).get('view') === 'hits');
 })();
