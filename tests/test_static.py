@@ -112,6 +112,8 @@ def main():
           "the inline pre-drop guard is under 300 bytes")
     check(guard is not None and guard.start() < idx.index('rel="stylesheet"') and "pre-drop" not in lst,
           "the pre-drop guard precedes stylesheets and only runs on the homepage")
+    check("&display=optional" in idx and "&display=swap" not in idx,
+          "homepage fonts cannot swap late and shift layout during the capped font wait")
     check("hitlist" not in I.ids and "HITLIST" not in idx + template + build_source, "the retired hits list and placeholder are absent")
     check(any(t == "a" and a.get("id") == "hits-toggle" and a.get("href") == "/list/#hits" for t, a in I.els),
           "the greatest hits control links to /list/#hits before enhancement")

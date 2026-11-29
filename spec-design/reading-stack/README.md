@@ -159,7 +159,7 @@ Reduced motion uses a 150ms opacity crossfade. A polite live region announces th
 
 The frame timings and interaction rules are in [HITS-MODE.md](HITS-MODE.md). Settled views are shown
 in the [desktop screenshot](screens/desktop-hits.png) and [phone screenshot](screens/phone-hits.png).
-The fresh build passed 48 static checks and 209 offline browser checks. [Testing details](TESTING.md)
+The fresh build passed 49 static checks and 209 offline browser checks. [Testing details](TESTING.md)
 
 ## Design tokens
 
@@ -213,7 +213,8 @@ leads to the plain list, which provides an alternative to the 11–26px finished
 Normal homepage loads rain in only the first viewport's slabs, bottom-first, using the existing
 560ms landing and three-book give with a `min(28ms, 650ms / visibleCount)` stagger. The head guard
 is under 300 bytes and hides only slabs; CSS reveals them after 1.2s if the main script fails.
-The script waits for fonts (at most 300ms) before measuring. Labels fade at the first impact and
+The script waits for fonts (at most 300ms) before measuring. Homepage fonts use `display=optional`
+so a font arriving after the wait cannot shift the layout mid-fall. Labels fade at the first impact and
 milestones after the last landing. Deep links, Back/Forward, restored scroll and reduced motion
 skip the drop. Scroll, pointer-down or a key finishes it immediately; clicking a falling book
 keeps its click through pointer capture and opens its drawer. The measured CLS is 0.

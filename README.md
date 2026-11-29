@@ -18,7 +18,8 @@ Static HTML. Reading pages are generated from `data/reading.json` by `scripts/bu
 Round 6 adds a first-viewport rain-in on normal homepage loads, reusing the Greatest hits
 landing and give. Deep links, Back/Forward, restored scroll positions and reduced motion skip it;
 scroll, pointer-down or a key finishes it immediately. An inline head guard prevents a flash,
-with a CSS reveal after 1.2s if the main script fails. See the
+with a CSS reveal after 1.2s if the main script fails. Slow homepage fonts keep the fallback for
+that visit to prevent a late layout shift. See the
 [testing notes](spec-design/reading-stack/TESTING.md) and recordings at
 [1440 × 900](spec-design/reading-stack/screens/load-drop-1440.webm) and
 [390 × 844](spec-design/reading-stack/screens/load-drop-390.webm).

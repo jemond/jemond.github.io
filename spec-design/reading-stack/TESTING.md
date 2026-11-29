@@ -8,7 +8,7 @@ node tests/e2e.mjs                      # needs: npm i --no-save playwright && n
 OFFLINE=1 node tests/e2e.mjs            # same, blocking fonts/analytics/Open Library (sandboxes, CI)
 ```
 
-On 28 Nov 2026, **48 static checks** and **209 browser checks** passed after a fresh build. The browser suite ran with `OFFLINE=1`.
+On 28 Nov 2026, **49 static checks** and **209 browser checks** passed after a fresh build. The browser suite ran with `OFFLINE=1`.
 
 ## 1. Static (`tests/test_static.py`)
 
@@ -31,6 +31,7 @@ On 28 Nov 2026, **48 static checks** and **209 browser checks** passed after a f
 | S15 | Generated pages have one drawer ID and zero retired selection IDs or placeholders | A single drawer serves every spine |
 | S16 | The homepage has no `#hitlist`. The generator, template and output contain no retired `HITLIST` placeholder. The hits control links to `/list/#hits`. | The plain-list fallback works before enhancement |
 | S17 | The inline pre-drop guard is under 300 bytes, precedes stylesheets and appears only on the homepage. | Prevents an initial flash without affecting `/list/` |
+| S18 | Homepage fonts use `display=optional`. | Prevents late fonts from shifting the layout after the 300ms font wait |
 
 ## 2. Browser (`tests/e2e.mjs`, Playwright/Chromium)
 
