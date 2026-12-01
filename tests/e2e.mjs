@@ -110,6 +110,18 @@ async function traceToggle(page, selector = '#hits-toggle', interruptAt = 0) {
 }
 
 const waitForStack = p => p.waitForFunction(() => document.documentElement.dataset.stackSettled === 'true');
+// Drops are recognised by the shared landing keyframes; their timing now varies by design.
+const LAND = '0,0.58,0.72,0.86,1';
+const isDrop = e => e.slab && e.frames?.map(f => f.offset).join() === LAND;
+// The landing rhythm starts at 0, never runs backwards, ends within its budget and is visibly uneven.
+const uneven = (delays, budget) => {
+  const gaps = delays.slice(1).map((d, i) => d - delays[i]);
+  return delays[0] === 0 && gaps.every(g => g >= 0) && delays.at(-1) <= budget + 1 &&
+    (gaps.length < 3 || Math.max(...gaps) >= 2 * Math.min(...gaps) + 1);
+};
+// Fall times follow drop height and weight: bounded, and not all the same.
+// The 660ms base cap is applied before up to 6% jitter: round(660 × 1.06) = 700ms.
+const physical = drops => drops.every(e => e.duration >= 357 && e.duration <= 700) && new Set(drops.map(e => e.duration)).size > 1;
 const onlyProperties = (effect, allowed) => effect.frames.every(frame =>
   Object.keys(frame).every(key => ['offset', 'computedOffset', 'easing', 'composite', ...allowed].includes(key)));
 
@@ -170,7 +182,7 @@ async function checkLoadDrop(width, height) {
   await waitForStack(p);
   await nextFrames(p);
   const trace = await p.evaluate(() => window.loadTrace);
-  const drops = trace.effects.filter(e => e.slab && e.duration === 560).sort((a, b) => a.delay - b.delay);
+  const drops = trace.effects.filter(isDrop).sort((a, b) => a.delay - b.delay);
   const visible = [...trace.visible].sort((a, b) => b.rect.top - a.rect.top);
   if (width !== 320) {
     verify(trace.effects.filter(e => e.slab).length >= 15 && trace.end - trace.dom <= 1800 &&
@@ -178,21 +190,20 @@ async function checkLoadDrop(width, height) {
         const style = getComputedStyle(els.find(el => el.parentElement.id === id));
         return style.opacity === '1' && style.transform === rest;
       }), visible), 'L1 a fresh load runs at least 15 slab animations and settles at rest within 1.8s');
-    verify(drops.length === visible.length && drops.every((e, i) => e.id === visible[i].id &&
-      Math.abs(e.delay - i * Math.min(28, 650 / visible.length)) < .01 &&
-      e.frames.map(f => f.offset).join() === '0,0.58,0.72,0.86,1') &&
+    verify(drops.length === visible.length && drops.every((e, i) => e.id === visible[i].id) &&
+      uneven(drops.map(e => e.delay), Math.min(620, visible.length * 28)) && physical(drops) &&
       trace.effects.every(e => onlyProperties(e, ['transform', 'opacity'])),
-      'L1 only first-viewport slabs land bottom-first with the load stagger and shared keyframes');
+      'L1 only first-viewport slabs land bottom-first, with an uneven rhythm and height-based fall times');
     const give = trace.effects.filter(e => e.slab && e.duration === 90);
-    verify(drops.every((drop, i) => give.filter(e => Math.abs(e.delay - drop.delay - .58 * 560) < .01)
+    verify(drops.every((drop, i) => give.filter(e => Math.abs(e.delay - drop.delay - .58 * drop.duration) < .01)
       .map(e => e.id).sort().join() === drops.slice(Math.max(0, i - 3), i)
       .filter(e => e.id.startsWith('now-') === drop.id.startsWith('now-')).map(e => e.id).sort().join()),
       'L1 landings give only to the three physical neighbours already below');
     const labels = trace.effects.filter(e => !e.slab);
     verify(trace.preDrop && trace.hiddenSlabs && trace.headingVisible &&
-      labels.filter(e => e.id === 'now-label' || e.id === '').every(e => e.duration === 200 && e.delay === .58 * 560) &&
+      labels.filter(e => e.id === 'now-label' || e.id === '').every(e => e.duration === 200 && e.delay === drops[0].delay + .58 * drops[0].duration) &&
       labels.some(e => e.id === 'now-label') && labels.filter(e => e.id.startsWith('no-'))
-        .every(e => e.duration === 200 && e.delay === drops.at(-1).delay + 560),
+        .every(e => e.duration === 200 && e.delay === Math.max(...drops.map(d => d.delay + d.duration))),
       'L1 pre-drop hides slabs before launch while H1 stays visible; labels fade at impact and after landing');
     verify(trace.cls === 0, 'L8 cumulative layout shift stays exactly zero during the drop');
   }
@@ -223,8 +234,11 @@ async function checkLoadDrop(width, height) {
   await q.evaluate(() => window.scrollTo(0, 0));
   await q.reload({ waitUntil: 'domcontentloaded' });
   await waitForStack(q);
-  verify(await q.evaluate(() => window.loadTrace.effects.some(e => e.slab && e.duration === 560)),
-    'L1 a normal reload also plays the drop');
+  const reloaded = (await q.evaluate(() => window.loadTrace.effects)).filter(isDrop);
+  verify(reloaded.length === drops.length && reloaded.every((e, i) => e.id === drops[i].id &&
+    e.delay === drops[i].delay && e.duration === drops[i].duration &&
+    JSON.stringify(e.frames) === JSON.stringify(drops[i].frames)),
+    'L1 a normal reload repeats the same seeded drop timing and bounce');
   await q.emulateMedia({ reducedMotion: 'reduce' });
   await q.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
   verify(await noLoadEffects(q) && await q.locator('.slab').evaluateAll(els => els.every(el =>
@@ -272,14 +286,14 @@ async function checkLoadDrop(width, height) {
   const click = await page({ viewport: { width, height } });
   await watchLoad(click);
   await click.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
-  const target = await click.evaluate(async () => {
+  const target = await click.evaluate(async land => {
     while (!window.loadTrace.start) await new Promise(requestAnimationFrame);
     await new Promise(resolve => setTimeout(resolve, Math.max(0, window.loadTrace.start + 200 - performance.now())));
     // Freeze the 200ms frame so browser input can hit the moving, often 15px-high book reliably.
     const effects = document.getAnimations();
     effects.forEach(a => a.pause());
     await Promise.all(effects.map(a => a.ready));
-    const id = window.loadTrace.effects.find(e => e.slab && e.duration === 560).id;
+    const id = window.loadTrace.effects.find(e => e.slab && e.frames.map(f => f.offset).join() === land).id;
     const rect = document.querySelector(`#${id} > .slab`).getBoundingClientRect();
     window.addEventListener('pointerdown', () => requestAnimationFrame(() => {
       window.finishedOnPointerFrame = document.documentElement.dataset.stackSettled === 'true' &&
@@ -287,7 +301,7 @@ async function checkLoadDrop(width, height) {
     }), { once: true });
     return { id, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2,
       dropping: document.documentElement.dataset.stackSettled === 'false' };
-  });
+  }, LAND);
   await click.mouse.click(target.x, target.y);
   await nextFrames(click);
   verify(target.dropping && await click.evaluate(() => window.finishedOnPointerFrame) &&
@@ -321,7 +335,7 @@ async function checkLoadEdges() {
     await nextFrames(p);
     if (edge.startsWith('fonts-')) {
       const trace = await p.evaluate(() => ({ ...window.loadTrace, released: window.fontsReleased }));
-      check(trace.effects.some(e => e.slab && e.duration === 560) &&
+      check(trace.effects.some(isDrop) &&
         (edge === 'fonts-ready' ? trace.start >= trace.released : trace.start - trace.dom >= 280 && trace.start - trace.dom < 400),
         `load edge: ${edge === 'fonts-ready' ? 'waits for fonts.ready before measuring and animating' : 'caps a stalled fonts.ready at 300ms'}`);
     } else {
@@ -331,6 +345,36 @@ async function checkLoadEdges() {
     }
     await p.context().close();
   }
+}
+
+async function checkRhythmEdges() {
+  // A tall viewport brings the abandoned books into the same rain as the finished pile.
+  const p = await page({ viewport: { width: 1440, height: 8000 } });
+  await watchLoad(p);
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await waitForStack(p);
+  const trace = await p.evaluate(() => window.loadTrace);
+  const drops = trace.effects.filter(isDrop);
+  const quit = drops.filter(e => e.id.startsWith('quit-'));
+  check(quit.length === 4 && drops.slice(-4).every(e => e.id.startsWith('quit-')) && physical(quit) &&
+    await p.locator('.pile--quit .slab').evaluateAll((els, drops) => els.every(el => {
+      const drop = drops.find(e => e.id === el.parentElement.id);
+      return drop.frames.at(-1).transform === getComputedStyle(el).transform;
+    }), quit), 'rhythm edge: abandoned books land last with varied durations and preserve their lean');
+  const off = await traceToggle(p); // Enter hits, then restore the tall viewport.
+  const restored = await traceToggle(p);
+  const quitRestored = restored.effects.filter(isDrop).filter(e => e.id.startsWith('quit-'));
+  check(off.settled && restored.settled && restored.elapsed <= 1800 && quitRestored.length === 4 &&
+    quitRestored.every(e => e.duration === quit.find(q => q.id === e.id).duration) &&
+    restored.effects.every(e => onlyProperties(e, ['transform', 'opacity'])),
+    'rhythm edge: restored abandoned books use their own fall times and settle within 1.8s');
+  await p.setViewportSize({ width: 1440, height: 120 });
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await waitForStack(p);
+  check(!(await p.evaluate(() => window.loadTrace.effects)).some(isDrop) && p.errors.length === 0 &&
+    await p.locator('.slab').evaluateAll(els => els.every(el => getComputedStyle(el).opacity === '1')),
+    'rhythm edge: a viewport above all books settles without a drop or page errors');
+  await p.context().close();
 }
 
 async function checkHits(width, height) {
@@ -366,35 +410,39 @@ async function checkHits(width, height) {
       await p.locator('.slab__mark:visible').evaluateAll(els => els.length === 11 && els.every(el =>
         el.textContent === 'No. ' + el.parentElement.id.slice(3))), 'H3 the heading, return control and individual hit numbers match the pile');
     const falls = on.effects.filter(e => e.slab && e.duration === 220);
-    const drops = on.effects.filter(e => e.slab && e.duration === 560).sort((a, b) => a.delay - b.delay);
+    const drops = on.effects.filter(isDrop).sort((a, b) => a.delay - b.delay);
     verify(on.settled && on.elapsed <= 1800 && on.peak >= 11 && on.effects.every(e => onlyProperties(e, ['transform', 'opacity'])) &&
       await p.locator('.slab:visible').evaluateAll((els, rest) =>
         els.every(btn => getComputedStyle(btn).transform === rest[btn.parentElement.id]), expected.rest),
       'H4 real transform/opacity effects settle at rest within 1.8s');
     verify(falls.length === expected.near.length && falls.every(e => expected.near.includes(e.id) && e.delay >= 0 && e.delay <= 120) &&
-      drops.length === 11 && drops.every((e, i) => e.id === expected.hits[10 - i] && e.delay === 60 * i &&
-        e.frames.map(f => f.offset).join() === '0,0.58,0.72,0.86,1'), 'H4 only nearby non-hits exit and all hits land bottom-first at 60ms intervals');
+      drops.length === 11 && drops.every((e, i) => e.id === expected.hits[10 - i]) &&
+      uneven(drops.map(e => e.delay), 600) && physical(drops), 'H4 only nearby non-hits exit and all hits land bottom-first with an uneven rhythm');
     const give = on.effects.filter(e => e.slab && e.duration === 90);
-    verify(give.length === 27 && drops.every((drop, i) => give.filter(e => Math.abs(e.delay - drop.delay - .58 * 560) < .01)
+    verify(give.length === 27 && drops.every((drop, i) => give.filter(e => Math.abs(e.delay - drop.delay - .58 * drop.duration) < .01)
       .map(e => e.id).sort().join() === drops.slice(Math.max(0, i - 3), i).map(e => e.id).sort().join()),
       'H4 impact gives exactly the three closest books already below each hit');
+    verify(on.effects.filter(e => !e.slab && e.duration === 160).length === 12 &&
+      on.effects.filter(e => !e.slab && e.duration === 160).every(e =>
+        e.delay === Math.max(...drops.map(d => d.delay + d.duration))),
+      'H4 the heading and eleven hit labels wait for every book to finish');
     verify(await p.locator('[aria-live="polite"]').textContent() === 'Showing 11 greatest hits', 'H12 the hits count is announced');
   }
   const off = await traceToggle(p, offButton);
   verify(on.overflow === 0 && off.overflow === 0, 'H10 no horizontal scrolling on any frame of either transition');
   if (width !== 320) {
     const label = await p.locator('#now-label').boundingBox();
-    verify(off.settled && await p.locator('#pile > li:visible').count() === 259 && await p.locator('.pile--now .slab:visible').count() === 8 &&
+    verify(off.settled && off.elapsed <= 1800 && await p.locator('#pile > li:visible').count() === 259 && await p.locator('.pile--now .slab:visible').count() === 8 &&
       await p.locator('.quit .slab:visible').count() === 4 && p.url() === BASE + '/' && label.y >= 24 && label.y <= 60 &&
       await p.locator('#hits-toggle').getAttribute('aria-pressed') === 'false', 'H5 All returns to Reading now with 259 + 8 + 4 spines');
     verify(await p.locator('.slab').evaluateAll((els, rest) => els.every(btn =>
       getComputedStyle(btn).transform === rest[btn.parentElement.id]), expected.rest), 'H4 every restored spine has its original resting transform');
     const visible = await p.locator('.slab').evaluateAll(els => els.map(el => ({ id: el.parentElement.id, rect: el.getBoundingClientRect() }))
       .filter(({ rect }) => rect.top < innerHeight && rect.bottom > 0).sort((a, b) => b.rect.top - a.rect.top).map(({ id }) => id));
-    const drops = off.effects.filter(e => e.slab && e.duration === 560).sort((a, b) => a.delay - b.delay);
+    const drops = off.effects.filter(isDrop).sort((a, b) => a.delay - b.delay);
     const exits = off.effects.filter(e => e.slab && e.duration === 200);
     verify(exits.length === 11 && exits.every(e => e.delay === expected.hits.indexOf(e.id) * 25) &&
-      drops.length === visible.length && drops.every((e, i) => e.id === visible[i] && Math.abs(e.delay - i * Math.min(22, 700 / visible.length)) < .01) &&
+      drops.length === visible.length && drops.every((e, i) => e.id === visible[i]) && uneven(drops.map(e => e.delay), Math.min(700, visible.length * 22)) && physical(drops) &&
       off.effects.every(e => onlyProperties(e, ['transform', 'opacity'])), 'H5 hits exit top-first and only viewport spines rain in bottom-first');
     verify(await p.locator('[aria-live="polite"]').textContent() === 'Showing all 259 books', 'H12 the restored count is announced');
     verify(await p.evaluate(() => window.dataLayer.filter(args => args[0] === 'event' && args[1] === 'greatest_hits')
@@ -420,15 +468,18 @@ async function checkHits(width, height) {
       const animate = Element.prototype.animate;
       Element.prototype.animate = function (...args) {
         const effect = animate.apply(this, args);
-        if (this.matches('.slab')) window.initialSlabEffects.push(effect.effect.getTiming().duration);
+        if (this.matches('.slab')) window.initialSlabEffects.push({
+          id: this.parentElement.id, slab: true, ...effect.effect.getTiming(), frames: effect.effect.getKeyframes(),
+        });
         return effect;
       };
     });
     await p.goto(BASE + '/?view=hits', { waitUntil: 'domcontentloaded' });
     await waitForStack(p);
-    verify(await p.locator('#pile .slab:visible').count() === 11 && await p.evaluate(() =>
-      window.initialSlabEffects.filter(duration => duration === 560).length === 11 &&
-      window.initialSlabEffects.every(duration => duration === 560 || duration === 90)), 'H8 a direct hits URL plays just the landing');
+    const initial = await p.evaluate(() => window.initialSlabEffects);
+    verify(await p.locator('#pile .slab:visible').count() === 11 && initial.filter(isDrop).length === 11 &&
+      physical(initial.filter(isDrop)) && initial.every(e => isDrop(e) || e.duration === 90),
+      'H8 a direct hits URL plays just the landing');
     const [first, second] = expected.hits;
     const firstSpine = p.locator(`#${first} > .slab`), secondSpine = p.locator(`#${second} > .slab`);
     await firstSpine.click();
@@ -446,8 +497,11 @@ async function checkHits(width, height) {
     verify(await p.locator(`#${second} > #drawer`).isVisible() && Math.abs((await secondSpine.boundingBox()).y - height / 4) < 2,
       'leaving hits keeps the drawer and places its spine at the quarter line');
     const withDrawer = await traceToggle(p);
-    const lastDrop = withDrawer.effects.filter(e => e.slab && e.duration === 560).sort((a, b) => b.delay - a.delay)[0];
-    verify(lastDrop.id === second && withDrawer.effects.some(e => !e.slab && e.id === second && e.duration === 560 && e.delay === lastDrop.delay) &&
+    const lastDrop = withDrawer.effects.filter(isDrop).sort((a, b) => b.delay - a.delay)[0];
+    verify(lastDrop.id === second && withDrawer.effects.some(e => !e.slab && e.id === second && e.duration === lastDrop.duration && e.delay === lastDrop.delay &&
+      JSON.stringify(e.frames) === JSON.stringify(lastDrop.frames)) &&
+      withDrawer.effects.filter(e => !e.slab && e.duration === 160).every(e =>
+        e.delay === Math.max(...withDrawer.effects.filter(isDrop).map(d => d.delay + d.duration))) &&
       await p.locator(`#${second} > #drawer`).isVisible(), 'an expanded hit and its drawer land together last');
     await p.evaluate(() => { location.hash = 'no-200'; });
     await drawerReady(p);
@@ -486,6 +540,7 @@ try {
   console.log('Load drop');
   for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) await checkLoadDrop(w, h);
   await checkLoadEdges();
+  await checkRhythmEdges();
 
   console.log('Interaction (desktop 1440)');
   let p = await page();

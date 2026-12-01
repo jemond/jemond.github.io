@@ -24,6 +24,17 @@ that visit to prevent a late layout shift. See the
 [1440 × 900](spec-design/reading-stack/screens/load-drop-1440.webm) and
 [390 × 844](spec-design/reading-stack/screens/load-drop-390.webm).
 
+## Round 7: drop rhythm
+
+Load, Greatest hits on, and Greatest hits off now use a seeded slow–rush–trickle cadence,
+occasional pairs and pauses, height-based fall times, and thickness-based bounce. Labels and
+the three-book give follow each book's actual timing; an expanded hit brings its drawer with it.
+The draft's rhythm constants survived visual review unchanged. Before/after recordings of all
+three phases: [desktop before](spec-design/reading-stack/screens/drop-rhythm-before-1440.webm),
+[desktop after](spec-design/reading-stack/screens/drop-rhythm-after-1440.webm),
+[phone before](spec-design/reading-stack/screens/drop-rhythm-before-390.webm),
+[phone after](spec-design/reading-stack/screens/drop-rhythm-after-390.webm).
+
 ## Deploy
 
 ```bash

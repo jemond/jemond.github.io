@@ -8,7 +8,7 @@ node tests/e2e.mjs                      # needs: npm i --no-save playwright && n
 OFFLINE=1 node tests/e2e.mjs            # same, blocking fonts/analytics/Open Library (sandboxes, CI)
 ```
 
-On 28 Nov 2026, **49 static checks** and **209 browser checks** passed after a fresh build. The browser suite ran with `OFFLINE=1`.
+On 30 Nov 2026, **51 static checks** and **214 browser checks** passed after a fresh build. The browser suite ran with `OFFLINE=1`.
 
 ## 1. Static (`tests/test_static.py`)
 
@@ -62,7 +62,7 @@ On 28 Nov 2026, **49 static checks** and **209 browser checks** passed after a f
 
 | Check | Expected result |
 |---|---|
-| L1 | Fresh loads and reloads run at least 15 slab animations, including give effects, and settle within 1.8s at opacity 1 and resting transforms. Only slabs in the first viewport land, bottom-first, at `min(28ms, 650ms / visibleCount)` intervals with the shared five keyframes and three-neighbour give. The H1 stays visible, slabs start hidden, headings fade at the first impact and milestones after the last landing. |
+| L1 | Fresh loads and reloads run at least 15 slab animations, including give effects, and settle within 1.8s at opacity 1 and resting transforms. Only slabs in the first viewport drop, bottom-first, with uneven delays spanning `min(620ms, visibleCount × 28ms)`, varied fall durations bounded at 357–700ms, shared five keyframes and three-neighbour give at each book's 58% impact. Reloads repeat timing and bounce exactly. The H1 stays visible, slabs start hidden, headings fade at the first actual impact and milestones after the maximum delay plus duration. |
 | L2 | `/#no-120` opens its drawer without a load drop. |
 | L3 | Back from `/list/` runs no drop. |
 | L4 | Reduced motion shows slabs immediately with no animations. |
@@ -77,6 +77,9 @@ the 300ms cap, simulate restored scroll before launch, dispatch persisted pagesh
 during the font wait. Pending drops cancel with slabs visible and the restored scroll preserved.
 The existing hits checks wait for initial-load settlement before testing toggles and record direct
 hits-load animations as they are created, including those starting after DOMContentLoaded.
+Round 7 also exercises a tall viewport: all four abandoned books drop last with varied durations,
+preserve their lean, and use their own timing again on restore within 1.8s. A viewport ending above
+all books settles with visible slabs and no page errors.
 
 Record both loads, including a settled hold, with:
 
@@ -88,6 +91,12 @@ Outputs: [screens/load-drop-1440.webm](screens/load-drop-1440.webm) and
 [screens/load-drop-390.webm](screens/load-drop-390.webm). Videos use the named viewport dimensions
 and offline fallback fonts, matching the automated run.
 
+For the Round 7 load → hits on → hits off recordings, run
+`OFFLINE=1 node tests/record-drop-rhythm.mjs before` before editing the draft, then
+`OFFLINE=1 node tests/record-drop-rhythm.mjs after`. Outputs are
+`screens/drop-rhythm-{before,after}-{1440,390}.webm`, at 1440 × 900 and 390 × 844,
+including 850ms settled holds. The recorder logs each book's delay, duration and impact.
+
 ### Greatest hits (1440 × 900 and 390 × 844)
 
 | Check | Expected result |
@@ -95,12 +104,12 @@ and offline fallback fonts, matching the automated run.
 | H1 | The upgraded button reports its pressed state. Only the 11 hits are visible at `/?view=hits`. |
 | H2 | The bottom hit meets the footer rule within 2px. The rule is 72px above the viewport bottom. |
 | H3 | The heading includes the hits description, matching book numbers and “Show all 259”. |
-| H4 | Actual Web Animations effects use transform and opacity. Nearby exits, the 60ms landing stagger, five keyframe offsets and three-book impact match the spec. Exit tilts and delays repeat for the same title. The pile settles in 1.8s or less and the spines return to their resting transforms. |
-| H5 | Restoring All clears the query and reveals 259 finished, eight current and four abandoned books. Reading now sits 24–60px from the top. The 25ms exits and viewport-only rain follow their specified order. Each toggle emits its analytics event once. |
+| H4 | Actual Web Animations effects use transform and opacity. Nearby exits, uneven bottom-first delays spanning 600ms, varied 357–700ms falls, five keyframe offsets and three-book give at each book's 58% impact match the spec. Heading and eleven number labels wait for the true end. Exit tilts and delays repeat for the same title. The pile settles in 1.8s or less and the spines return to their resting transforms. The 700ms bound includes the specified 6% jitter after the 660ms base cap. |
+| H5 | Restoring All clears the query and reveals 259 finished, eight current and four abandoned books within 1.8s. Reading now sits 24–60px from the top. The 25ms exits and viewport-only bottom-first rain follow their specified order, with uneven delays spanning `min(700ms, visibleCount × 22ms)` and varied, bounded fall times. Each toggle emits its analytics event once. |
 | H6 | Two toggles 150ms apart restore All within 2s with no running animations. Reversing during the landing also clears delayed impacts. |
 | H7 | The reduced-motion swap uses two 75ms opacity fades on the stack. |
 | H8 | A direct hits URL plays only the landing. A non-hit hash opens its drawer in All, on a fresh visit or a hash change. |
-| H9 | Arrow keys and drawer navigation step between visible hits. An expanded hit lands last with its drawer and returns to the quarter line on exit, including the oldest hit. Entering hits closes an expanded non-hit. |
+| H9 | Arrow keys and drawer navigation step between visible hits. An expanded hit lands last with its drawer, sharing duration, delay and keyframes; labels wait for the true end. It returns to the quarter line on exit, including the oldest hit. Entering hits closes an expanded non-hit. |
 | H10 | No sampled frame overflows horizontally during either transition or after settling. Also checked at 320px. |
 | H11 | Without JavaScript, the hits link targets `/list/#hits`. |
 | H12 | The polite live region announces “Showing 11 greatest hits” and “Showing all 259 books”. |

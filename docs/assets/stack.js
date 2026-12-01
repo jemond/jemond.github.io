@@ -108,11 +108,11 @@
     for (const char of btn.parentElement.dataset.title) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
     return hash >>> 0;
   }
-  function land(distance, tilt) {
+  function land(distance, tilt, bounce = 7) {
     return [
       { offset: 0, transform: `translateY(-${distance}px) rotate(${tilt}deg)`, easing: 'cubic-bezier(.5,0,.9,.45)' },
       { offset: .58, transform: 'translateY(0) rotate(0) scaleY(.92)', easing: 'cubic-bezier(.2,.7,.3,1)' },
-      { offset: .72, transform: `translateY(-7px) rotate(${tilt * -.25}deg) scaleY(1.02)`, easing: 'ease-in' },
+      { offset: .72, transform: `translateY(-${bounce}px) rotate(${tilt * -.25}deg) scaleY(1.02)`, easing: 'ease-in' },
       { offset: .86, transform: 'translateY(0) scaleY(.98)', easing: 'ease-out' },
       { offset: 1, transform: 'none' },
     ];
@@ -138,6 +138,29 @@
     // The heading's end delay sets the switch at 300/260ms, independent of the stagger.
     return Promise.all(labels().map(el => play(el, { opacity: [1, 0] }, { duration: 200, endDelay: on ? 100 : 60, fill: 'forwards' }).finished));
   }
+  // Uneven landing rhythm: a few slow first books, a rush in the middle, a trickle at the end,
+  // with seeded jitter, the odd pair landing together and the odd pause. Scaled to `total` ms.
+  function cadence(books, total) {
+    if (books.length < 2) return books.map(() => 0);
+    const gaps = books.slice(1).map((btn, i) => {
+      const hash = seed(btn), u = (i + .5) / (books.length - 1);
+      let gap = (1.7 - 1.3 * Math.sin(Math.PI * u)) * (.65 + (hash >>> 4) % 71 / 100);
+      if (hash % 7 === 0) gap *= .2;
+      else if (hash % 11 === 0) gap *= 2.2;
+      return gap;
+    });
+    const sum = gaps.reduce((a, b) => a + b, 0);
+    let t = 0;
+    return [0, ...gaps.map(gap => Math.round(t += gap * total / sum))];
+  }
+  // Higher books fall for longer (time grows with the square root of the drop); thin books bounce more.
+  function fall(btn, distance) {
+    const hash = seed(btn), thick = parseFloat(getComputedStyle(btn.parentElement).getPropertyValue('--t')) || 15;
+    return {
+      duration: Math.round(Math.min(660, 380 + Math.sqrt(distance) * 9) * (.94 + (hash >>> 20) % 13 / 100)),
+      bounce: Math.max(3, 10 - thick / 3.5),
+    };
+  }
   function dropIn(on, load = false) {
     const layout = on ? hits : slabs;
     const boxes = new Map(layout.map(btn => [btn, btn.getBoundingClientRect()]));
@@ -146,20 +169,23 @@
       if (on && (a === current || b === current)) return Number(a === current) - Number(b === current);
       return Number(a.closest('.quit') !== null) - Number(b.closest('.quit') !== null) || boxes.get(b).top - boxes.get(a).top;
     });
-    const stagger = on ? 60 : load ? Math.min(28, 650 / books.length) : Math.min(22, 700 / books.length);
-    if (on) labels().forEach(el => play(el, { opacity: [0, 1] }, { delay: (books.length - 1) * stagger + 560, duration: 160, fill: 'backwards' }));
+    const delays = cadence(books, on ? 600 : load ? Math.min(620, books.length * 28) : Math.min(700, books.length * 22));
+    const falls = books.map(btn => fall(btn, Math.max(160, boxes.get(btn).top + 140)));
+    const end = Math.max(...books.map((btn, i) => delays[i] + falls[i].duration), 0);
+    if (on) labels().forEach(el => play(el, { opacity: [0, 1] }, { delay: end, duration: 160, fill: 'backwards' }));
     else if (load) {
+      const impact = books.length ? delays[0] + .58 * falls[0].duration : 0;
       [document.getElementById('now-label'), heading].forEach(el =>
-        play(el, { opacity: [0, 1] }, { delay: .58 * 560, duration: 200, fill: 'backwards' }));
+        play(el, { opacity: [0, 1] }, { delay: impact, duration: 200, fill: 'backwards' }));
       labels().filter(el => el !== heading).forEach(el =>
-        play(el, { opacity: [0, 1] }, { delay: (books.length - 1) * stagger + 560, duration: 200, fill: 'backwards' }));
+        play(el, { opacity: [0, 1] }, { delay: end, duration: 200, fill: 'backwards' }));
     }
     const landed = new Set();
     books.forEach((btn, i) => {
-      const hash = seed(btn), delay = i * stagger;
+      const hash = seed(btn), delay = delays[i], { duration, bounce } = falls[i];
       const tilt = (.6 + (hash >>> 8) % 181 / 100) * (hash & 1 ? 1 : -1);
-      const frames = land(Math.max(160, boxes.get(btn).top + 140), tilt);
-      const timing = { delay, duration: 560, composite: 'add', fill: 'backwards' };
+      const frames = land(Math.max(160, boxes.get(btn).top + 140), tilt, bounce);
+      const timing = { delay, duration, composite: 'add', fill: 'backwards' };
       if (btn.parentElement.dataset.kind === 'quit') {
         // Apply gravity in viewport coordinates while preserving the resting lean.
         const lean = getComputedStyle(btn).transform;
@@ -174,7 +200,7 @@
       for (const neighbour of layout.slice(below, below + 3)) {
         if (landed.has(neighbour) && neighbour.closest('ol') === btn.closest('ol'))
           play(neighbour, { transform: ['none', 'translateY(1px) scaleY(.985)', 'none'] },
-          { delay: delay + .58 * 560, duration: 90, composite: 'add' });
+          { delay: delay + .58 * duration, duration: 90, composite: 'add' });
       }
       landed.add(btn);
     });

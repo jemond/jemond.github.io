@@ -146,8 +146,9 @@ The shareable URL is `/?view=hits`. The stack uses `data-view="hits"` to hide Re
 books and finished non-hits. The hits stand on the footer rule, 72px above the viewport bottom.
 Loading this URL plays just the landing. The legacy `/#hits` link still opens the plain list.
 
-On entry, nearby non-hits fall away and the hits land bottom-first, 60ms apart. Each 560ms landing
-squashes and rebounds. The impact gives the three books immediately below it a 90ms settling motion.
+On entry, nearby non-hits fall away and the hits drop bottom-first on an uneven, seeded cadence
+spanning 600ms. Each landing's duration depends on its fall distance, with seeded 6% variation;
+thinner books bounce higher. The impact gives the three books immediately below it a 90ms settling motion.
 Layout switches occur at 300ms on entry and 260ms on return. Any remaining exit effects finish at the switch.
 Title hashes determine tilt and exit delays. An expanded hit lands last with its drawer. An expanded
 non-hit closes as the transition starts.
@@ -159,7 +160,7 @@ Reduced motion uses a 150ms opacity crossfade. A polite live region announces th
 
 The frame timings and interaction rules are in [HITS-MODE.md](HITS-MODE.md). Settled views are shown
 in the [desktop screenshot](screens/desktop-hits.png) and [phone screenshot](screens/phone-hits.png).
-The fresh build passed 49 static checks and 209 offline browser checks. [Testing details](TESTING.md)
+The fresh build's check counts and results are in [TESTING.md](TESTING.md).
 
 ## Design tokens
 
@@ -220,3 +221,28 @@ skip the drop. Scroll, pointer-down or a key finishes it immediately; clicking a
 keeps its click through pointer capture and opens its drawer. The measured CLS is 0.
 
 Recordings: [1440 × 900](screens/load-drop-1440.webm), [390 × 844](screens/load-drop-390.webm).
+
+## Round 7: drop rhythm (30 Nov 2026)
+
+All three drops use `1.7 − 1.3·sin(π·u)` gaps, seeded 0.65–1.35 jitter, occasional
+0.2× pairs and 2.2× pauses. Gaps span 600ms for hits, `min(620, n×28)` on load,
+and `min(700, n×22)` on restore. Each fall lasts `min(660, 380 + 9·√distance)`
+times seeded 0.94–1.06 variation (up to 700ms after rounding), with bounce
+`max(3, 10 − thickness/3.5)`px. Give starts at that book's 58% impact; load headings
+use the first impact, and the later labels wait for the true maximum delay plus duration.
+Abandoned books keep their lean and per-book timing; an expanded hit and drawer share timing
+and keyframes. An empty first viewport settles safely.
+
+Visual review retained the draft's constants: the middle clusters and the final isolated book
+read as weight and a deliberate trickle. The only motion correction after the draft was the
+load heading's stale 560ms reference. Each recording includes load → hits on → hits off and
+a settled hold, at its exact viewport size with offline fallback fonts:
+
+| Viewport | Draft before fixes | Finished |
+|---|---|---|
+| 1440 × 900 | [Before](screens/drop-rhythm-before-1440.webm) | [After](screens/drop-rhythm-after-1440.webm) |
+| 390 × 844 | [Before](screens/drop-rhythm-before-390.webm) | [After](screens/drop-rhythm-after-390.webm) |
+
+Re-record with `OFFLINE=1 node tests/record-drop-rhythm.mjs before` or `after`.
+Checks retain bottom-first order, transform/opacity only, settlement within 1.8s, CLS 0,
+no horizontal overflow, instant interruption, and no falling with reduced motion.
